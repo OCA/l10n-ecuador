@@ -1,3 +1,4 @@
+# SRI Tabla 5 tax support codes (Catalogo_ATS.xls / TABLAS REFERENCIALES).
 TAX_SUPPORT = [
     ("00", "00 - No aplica"),
     (
@@ -28,5 +29,15 @@ TAX_SUPPORT = [
         "13",
         "13 - Valores reconocidos por entidades del sector público \
         a favor de sujetos pasivos",
+    ),
+    (
+        "14",
+        "14 - Valores facturados por socios a operadoras de transporte \
+        (que no constituyen gasto de dicha operadora)",
+    ),
+    (
+        "15",
+        "15 - Pagos efectuados por consumos propios y de terceros \
+        de servicios digitales",
     ),
 ]

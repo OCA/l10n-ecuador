@@ -3,7 +3,10 @@
     <record model="ir.actions.server" id="action_sale_withhold">
         <field name="name">Create withholding</field>
         <field name="model_id" ref="account.model_account_move" />
-        <field name="groups_id" eval="[(4, ref('account.group_account_invoice'))]" />
+        <field
+            name="group_ids"
+            eval="[Command.link(ref('account.group_account_invoice'))]"
+        />
         <field name="binding_model_id" ref="account.model_account_move" />
         <field name="state">code</field>
         <field name="binding_view_types">form,list</field>
@@ -59,7 +62,7 @@
                 <field name='l10n_ec_tax_support' force_save="1" optional='hidden' />
             </xpath>
             <xpath
-                expr="//field[@name='invoice_line_ids']/tree//field[@name='account_id']"
+                expr="//field[@name='invoice_line_ids']/list//field[@name='account_id']"
                 position="after"
             >
                 <field
@@ -86,7 +89,7 @@
         <field name="inherit_id" ref="account.view_move_tree" />
         <field name="mode">primary</field>
         <field name="arch" type="xml">
-            <xpath expr="//tree" position="attributes">
+            <xpath expr="//list" position="attributes">
                 <attribute name="create">0</attribute>
                 <attribute name="duplicate">0</attribute>
                 <attribute name="decoration-muted">state=='cancel'</attribute>
@@ -195,8 +198,8 @@
                     string="Withhold Lines"
                     invisible="l10n_latam_internal_type != 'withhold'"
                 >
-                    <field name="l10n_ec_withhold_line_ids" mode="tree,kanban">
-                        <tree editable="bottom">
+                    <field name="l10n_ec_withhold_line_ids" mode="list,kanban">
+                        <list editable="bottom">
                             <field name="company_id" column_invisible='1' />
                             <field
                                 name="l10n_ec_invoice_withhold_id"
@@ -216,7 +219,7 @@
                             />
                             <field name="currency_id" column_invisible="1" />
                             <field name="company_currency_id" column_invisible="1" />
-                        </tree>
+                        </list>
                     </field>
                     <field
                         name="narration"
@@ -229,16 +232,15 @@
         </field>
     </record>
 
-
     <record id="action_account_move_purchase_withhold" model="ir.actions.act_window">
         <field name="name">Purchase Withholds</field>
         <field name="res_model">account.move</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field
             name="view_ids"
-            eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('l10n_ec_withhold.view_account_move_withhold_tree')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('l10n_ec_withhold.view_account_move_withhold_form')})]"
+            eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('l10n_ec_withhold.view_account_move_withhold_tree')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('l10n_ec_withhold.view_account_move_withhold_form')})]"
         />
         <field name="domain">[('l10n_ec_withholding_type', '=', 'purchase')]</field>
     </record>
@@ -246,12 +248,12 @@
     <record id="action_account_move_sale_withhold" model="ir.actions.act_window">
         <field name="name">Sale Withholds</field>
         <field name="res_model">account.move</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field
             name="view_ids"
-            eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('l10n_ec_withhold.view_account_move_withhold_tree')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('l10n_ec_withhold.view_account_move_withhold_form')})]"
+            eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('l10n_ec_withhold.view_account_move_withhold_tree')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('l10n_ec_withhold.view_account_move_withhold_form')})]"
         />
         <field name="domain">[('l10n_ec_withholding_type', '=', 'sale')]</field>
     </record>

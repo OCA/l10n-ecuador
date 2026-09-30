@@ -1,3 +1,7 @@
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
 ==============================================
 Electronic Withholding Ecuadorian Localization
 ==============================================
@@ -13,17 +17,17 @@ Electronic Withholding Ecuadorian Localization
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fl10n--ecuador-lightgray.png?logo=github
-    :target: https://github.com/OCA/l10n-ecuador/tree/17.0/l10n_ec_withhold
+    :target: https://github.com/OCA/l10n-ecuador/tree/19.0/l10n_ec_withhold
     :alt: OCA/l10n-ecuador
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/l10n-ecuador-17-0/l10n-ecuador-17-0-l10n_ec_withhold
+    :target: https://translation.odoo-community.org/projects/l10n-ecuador-19-0/l10n-ecuador-19-0-l10n_ec_withhold
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-ecuador&target_branch=17.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-ecuador&target_branch=19.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -40,6 +44,17 @@ regulations.
 
 .. contents::
    :local:
+
+Configuration
+=============
+
+To configure this module, you need to:
+
+1. **Related Party on the vendor:** the SRI *Comprobante de Retención*
+   reports whether the withheld subject is a related party
+   (``parteRel``). Set **Related Party** on the partner form next to the
+   withholding tax support fields. It defaults to unchecked, which the
+   certificate reports as ``NO``; check it to report ``SI``.
 
 Usage
 =====
@@ -79,13 +94,27 @@ essential steps:
    fiscal requirements related to withholding taxes during transactions
    with the designated supplier.
 
+Known issues / Roadmap
+======================
+
+- ``l10n_ec_account_edi/tests/test_common.py``, in
+  ``_l10n_ec_create_form_move``, writes ``partner_id`` before
+  ``journal_id``. In 19.0 the account move form hides ``journal_id``
+  once a partner is set, so passing a journal to that helper fails with
+  ``AssertionError: can't write on invisible field 'journal_id'``. Until
+  that helper sets the journal before the partner, the tests in this
+  module do not pass a journal to ``_l10n_ec_create_form_move`` and rely
+  on the default journal resolution of the form (for an ``ec_dt_01``
+  vendor bill, ``company_data["default_journal_purchase"]``). Tracked in
+  https://github.com/OCA/l10n-ecuador/issues/117.
+
 Bug Tracker
 ===========
 
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/l10n-ecuador/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/l10n-ecuador/issues/new?body=module:%20l10n_ec_withhold%0Aversion:%2017.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/l10n-ecuador/issues/new?body=module:%20l10n_ec_withhold%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -100,11 +129,11 @@ Authors
 Contributors
 ------------
 
--  Leonardo Gomez (https://github.com/gomezgleonardob)
--  Ricardo Jara (https://github.com/rvjaraj)
--  Jorge Luis (https://github.com/mestizosdev)
--  Luis Romero (https://github.com/lojanet)
--  Carlos Lopez (https://github.com/celm1990)
+- Leonardo Gomez (https://github.com/gomezgleonardob)
+- Ricardo Jara (https://github.com/rvjaraj)
+- Jorge Luis (https://github.com/mestizosdev)
+- Luis Romero (https://github.com/lojanet)
+- Carlos Lopez (https://github.com/celm1990)
 
 Maintainers
 -----------
@@ -119,6 +148,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/l10n-ecuador <https://github.com/OCA/l10n-ecuador/tree/17.0/l10n_ec_withhold>`_ project on GitHub.
+This module is part of the `OCA/l10n-ecuador <https://github.com/OCA/l10n-ecuador/tree/19.0/l10n_ec_withhold>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.
