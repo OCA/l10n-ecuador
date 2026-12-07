@@ -1,0 +1,976 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
+<title>Ecuadorian SRI ATS (Anexo Transaccional Simplificado)</title>
+<style type="text/css">
+
+/*
+:Author: David Goodger (goodger@python.org)
+:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
+:Copyright: This stylesheet has been placed in the public domain.
+
+Default cascading style sheet for the HTML output of Docutils.
+Despite the name, some widely supported CSS2 features are used.
+
+See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
+customize this style sheet.
+*/
+
+/* used to remove borders from tables and images */
+.borderless, table.borderless td, table.borderless th {
+  border: 0 }
+
+table.borderless td, table.borderless th {
+  /* Override padding for "table.docutils td" with "! important".
+     The right padding separates the table cells. */
+  padding: 0 0.5em 0 0 ! important }
+
+.first {
+  /* Override more specific margin styles with "! important". */
+  margin-top: 0 ! important }
+
+.last, .with-subtitle {
+  margin-bottom: 0 ! important }
+
+.hidden {
+  display: none }
+
+.subscript {
+  vertical-align: sub;
+  font-size: smaller }
+
+.superscript {
+  vertical-align: super;
+  font-size: smaller }
+
+a.toc-backref {
+  text-decoration: none ;
+  color: black }
+
+blockquote.epigraph {
+  margin: 2em 5em ; }
+
+dl.docutils dd {
+  margin-bottom: 0.5em }
+
+object[type="image/svg+xml"], object[type="application/x-shockwave-flash"] {
+  overflow: hidden;
+}
+
+/* Uncomment (and remove this text!) to get bold-faced definition list terms
+dl.docutils dt {
+  font-weight: bold }
+*/
+
+div.abstract {
+  margin: 2em 5em }
+
+div.abstract p.topic-title {
+  font-weight: bold ;
+  text-align: center }
+
+div.admonition, div.attention, div.caution, div.danger, div.error,
+div.hint, div.important, div.note, div.tip, div.warning {
+  margin: 2em ;
+  border: medium outset ;
+  padding: 1em }
+
+div.admonition p.admonition-title, div.hint p.admonition-title,
+div.important p.admonition-title, div.note p.admonition-title,
+div.tip p.admonition-title {
+  font-weight: bold ;
+  font-family: sans-serif }
+
+div.attention p.admonition-title, div.caution p.admonition-title,
+div.danger p.admonition-title, div.error p.admonition-title,
+div.warning p.admonition-title, .code .error {
+  color: red ;
+  font-weight: bold ;
+  font-family: sans-serif }
+
+/* Uncomment (and remove this text!) to get reduced vertical space in
+   compound paragraphs.
+div.compound .compound-first, div.compound .compound-middle {
+  margin-bottom: 0.5em }
+
+div.compound .compound-last, div.compound .compound-middle {
+  margin-top: 0.5em }
+*/
+
+div.dedication {
+  margin: 2em 5em ;
+  text-align: center ;
+  font-style: italic }
+
+div.dedication p.topic-title {
+  font-weight: bold ;
+  font-style: normal }
+
+div.figure {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+div.footer, div.header {
+  clear: both;
+  font-size: smaller }
+
+div.line-block {
+  display: block ;
+  margin-top: 1em ;
+  margin-bottom: 1em }
+
+div.line-block div.line-block {
+  margin-top: 0 ;
+  margin-bottom: 0 ;
+  margin-left: 1.5em }
+
+div.sidebar {
+  margin: 0 0 0.5em 1em ;
+  border: medium outset ;
+  padding: 1em ;
+  background-color: #ffffee ;
+  width: 40% ;
+  float: right ;
+  clear: right }
+
+div.sidebar p.rubric {
+  font-family: sans-serif ;
+  font-size: medium }
+
+div.system-messages {
+  margin: 5em }
+
+div.system-messages h1 {
+  color: red }
+
+div.system-message {
+  border: medium outset ;
+  padding: 1em }
+
+div.system-message p.system-message-title {
+  color: red ;
+  font-weight: bold }
+
+div.topic {
+  margin: 2em }
+
+h1.section-subtitle, h2.section-subtitle, h3.section-subtitle,
+h4.section-subtitle, h5.section-subtitle, h6.section-subtitle {
+  margin-top: 0.4em }
+
+h1.title {
+  text-align: center }
+
+h2.subtitle {
+  text-align: center }
+
+hr.docutils {
+  width: 75% }
+
+img.align-left, .figure.align-left, object.align-left, table.align-left {
+  clear: left ;
+  float: left ;
+  margin-right: 1em }
+
+img.align-right, .figure.align-right, object.align-right, table.align-right {
+  clear: right ;
+  float: right ;
+  margin-left: 1em }
+
+img.align-center, .figure.align-center, object.align-center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.align-left {
+  text-align: left }
+
+.align-center {
+  clear: both ;
+  text-align: center }
+
+.align-right {
+  text-align: right }
+
+/* reset inner alignment in figures */
+div.align-right {
+  text-align: inherit }
+
+/* div.align-center * { */
+/*   text-align: left } */
+
+.align-top    {
+  vertical-align: top }
+
+.align-middle {
+  vertical-align: middle }
+
+.align-bottom {
+  vertical-align: bottom }
+
+ol.simple, ul.simple {
+  margin-bottom: 1em }
+
+ol.arabic {
+  list-style: decimal }
+
+ol.loweralpha {
+  list-style: lower-alpha }
+
+ol.upperalpha {
+  list-style: upper-alpha }
+
+ol.lowerroman {
+  list-style: lower-roman }
+
+ol.upperroman {
+  list-style: upper-roman }
+
+p.attribution {
+  text-align: right ;
+  margin-left: 50% }
+
+p.caption {
+  font-style: italic }
+
+p.credits {
+  font-style: italic ;
+  font-size: smaller }
+
+p.label {
+  white-space: nowrap }
+
+p.rubric {
+  font-weight: bold ;
+  font-size: larger ;
+  color: maroon ;
+  text-align: center }
+
+p.sidebar-title {
+  font-family: sans-serif ;
+  font-weight: bold ;
+  font-size: larger }
+
+p.sidebar-subtitle {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+p.topic-title {
+  font-weight: bold }
+
+pre.address {
+  margin-bottom: 0 ;
+  margin-top: 0 ;
+  font: inherit }
+
+pre.literal-block, pre.doctest-block, pre.math, pre.code {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+pre.code .ln { color: gray; } /* line numbers */
+pre.code, code { background-color: #eeeeee }
+pre.code .comment, code .comment { color: #5C6576 }
+pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
+pre.code .literal.string, code .literal.string { color: #0C5404 }
+pre.code .name.builtin, code .name.builtin { color: #352B84 }
+pre.code .deleted, code .deleted { background-color: #DEB0A1}
+pre.code .inserted, code .inserted { background-color: #A3D289}
+
+span.classifier {
+  font-family: sans-serif ;
+  font-style: oblique }
+
+span.classifier-delimiter {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+span.interpreted {
+  font-family: sans-serif }
+
+span.option {
+  white-space: nowrap }
+
+span.pre {
+  white-space: pre }
+
+span.problematic, pre.problematic {
+  color: red }
+
+span.section-subtitle {
+  /* font-size relative to parent (h1..h6 element) */
+  font-size: 80% }
+
+table.citation {
+  border-left: solid 1px gray;
+  margin-left: 1px }
+
+table.docinfo {
+  margin: 2em 4em }
+
+table.docutils {
+  margin-top: 0.5em ;
+  margin-bottom: 0.5em }
+
+table.footnote {
+  border-left: solid 1px black;
+  margin-left: 1px }
+
+table.docutils td, table.docutils th,
+table.docinfo td, table.docinfo th {
+  padding-left: 0.5em ;
+  padding-right: 0.5em ;
+  vertical-align: top }
+
+table.docutils th.field-name, table.docinfo th.docinfo-name {
+  font-weight: bold ;
+  text-align: left ;
+  white-space: nowrap ;
+  padding-left: 0 }
+
+/* "booktabs" style (no vertical lines) */
+table.docutils.booktabs {
+  border: 0px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-collapse: collapse;
+}
+table.docutils.booktabs * {
+  border: 0px;
+}
+table.docutils.booktabs th {
+  border-bottom: thin solid;
+  text-align: left;
+}
+
+h1 tt.docutils, h2 tt.docutils, h3 tt.docutils,
+h4 tt.docutils, h5 tt.docutils, h6 tt.docutils {
+  font-size: 100% }
+
+ul.auto-toc {
+  list-style-type: none }
+
+</style>
+</head>
+<body>
+<div class="document">
+
+
+<a class="reference external image-reference" href="https://odoo-community.org/get-involved?utm_source=readme">
+<img alt="Odoo Community Association" src="https://odoo-community.org/readme-banner-image" />
+</a>
+<div class="section" id="ecuadorian-sri-ats-anexo-transaccional-simplificado">
+<h1>Ecuadorian SRI ATS (Anexo Transaccional Simplificado)</h1>
+<!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! This file is generated by oca-gen-addon-readme !!
+!! changes will be overwritten.                   !!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! source digest: sha256:321fb520972843b2082073e424bfcce374e75e2baf046e2c998256b1910bb7de
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/l10n-ecuador/tree/19.0/l10n_ec_ats"><img alt="OCA/l10n-ecuador" src="https://img.shields.io/badge/github-OCA%2Fl10n--ecuador-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/l10n-ecuador-19-0/l10n-ecuador-19-0-l10n_ec_ats"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/l10n-ecuador&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p>This module provides the effective-dated SRI <em>Anexo Transaccional
+Simplificado</em> (ATS) referential catalogs and temporal foundation for
+Ecuadorian companies.</p>
+<p>The referential catalogs published by the SRI (<tt class="docutils literal">Catalogo_ATS.xls</tt>) are
+<strong>effective-dated</strong>: the VAT rate regimes of <tt class="docutils literal">Tabla 12</tt> change over
+time, the withholding codes of <tt class="docutils literal">Tabla 11</tt> start on different dates,
+most payment methods of <tt class="docutils literal">Tabla 13</tt> expired on 2016-08-31, and
+<tt class="docutils literal">Tabla 3.10</tt> spreads its 414 income withholding concepts across 22
+date eras. Odoo 19 has no way to express that: <tt class="docutils literal">account.tax</tt> carries
+no <tt class="docutils literal">fields.Date</tt> at all, so a rate change is currently modelled by
+duplicating the record and archiving it with <tt class="docutils literal">active = False</tt>, which
+leaves the history implicit and unqueryable.</p>
+<p>This module therefore introduces <tt class="docutils literal">l10n.ec.temporal</tt>, an abstract mixin
+that gives effective dating to the catalog models it hosts: a
+<tt class="docutils literal">[date_start, date_end]</tt> window that is inclusive of both endpoints,
+where a null <tt class="docutils literal">date_end</tt> means open-ended, plus the resolution and
+structural-check helpers (<tt class="docutils literal">_applicable_on</tt>, <tt class="docutils literal">_temporal_overlapping</tt>,
+and <tt class="docutils literal">_temporal_gaps</tt>) needed to verify catalog completeness and
+support the ATS XML generator.</p>
+<p><strong>Table of contents</strong></p>
+<div class="contents local topic" id="contents">
+<ul class="simple">
+<li><a class="reference internal" href="#use-cases-context" id="toc-entry-1">Use Cases / Context</a></li>
+<li><a class="reference internal" href="#configuration" id="toc-entry-2">Configuration</a><ul>
+<li><a class="reference internal" href="#effective-dated-catalog-entries" id="toc-entry-3">Effective-dated catalog entries</a></li>
+<li><a class="reference internal" href="#catalog-tables" id="toc-entry-4">Catalog tables</a></li>
+<li><a class="reference internal" href="#income-withholding-concepts-tabla-3-10" id="toc-entry-5">Income withholding concepts (<tt class="docutils literal">Tabla 3.10</tt>)</a><ul>
+<li><a class="reference internal" href="#a-period-inside-a-concept-s-hole-resolves-to-nothing" id="toc-entry-6">A period inside a concept’s hole resolves to nothing</a></li>
+<li><a class="reference internal" href="#unresolved-rates-are-not-errors" id="toc-entry-7"><tt class="docutils literal">unresolved</tt> rates are not errors</a></li>
+<li><a class="reference internal" href="#family-is-optional-and-empty-where-the-era-states-none" id="toc-entry-8"><tt class="docutils literal">family</tt> is optional, and empty where the era states none</a></li>
+<li><a class="reference internal" href="#two-other-things-the-sheet-does-not-support" id="toc-entry-9">Two other things the sheet does not support</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#usage" id="toc-entry-10">Usage</a></li>
+<li><a class="reference internal" href="#known-issues-roadmap" id="toc-entry-11">Known issues / Roadmap</a><ul>
+<li><a class="reference internal" href="#upcoming-ats-xml-generation-phase" id="toc-entry-12">Upcoming ATS XML generation phase</a></li>
+<li><a class="reference internal" href="#referential-tables-that-are-deliberately-not-loaded" id="toc-entry-13">Referential tables that are deliberately not loaded</a></li>
+<li><a class="reference internal" href="#where-the-withholding-referential-lives" id="toc-entry-14">Where the withholding referential lives</a></li>
+<li><a class="reference internal" href="#open-questions" id="toc-entry-15">Open questions</a><ul>
+<li><a class="reference internal" href="#the-1900-01-01-sentinel" id="toc-entry-16">The <tt class="docutils literal"><span class="pre">1900-01-01</span></tt> sentinel</a></li>
+<li><a class="reference internal" href="#tabla-4-validity-dates-live-in-prose-footnotes" id="toc-entry-17"><tt class="docutils literal">Tabla 4</tt> validity dates live in prose footnotes</a></li>
+<li><a class="reference internal" href="#tabla-2-rows-that-name-no-transaction-type" id="toc-entry-18"><tt class="docutils literal">Tabla 2</tt> rows that name no transaction type</a></li>
+<li><a class="reference internal" href="#the-sri-contradicts-itself-on-tabla-4-tabla-5" id="toc-entry-19">The SRI contradicts itself on <tt class="docutils literal">Tabla 4</tt> ↔ <tt class="docutils literal">Tabla 5</tt></a></li>
+<li><a class="reference internal" href="#tabla-12-has-no-code-column" id="toc-entry-20"><tt class="docutils literal">Tabla 12</tt> has no code column</a></li>
+<li><a class="reference internal" href="#two-source-spellings-left-verbatim" id="toc-entry-21">Two source spellings left verbatim</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#deferred-work" id="toc-entry-22">Deferred work</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-23">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-24">Credits</a><ul>
+<li><a class="reference internal" href="#contributors" id="toc-entry-25">Contributors</a></li>
+<li><a class="reference internal" href="#maintainers" id="toc-entry-26">Maintainers</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="use-cases-context">
+<h2><a class="toc-backref" href="#toc-entry-1">Use Cases / Context</a></h2>
+<p>Ecuadorian companies required to file the <em>Anexo Transaccional
+Simplificado</em> (ATS) with the <em>Servicio de Rentas Internas</em> (SRI) must
+report tax support types, document types, payment methods, VAT rate
+regimes, and income withholding concepts using the official referential
+tables published in <tt class="docutils literal">Catalogo_ATS.xls</tt>.</p>
+<p>Those referential tables change over time: Ecuadorian VAT regimes shift
+between 12%, 14%, and 15%, payment methods expire, and income
+withholding concepts in <tt class="docutils literal">Tabla 3.10</tt> change rates, descriptions, and
+resident/non-resident families across 22 historical date eras while
+reusing the same codes. Filing or re-filing a historical period
+therefore requires resolving every catalog entry as of the reported
+period rather than reading only the currently active rows.</p>
+<p>This module provides the <tt class="docutils literal">l10n.ec.temporal</tt> effective-dated mixin and
+the versioned SRI ATS referential catalogs
+(<tt class="docutils literal">l10n.ec.ats.catalog.table</tt>, <tt class="docutils literal">l10n.ec.ats.catalog.entry</tt>,
+<tt class="docutils literal">l10n.ec.ats.income.withholding.concept</tt>, and
+<tt class="docutils literal">l10n.ec.ats.income.withholding.rate</tt>) with structural integrity
+guarantees. The ATS XML generation engine (collectors, XML builder,
+business/XSD validators, and generation wizard) is planned in a
+follow-up phase built on top of this foundation.</p>
+</div>
+<div class="section" id="configuration">
+<h2><a class="toc-backref" href="#toc-entry-2">Configuration</a></h2>
+<p>Nothing to configure.</p>
+<p>The module installs the <tt class="docutils literal">l10n.ec.temporal</tt> abstract mixin and the SRI
+referential catalog models, requiring only <tt class="docutils literal">l10n_ec_base</tt> to be
+installed. It exposes no user interface and adds no technical setting.</p>
+<div class="section" id="effective-dated-catalog-entries">
+<h3><a class="toc-backref" href="#toc-entry-3">Effective-dated catalog entries</a></h3>
+<p>Every <tt class="docutils literal">l10n.ec.ats.catalog.entry</tt> carries a validity window.
+<tt class="docutils literal">date_start</tt> is the first day the entry applies to and <tt class="docutils literal">date_end</tt>
+the last one, both included; leaving <tt class="docutils literal">date_end</tt> empty means the entry
+is still in force.</p>
+<p>The SRI publishes no validity date for the referred transaction types,
+for the month codes, for <tt class="docutils literal">Tabla 14</tt>, <tt class="docutils literal">Tabla 15</tt>, or for <tt class="docutils literal">Tabla 4</tt>
+— the last one spells its <tt class="docutils literal">Fecha de vigencia</tt> column <tt class="docutils literal">vacío</tt> in all
+forty rows. Those entries carry <tt class="docutils literal"><span class="pre">1900-01-01</span></tt> in <tt class="docutils literal">date_start</tt> as a
+<strong>sentinel meaning “the source states no date”</strong>, not as a real start
+date, and their <tt class="docutils literal">date_end</tt> is empty. Do not read that date as business
+data and do not filter on it.</p>
+</div>
+<div class="section" id="catalog-tables">
+<h3><a class="toc-backref" href="#toc-entry-4">Catalog tables</a></h3>
+<p><tt class="docutils literal">l10n.ec.ats.catalog.table</tt> is the registry. <tt class="docutils literal">entry_count</tt> is the
+coverage manifest: how many rows the source spreadsheet has for that
+table, asserted against the loaded entries by the test suite so a
+truncated import cannot pass silently. <tt class="docutils literal">source_reference</tt> names the
+sheet and row range every value came from.</p>
+</div>
+<div class="section" id="income-withholding-concepts-tabla-3-10">
+<h3><a class="toc-backref" href="#toc-entry-5">Income withholding concepts (<tt class="docutils literal">Tabla 3.10</tt>)</a></h3>
+<p><tt class="docutils literal">Tabla 3.10</tt> is split in two models, because the SRI <strong>reuses a
+concept code for a different concept from one era to the next</strong>:</p>
+<ul class="simple">
+<li><tt class="docutils literal">l10n.ec.ats.income.withholding.concept</tt> is a <strong>code registry and
+nothing else</strong> — one field, <tt class="docutils literal">code</tt>. It does <strong>not</strong> inherit
+<tt class="docutils literal">l10n.ec.temporal</tt>: a code has no validity window, so it needs no
+sentinel date.</li>
+<li><tt class="docutils literal">l10n.ec.ats.income.withholding.rate</tt> carries everything the SRI
+says about a concept <strong>within one era</strong>: <tt class="docutils literal">description</tt>, <tt class="docutils literal">family</tt>,
+<tt class="docutils literal">percentage</tt>, and the window from the <tt class="docutils literal">l10n.ec.temporal</tt> mixin.</li>
+</ul>
+<p><strong>Description and family are era-scoped. Read them from the rate, never
+from the concept.</strong> Code <tt class="docutils literal">341</tt> is <em>Otras retenciones aplicables el 2%</em>
+through 2014 and <em>Impuesto único a la exportación de banano de
+producción propia - componente 2</em> from 2015. Code <tt class="docutils literal">303A</tt> is
+<em>Utilización o aprovechamiento de la imagen o renombre</em> in the 2014-10
+era and <em>Servicios profesionales prestados por sociedades residentes</em>
+from 2024-03. 106 of the 414 codes carry a different description in
+different eras, so a description on the concept would force one era’s
+wording onto every era — a fact the SRI does not state. Nothing is
+merged, and no era borrows another era’s value.</p>
+<p>Read a rate through <tt class="docutils literal">_applicable_on(day)</tt>, never directly. The ATS is
+filed per month, and the description, the family and the rate that apply
+all depend on that month.</p>
+<div class="section" id="a-period-inside-a-concept-s-hole-resolves-to-nothing">
+<h4><a class="toc-backref" href="#toc-entry-6">A period inside a concept’s hole resolves to nothing</a></h4>
+<p>Fifteen concepts have an era hole: the SRI drops them from one era and
+brings them back in a later one — <tt class="docutils literal">343</tt> is absent for the whole
+2014-10-01 to 2018-02-28 run. The holes are kept, not filled, because
+filling one would mean publishing a rate for a period the SRI never
+stated.</p>
+<p><strong>``_applicable_on`` therefore returns no rate at all for a day inside a
+hole</strong>, not the nearest rate and not the previous era’s. The planned ATS
+generation preflight turns that into a named refusal. A concept that
+simply did not exist before its first appearance is not a hole — that is
+the mixin’s documented behaviour, since the span checked runs from the
+earliest <tt class="docutils literal">date_start</tt>.</p>
+</div>
+<div class="section" id="unresolved-rates-are-not-errors">
+<h4><a class="toc-backref" href="#toc-entry-7"><tt class="docutils literal">unresolved</tt> rates are not errors</a></h4>
+<p><strong>1689 of the 3149 rates carry no percentage.</strong> That is what the SRI
+publishes: most cells of the table hold a range (<tt class="docutils literal">25 o 37</tt>), a dash
+(<tt class="docutils literal">-</tt>), a list of CDI tariffs, or a legal reference. Those are imported
+with <tt class="docutils literal">unresolved</tt> set and the cell text kept verbatim in
+<tt class="docutils literal">source_note</tt>. Guessing a single number would produce a catalog that
+looks plausible and is silently wrong, which is the one outcome worse
+than a refusal.</p>
+<p>Do not resolve one of these by hand without the ficha tecnica. Concept
+<tt class="docutils literal">310</tt> in the newest era reads
+<tt class="docutils literal">1 /0 según resolución <span class="pre">NAC-DGERCGC26-00000028</span></tt>: the cell names two
+candidate rates and the resolution holding the real one, and picking
+either would be a guess dressed as data.</p>
+<p>Eight cells read as numbers but are <strong>not</strong> percentages: <tt class="docutils literal">0.0175</tt>
+(code <tt class="docutils literal">322</tt>), <tt class="docutils literal">0.13</tt> (<tt class="docutils literal">504F</tt>) and <tt class="docutils literal">0.25</tt> (<tt class="docutils literal">504G</tt>). They are
+rates written as fractions — <tt class="docutils literal">504G</tt> reads <tt class="docutils literal">0.25</tt> in 2015 and 2016
+and <tt class="docutils literal">25</tt> from 2018 on — so they are <tt class="docutils literal">unresolved</tt> too. Reading
+<tt class="docutils literal">0.25</tt> as a percentage would state a quarter of one percent for a
+concept withheld at 25, and the wrong number would look entirely
+plausible.</p>
+<p>Their <tt class="docutils literal">source_note</tt> carries three parts, in this order: the verbatim
+cell, the candidate reading marked <strong>NOT DATA, PROPOSAL ONLY</strong>, and
+whether the same code’s other eras corroborate it. Only <tt class="docutils literal">504G</tt> is
+corroborated — <tt class="docutils literal">322</tt> and <tt class="docutils literal">504F</tt> read something else in every other
+era and never the value their fraction would give. Read the note; do not
+read the candidate as a rate.</p>
+</div>
+<div class="section" id="family-is-optional-and-empty-where-the-era-states-none">
+<h4><a class="toc-backref" href="#toc-entry-8"><tt class="docutils literal">family</tt> is optional, and empty where the era states none</a></h4>
+<p><tt class="docutils literal">family</tt> mirrors <tt class="docutils literal">Tabla 15</tt>: <tt class="docutils literal">residente</tt> is code <tt class="docutils literal">01</tt> (<em>pago a
+residente / establecimiento permanente</em>), <tt class="docutils literal">no_residente</tt> is code
+<tt class="docutils literal">02</tt> (<em>pago a no residente</em>). The sheet states it as the section
+header a row sits under.</p>
+<p><strong>854 rates state no family and carry none.</strong> Blocks <tt class="docutils literal">CS</tt>, <tt class="docutils literal">CW</tt> and
+<tt class="docutils literal">DA</tt> have no <tt class="docutils literal">Módulo</tt> column at all, and row <tt class="docutils literal">AG5</tt> sits above
+block <tt class="docutils literal">AF</tt>’s only header. Those rows are left empty rather than filled
+from a neighbouring era: no era’s value belongs to another era’s row. A
+description that names a foreign country is suggestive, but a suggestive
+description is not a section header.</p>
+<p><strong>Blocks ``AF`` and ``AK`` state no non-resident header</strong>, so their 87
+rows over the 44 <tt class="docutils literal">5xx</tt> codes read <tt class="docutils literal">residente</tt> while nineteen other
+eras read <tt class="docutils literal">no_residente</tt>. That is a missing header in the source, not
+a family change. It is recorded literally and pinned by the test suite
+rather than corrected, because correcting it would mean substituting one
+era’s value for another era’s statement. Treat the family of any <tt class="docutils literal">5xx</tt>
+code in the 2024-03-01 to 2024-06-30 window with suspicion.</p>
+</div>
+<div class="section" id="two-other-things-the-sheet-does-not-support">
+<h4><a class="toc-backref" href="#toc-entry-9">Two other things the sheet does not support</a></h4>
+<ul class="simple">
+<li><strong>Four codes carry a space.</strong> <tt class="docutils literal">C37</tt>..<tt class="docutils literal">C40</tt> read <tt class="docutils literal">323 M</tt> ..
+<tt class="docutils literal">323 P</tt>, and <tt class="docutils literal">ats.xsd</tt>’s <tt class="docutils literal">codRetAirType</tt> (<tt class="docutils literal"><span class="pre">[A-Za-z0-9]{3,5}</span></tt>)
+rejects it, so those codes could never be emitted. The space is
+dropped, which is what the sheet’s own sibling codes (<tt class="docutils literal">323A</tt>,
+<tt class="docutils literal">323B1</tt>, <tt class="docutils literal">323C</tt>..<tt class="docutils literal">323K</tt>, <tt class="docutils literal">323E</tt>, <tt class="docutils literal">323E2</tt>) already do.
+Nothing else about a code is touched: codes are opaque strings, never
+parsed as numbers.</li>
+<li><strong>One cell is empty.</strong> <tt class="docutils literal">CL56</tt>, code <tt class="docutils literal">335A</tt> in the 2014-10 era. It
+is imported as <tt class="docutils literal">unresolved</tt> with an empty <tt class="docutils literal">source_note</tt>, which is
+the only honest reading and the only rate in the table with nothing to
+go on.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="section" id="usage">
+<h2><a class="toc-backref" href="#toc-entry-10">Usage</a></h2>
+<p>This module ships the <tt class="docutils literal">l10n.ec.temporal</tt> mixin, the effective-dated
+SRI referential catalog models (<tt class="docutils literal">l10n.ec.ats.catalog.table</tt>,
+<tt class="docutils literal">l10n.ec.ats.catalog.entry</tt>,
+<tt class="docutils literal">l10n.ec.ats.income.withholding.concept</tt>, and
+<tt class="docutils literal">l10n.ec.ats.income.withholding.rate</tt>), and their referential data.
+There is no user interface or wizard yet; the ATS XML generation
+collectors, builder, validators, and wizard follow in a separate phase.</p>
+<p>The temporal semantics the catalogs depend on are these:</p>
+<ul class="simple">
+<li>A window is <strong>inclusive of both endpoints</strong>. A record applies on date
+<tt class="docutils literal">d</tt> when <tt class="docutils literal">date_start &lt;= d</tt> and (<tt class="docutils literal">date_end</tt> is null or
+<tt class="docutils literal">d &lt;= date_end</tt>).</li>
+<li>A null <tt class="docutils literal">date_end</tt> means <strong>open-ended</strong>, not “invalid”. It applies
+arbitrarily far into the future.</li>
+<li><tt class="docutils literal">date_start &gt; date_end</tt> is a <strong>data error</strong> and raises a
+<tt class="docutils literal">ValidationError</tt>.</li>
+<li>Two windows <strong>overlap</strong> when they share at least one day.
+<tt class="docutils literal"><span class="pre">2024-01-31</span></tt> and <tt class="docutils literal"><span class="pre">2024-02-01</span></tt> are adjacent, not overlapping.</li>
+<li>The union of the windows of one series should be <strong>contiguous</strong>. A
+hole means a period the SRI covered and the catalog does not.</li>
+</ul>
+<p>Models that inherit <tt class="docutils literal">l10n.ec.temporal</tt> gain <tt class="docutils literal">date_start</tt> and
+<tt class="docutils literal">date_end</tt> fields plus:</p>
+<ul class="simple">
+<li><tt class="docutils literal">_applicable_on(date, domain=None)</tt>: the recordset applicable on
+<tt class="docutils literal">date</tt>, optionally narrowed in the same ORM query by <tt class="docutils literal">domain</tt>.</li>
+<li><tt class="docutils literal">_temporal_overlapping(other)</tt>: whether two windows intersect.</li>
+<li><tt class="docutils literal">_temporal_gaps(key)</tt>: the uncovered ranges inside one series, where
+<tt class="docutils literal">key</tt> is the caller-supplied domain identifying the series.</li>
+</ul>
+<p>Example lookups:</p>
+<pre class="code python literal-block">
+<span class="c1"># Resolve the VAT percentage regime in force on 2024-04-01 (Tabla 12 -&gt; 15%)</span><span class="w">
+</span><span class="n">vat_entry</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s2">&quot;l10n.ec.ats.catalog.entry&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">_applicable_on</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;2024-04-01&quot;</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[(</span><span class="s2">&quot;table_id.code&quot;</span><span class="p">,</span> <span class="s2">&quot;=&quot;</span><span class="p">,</span> <span class="s2">&quot;12&quot;</span><span class="p">)]</span><span class="w">
+</span><span class="p">)</span><span class="w">
+
+</span><span class="c1"># Resolve an income withholding concept rate on 2026-08-06 (Tabla 3.10)</span><span class="w">
+</span><span class="n">rate</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s2">&quot;l10n.ec.ats.income.withholding.rate&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">_applicable_on</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;2026-08-06&quot;</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[(</span><span class="s2">&quot;concept_id.code&quot;</span><span class="p">,</span> <span class="s2">&quot;=&quot;</span><span class="p">,</span> <span class="s2">&quot;303&quot;</span><span class="p">)]</span><span class="w">
+</span><span class="p">)</span>
+</pre>
+</div>
+<div class="section" id="known-issues-roadmap">
+<h2><a class="toc-backref" href="#toc-entry-11">Known issues / Roadmap</a></h2>
+<p>This module currently delivers the <tt class="docutils literal">l10n.ec.temporal</tt> mixin and the
+effective-dated SRI ATS referential catalogs
+(<tt class="docutils literal">Tablas A, 01, 02, 04, 05, 11, 12, 13, 14, 15, 20, 21</tt> and
+<tt class="docutils literal">Tabla 3.10</tt>).</p>
+<div class="section" id="upcoming-ats-xml-generation-phase">
+<h3><a class="toc-backref" href="#toc-entry-12">Upcoming ATS XML generation phase</a></h3>
+<p>The ATS XML generation engine—document collectors (<tt class="docutils literal">compras</tt>,
+<tt class="docutils literal">ventas</tt>, <tt class="docutils literal">ventasEstablecimiento</tt>, <tt class="docutils literal">anulados</tt>), schema-ordered XML
+builder, business and XSD validators, and the <tt class="docutils literal"><span class="pre">AT{mmaaaa}.zip</span></tt>
+generation wizard—will be added in a follow-up phase built on top of
+these catalogs.</p>
+</div>
+<div class="section" id="referential-tables-that-are-deliberately-not-loaded">
+<h3><a class="toc-backref" href="#toc-entry-13">Referential tables that are deliberately not loaded</a></h3>
+<p>Only the tables an in-scope ATS block needs are loaded. The rest exist
+in <tt class="docutils literal">Catalogo_ATS.xls</tt> and serve blocks outside the initial scope
+(exports, trusts/funds, card issuers, and foreign tax regimes), so
+loading them now would be speculative: entries nobody reads that a
+completeness check would have to vouch for. Each is listed here with the
+sheet it lives in and its row count, so a later version knows exactly
+what is missing.</p>
+<p>Row counts are the number of data rows in the source, counted from the
+cells named. They are not entry counts: a later import must re-derive
+them.</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="11%" />
+<col width="15%" />
+<col width="31%" />
+<col width="7%" />
+<col width="18%" />
+<col width="19%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Table</th>
+<th class="head">Title</th>
+<th class="head">Sheet</th>
+<th class="head">Rows</th>
+<th class="head">Cells</th>
+<th class="head">Why not loaded</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td><tt class="docutils literal">6</tt></td>
+<td>Distrito
+aduanero</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>14</td>
+<td><tt class="docutils literal">B118:C131</tt></td>
+<td>Customs
+district, used
+by the export
+block. Exports
+are deferred
+on a
+data-model
+gap, not a
+policy one.</td>
+</tr>
+<tr><td><tt class="docutils literal">7</tt></td>
+<td>Código
+régimen
+(hasta
+septiembre
+2012)</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>44</td>
+<td><tt class="docutils literal">B136:C179</tt></td>
+<td>Pre-2012
+customs
+regime, same
+export block.</td>
+</tr>
+<tr><td><tt class="docutils literal">7.1</tt></td>
+<td>Código
+régimen
+(desde
+octubre
+2012)</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>9</td>
+<td><tt class="docutils literal">E136:F145</tt></td>
+<td>Current
+customs
+regime, same
+export block.</td>
+</tr>
+<tr><td><tt class="docutils literal">8</tt></td>
+<td>Tarjetas de
+crédito</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>5</td>
+<td><tt class="docutils literal">B184:C188</tt></td>
+<td>Card brand,
+used by
+<tt class="docutils literal">RECAP</tt>.
+<tt class="docutils literal">RECAP</tt> is a
+Tipo 2
+contributor
+block.</td>
+</tr>
+<tr><td><tt class="docutils literal">9</tt></td>
+<td>Tipos
+fideicomiso</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>19</td>
+<td><tt class="docutils literal">B193:F211</tt></td>
+<td>Trust type,
+used by the
+trusts/funds
+block.</td>
+</tr>
+<tr><td><tt class="docutils literal">10</tt></td>
+<td>Tipo de
+exportación
+/ ingreso
+del
+exterior</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>3</td>
+<td><tt class="docutils literal">B216:E218</tt></td>
+<td>Export /
+foreign-income
+kind, same
+export block.</td>
+</tr>
+<tr><td><tt class="docutils literal">16</tt></td>
+<td>Países</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>260</td>
+<td><tt class="docutils literal">B278:G364</tt></td>
+<td>Three country
+pairs per row
+across 87
+rows. Export
+block.</td>
+</tr>
+<tr><td><tt class="docutils literal">17</tt></td>
+<td>Paraísos
+fiscales</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>88</td>
+<td><tt class="docutils literal">B369:H456</tt></td>
+<td>Tax havens,
+used by the
+foreign-regime
+block.</td>
+</tr>
+<tr><td><tt class="docutils literal">18</tt></td>
+<td>Tipos de
+ingresos
+del
+exterior</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>39</td>
+<td><tt class="docutils literal">B461:F499</tt></td>
+<td>Foreign-income
+kind, same
+export block.</td>
+</tr>
+<tr><td><tt class="docutils literal">19</tt></td>
+<td>Tipos de
+régimen
+fiscal del
+exterior</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>3</td>
+<td><tt class="docutils literal">B504:D506</tt></td>
+<td>Foreign tax
+regime, same
+export block.</td>
+</tr>
+</tbody>
+</table>
+<p><tt class="docutils literal">Tabla 3.10</tt> is <strong>not</strong> in that list: it needs date eras per concept
+and per rate, so it is loaded through its own models
+(<tt class="docutils literal">l10n.ec.ats.income.withholding.concept</tt> and
+<tt class="docutils literal">l10n.ec.ats.income.withholding.rate</tt>) instead of a generic table
+code.</p>
+<p><tt class="docutils literal">Tabla 3.10</tt> also remains unreconciled against
+<tt class="docutils literal">l10n_ec_base/data/account_tax_group_data.py</tt>: its 414 concepts do not
+reconcile with the 17 tax groups there, and all nine VAT groups carry
+the same XML FE code <tt class="docutils literal">&quot;2&quot;</tt>. That is stated, not resolved — see the
+open questions below.</p>
+</div>
+<div class="section" id="where-the-withholding-referential-lives">
+<h3><a class="toc-backref" href="#toc-entry-14">Where the withholding referential lives</a></h3>
+<p><tt class="docutils literal">Tabla 3.10</tt> (renta concepts and rates) and <tt class="docutils literal">Tabla 11</tt> (IVA
+retention shares) are loaded here — in the ATS addon — and not in
+<tt class="docutils literal">l10n_ec_withhold</tt>. The split is deliberate and its cost is stated
+rather than hidden.</p>
+<ul class="simple">
+<li><strong>What each module owns.</strong> <tt class="docutils literal">l10n_ec_withhold</tt> owns the <em>tax</em> side:
+an <tt class="docutils literal">account.tax</tt> carries <tt class="docutils literal">l10n_ec_code_ats</tt>, its group carries
+<tt class="docutils literal">l10n_ec_type</tt>, and <tt class="docutils literal">l10n_ec_tax_support</tt> is a timeless
+<tt class="docutils literal">Selection</tt> on the move. It owns no catalog model and no temporal
+primitive: <tt class="docutils literal">l10n.ec.temporal</tt> lives in <tt class="docutils literal">l10n_ec_ats</tt>.</li>
+<li><strong>Why the era data is here.</strong> A withholding rate only means something
+for a reported period. <tt class="docutils literal">Tabla 3.10</tt> spreads its concepts and rates
+across date eras, and concept codes carry a different description in a
+different era, so every read must be resolved against the reported
+month.</li>
+<li><strong>The duplication it creates, which is real.</strong> <tt class="docutils literal">Tabla 5</tt> exists
+twice: as the timeless <tt class="docutils literal">l10n_ec_tax_support</tt> <tt class="docutils literal">Selection</tt> and as
+the era-dated catalog here, because <tt class="docutils literal">document_type_codes</tt> changes by
+period and a <tt class="docutils literal">Selection</tt> cannot say that.</li>
+<li><strong>The alternative, and its price.</strong> Moving <tt class="docutils literal">3.10</tt>, <tt class="docutils literal">11</tt> and <tt class="docutils literal">5</tt>
+into <tt class="docutils literal">l10n_ec_withhold</tt> is defensible on ownership — they are
+withholding catalogues — but it requires that module to take the
+temporal primitive and the generic catalog models, and to resolve
+concepts per period. It does not use that machinery today, and the
+upcoming ATS generator depends on <tt class="docutils literal">l10n_ec_withhold</tt>, so moving them
+belongs to a separate change against that module once its migration is
+merged.</li>
+</ul>
+</div>
+<div class="section" id="open-questions">
+<h3><a class="toc-backref" href="#toc-entry-15">Open questions</a></h3>
+<div class="section" id="the-1900-01-01-sentinel">
+<h4><a class="toc-backref" href="#toc-entry-16">The <tt class="docutils literal"><span class="pre">1900-01-01</span></tt> sentinel</a></h4>
+<p><tt class="docutils literal">l10n.ec.temporal</tt> makes <tt class="docutils literal">date_start</tt> required. Five in-scope tables
+carry no date in the source at all: the referred transaction types and
+the month codes have no date column, <tt class="docutils literal">Tabla 14</tt> and <tt class="docutils literal">Tabla 15</tt> have
+none either, and <tt class="docutils literal">Tabla 4</tt> spells <tt class="docutils literal">vacío</tt> in all forty rows of its
+<tt class="docutils literal">Fecha de vigencia</tt> column. Their entries therefore carry
+<tt class="docutils literal"><span class="pre">1900-01-01</span></tt> as a sentinel that means <em>“the source states no date”</em>,
+with <tt class="docutils literal">date_end</tt> empty.</p>
+<p><tt class="docutils literal"><span class="pre">1900-01-01</span></tt> was chosen over a plausible-looking date such as
+<tt class="docutils literal"><span class="pre">2000-01-01</span></tt> (the earliest <tt class="docutils literal">Fecha Inicio</tt> the workbook itself uses
+elsewhere) precisely because a sentinel must not be mistakable for real
+data. A decision to change it belongs in the mixin’s field help, which
+is where a reader looks first.</p>
+</div>
+<div class="section" id="tabla-4-validity-dates-live-in-prose-footnotes">
+<h4><a class="toc-backref" href="#toc-entry-17"><tt class="docutils literal">Tabla 4</tt> validity dates live in prose footnotes</a></h4>
+<p>The <tt class="docutils literal">Fecha de vigencia</tt> column is empty for every row, yet rows
+<tt class="docutils literal">B91</tt> and <tt class="docutils literal">B92</tt> state in prose that code <tt class="docutils literal">364</tt> is in force from
+<tt class="docutils literal">01/04/2017</tt> and that code <tt class="docutils literal">375</tt> was in force from <tt class="docutils literal">01/12/2020</tt> to
+<tt class="docutils literal">31/12/2021</tt>. Those dates were <strong>not</strong> imported. Encoding two of forty
+rows while the other thirty-eight keep the sentinel would make the two
+sets overlap, and giving the rest a start date early enough to avoid
+that would be inventing thirty-eight values to keep two real ones. Until
+the SRI publishes the column, the whole table reads as undated. Worth a
+maintainer’s view.</p>
+</div>
+<div class="section" id="tabla-2-rows-that-name-no-transaction-type">
+<h4><a class="toc-backref" href="#toc-entry-18"><tt class="docutils literal">Tabla 2</tt> rows that name no transaction type</a></h4>
+<p><tt class="docutils literal">Tabla 2</tt> states, per row, which transaction type of the referred
+tables applies. Six of the seven names it uses appear there verbatim;
+two do not:</p>
+<ul class="simple">
+<li><tt class="docutils literal">C37:C39</tt> read <tt class="docutils literal">FONDOS Y FIDEICOMISOS</tt>, while the referred tables
+<tt class="docutils literal">B13</tt> reads <tt class="docutils literal">Fondos y Financiero</tt>. Same concept family, different
+words, and the workbook offers no other link.</li>
+<li><tt class="docutils literal">C40</tt> reads <tt class="docutils literal">COMPROBANTES ANULADOS</tt>, which the referred tables
+does not carry at all.</li>
+</ul>
+<p><tt class="docutils literal">transaction_type_codes</tt> is left empty for codes <tt class="docutils literal">15</tt>, <tt class="docutils literal">16</tt>,
+<tt class="docutils literal">17</tt> and <tt class="docutils literal">18</tt> rather than guessed. The planned ATS generation
+preflight is what reports them: an unresolvable lookup must raise, not
+invent.</p>
+</div>
+<div class="section" id="the-sri-contradicts-itself-on-tabla-4-tabla-5">
+<h4><a class="toc-backref" href="#toc-entry-19">The SRI contradicts itself on <tt class="docutils literal">Tabla 4</tt> ↔ <tt class="docutils literal">Tabla 5</tt></a></h4>
+<p><tt class="docutils literal">Tabla 4</tt> column F says document <tt class="docutils literal">375</tt> (liquidación de compra RISE)
+is supported by sustentos <tt class="docutils literal">01</tt> through <tt class="docutils literal">08</tt>. None of <tt class="docutils literal">Tabla 5</tt>’s
+rows <tt class="docutils literal">D97</tt> to <tt class="docutils literal">D104</tt> names <tt class="docutils literal">375</tt> back. Every other pair in the two
+tables is reciprocal. Both sides are stored as the source states them
+and the gap is asserted in the test suite, so a future release that
+closes it changes the assertion rather than passing unnoticed.</p>
+</div>
+<div class="section" id="tabla-12-has-no-code-column">
+<h4><a class="toc-backref" href="#toc-entry-20"><tt class="docutils literal">Tabla 12</tt> has no code column</a></h4>
+<p>The sheet identifies a VAT regime by its percentage only. The entry
+<tt class="docutils literal">code</tt> is therefore that percentage rendered as two digits (<tt class="docutils literal">12</tt>,
+<tt class="docutils literal">14</tt>, <tt class="docutils literal">15</tt>) and <tt class="docutils literal">percentage</tt> is the source percentage as a whole
+number, because the ATS field is a whole percent. <tt class="docutils literal">Tabla 12</tt> includes
+the 15% IVA rate effective <tt class="docutils literal"><span class="pre">2024-04-01</span></tt> (closing the prior 12% regime
+on <tt class="docutils literal"><span class="pre">2024-03-31</span></tt>), and is the only table whose <tt class="docutils literal">code</tt> repeats across
+rows.</p>
+</div>
+<div class="section" id="two-source-spellings-left-verbatim">
+<h4><a class="toc-backref" href="#toc-entry-21">Two source spellings left verbatim</a></h4>
+<p><tt class="docutils literal">Tabla 12</tt>’s title reads <tt class="docutils literal">PROCENTAJE DE IVA</tt> — <tt class="docutils literal">PROCENTAJE</tt>, not
+<tt class="docutils literal">PORCENTAJE</tt>. The <tt class="docutils literal">name</tt> field reproduces it rather than correcting
+it, because a catalog value nobody can trace to a cell is a value nobody
+can trust. Correcting a typo is a maintainer’s call, not an importer’s.</p>
+<p>Separately, <tt class="docutils literal">Tabla 4</tt> gives codes <tt class="docutils literal">373</tt> and <tt class="docutils literal">374</tt> the same
+description, <tt class="docutils literal">Nota de&nbsp; débito&nbsp; operadora transporte / socio</tt>, with
+different <tt class="docutils literal">Código Secuenciales Transacción</tt> values. The catalog keeps
+both rows distinct and keeps the duplicate description.</p>
+</div>
+</div>
+<div class="section" id="deferred-work">
+<h3><a class="toc-backref" href="#toc-entry-22">Deferred work</a></h3>
+<p>Effective-dated taxes on <tt class="docutils literal">account.tax</tt> itself — <tt class="docutils literal">l10n_ec_date_start</tt>
+/ <tt class="docutils literal">l10n_ec_date_end</tt> plus <tt class="docutils literal">_l10n_ec_tax_for_date()</tt> and a coverage
+report — are a separate proposal in <tt class="docutils literal">l10n_ec_base</tt>, not in ATS v1. ATS
+reads the rate from the invoice line’s own tax, so v1 is functionally
+independent of it.</p>
+</div>
+</div>
+<div class="section" id="bug-tracker">
+<h2><a class="toc-backref" href="#toc-entry-23">Bug Tracker</a></h2>
+<p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/l10n-ecuador/issues">GitHub Issues</a>.
+In case of trouble, please check there if your issue has already been reported.
+If you spotted it first, help us to smash it by providing a detailed and welcomed
+<a class="reference external" href="https://github.com/OCA/l10n-ecuador/issues/new?body=module:%20l10n_ec_ats%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<p>Do not contact contributors directly about support or help with technical issues.</p>
+</div>
+<div class="section" id="credits">
+<h2><a class="toc-backref" href="#toc-entry-24">Credits</a></h2>
+<div class="section" id="contributors">
+<h3><a class="toc-backref" href="#toc-entry-25">Contributors</a></h3>
+<p>Christopher Ormaza <a class="reference external" href="mailto:chris.ormaza&#64;gmail.com">chris.ormaza&#64;gmail.com</a></p>
+</div>
+<div class="section" id="maintainers">
+<h3><a class="toc-backref" href="#toc-entry-26">Maintainers</a></h3>
+<p>This module is maintained by the OCA.</p>
+<a class="reference external image-reference" href="https://odoo-community.org">
+<img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
+</a>
+<p>OCA, or the Odoo Community Association, is a nonprofit organization whose
+mission is to support the collaborative development of Odoo features and
+promote its widespread use.</p>
+<p>Current <a class="reference external" href="https://odoo-community.org/page/maintainer-role">maintainer</a>:</p>
+<p><a class="reference external image-reference" href="https://github.com/cormaza"><img alt="cormaza" src="https://github.com/cormaza.png?size=40px" /></a></p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/l10n-ecuador/tree/19.0/l10n_ec_ats">OCA/l10n-ecuador</a> project on GitHub.</p>
+<p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
