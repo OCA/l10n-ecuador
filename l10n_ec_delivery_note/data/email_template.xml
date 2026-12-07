@@ -23,7 +23,9 @@
                 <p>
                     Estimado(a) <strong t-out="object.partner_id.name" />
                     <t t-if="object.partner_id.parent_id">
-                        (<i><span t-out="object.partner_id.parent_id.name" /></i>)
+                        (<i>
+                    <span t-out="object.partner_id.parent_id.name" />
+                </i>)
                     </t>
                     ,
                 </p>
@@ -35,33 +37,33 @@
                     Nos complace informarle que su documento electrónico ha sido generado
                     con el siguiente detalle:
                     <ul>
-                        <li>
-                            <strong>Tipo de Documento:</strong>
-                            <span>Guia de Remisión</span>
-                        </li>
-                        <li>
-                            <strong>Número de Documento:</strong>
-                            <span t-out="object.document_number" />
-                        </li>
-                        <li>
-                            <strong>Clave de acceso:</strong>
-                            <span t-out="object.l10n_ec_xml_access_key" />
-                        </li>
-                        <li t-if="object.origin">
-                            <strong>Referencia:</strong>
-                            <span t-out="object.origin" />
-                        </li>
-                    </ul>
+                    <li>
+                        <strong>Tipo de Documento:</strong>
+                        <span>Guia de Remisión</span>
+                    </li>
+                    <li>
+                        <strong>Número de Documento:</strong>
+                        <span t-out="object.document_number" />
+                    </li>
+                    <li>
+                        <strong>Clave de acceso:</strong>
+                        <span t-out="object.l10n_ec_xml_access_key" />
+                    </li>
+                    <li t-if="object.origin">
+                        <strong>Referencia:</strong>
+                        <span t-out="object.origin" />
+                    </li>
+                </ul>
                 </p>
                 <br />
                 <br />
                 <t t-if="object.partner_id.user_ids and object.partner_id.signup_url">
                     Para ver todos sus documentos visite
                     <a
-                        href="object.partner_id.signup_url"
-                        class="btn btn-primary"
-                        role="button"
-                    >nuestro portal</a>
+                    href="object.partner_id.signup_url"
+                    class="btn btn-primary"
+                    role="button"
+                >nuestro portal</a>
                     <br />
                 </t>
                 <p>Gracias por Preferirnos,</p>

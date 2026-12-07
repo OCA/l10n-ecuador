@@ -61,7 +61,6 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="l10n_latam_base.view_partner_latam_form" />
         <field name="arch" type="xml">
-
             <field name='l10n_latam_identification_type_id' position="attributes">
                 <!--<field name="l10n_ec_is_carrier" invisible="1"/>-->
                 <attribute name="attrs">

@@ -156,10 +156,7 @@ class AccountEdiDocument(models.Model):
                     )
                     if not with_commit:
                         raise UserError(
-                            _(
-                                "This document is being sent"
-                                " by another process already."
-                            )
+                            _("This document is being sent by another process already.")
                         ) from None
                     continue
                 else:
