@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_ec_xml_import_invoice,l10n.ec.xml.import invoice,model_l10n_ec_xml_import,account.group_account_invoice,1,1,1,1
