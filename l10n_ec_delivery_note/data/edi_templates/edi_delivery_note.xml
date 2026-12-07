@@ -7,45 +7,45 @@
         >
             <t t-call="l10n_ec_account_edi.ec_edi_info_tributaria" />
             <infoGuiaRemision>
-                <dirEstablecimiento t-esc="dirEstablecimiento" />
-                <dirPartida t-esc="dirPartida" />
-                <razonSocialTransportista t-esc="razonSocialTransportista" />
+                <dirEstablecimiento t-out="dirEstablecimiento" />
+                <dirPartida t-out="dirPartida" />
+                <razonSocialTransportista t-out="razonSocialTransportista" />
                 <tipoIdentificacionTransportista
-                    t-esc="tipoIdentificacionTransportista"
+                    t-out="tipoIdentificacionTransportista"
                 />
-                <rucTransportista t-esc="rucTransportista" />
+                <rucTransportista t-out="rucTransportista" />
                 <t t-if="rise">
-                    <rise t-esc="rise" />
+                    <rise t-out="rise" />
                 </t>
-                <obligadoContabilidad t-esc="obligadoContabilidad" />
+                <obligadoContabilidad t-out="obligadoContabilidad" />
                 <t t-if="contribuyenteEspecial">
-                    <contribuyenteEspecial t-esc="contribuyenteEspecial" />
+                    <contribuyenteEspecial t-out="contribuyenteEspecial" />
                 </t>
-                <fechaIniTransporte t-esc="fechaIniTransporte" />
-                <fechaFinTransporte t-esc="fechaFinTransporte" />
-                <placa t-esc="placa" />
+                <fechaIniTransporte t-out="fechaIniTransporte" />
+                <fechaFinTransporte t-out="fechaFinTransporte" />
+                <placa t-out="placa" />
             </infoGuiaRemision>
             <destinatarios>
                 <destinatario>
-                    <identificacionDestinatario t-esc="identificacionDestinatario" />
-                    <razonSocialDestinatario t-esc="razonSocialDestinatario" />
-                    <dirDestinatario t-esc="dirDestinatario" />
-                    <motivoTraslado t-esc="motivoTraslado" />
-                    <codEstabDestino t-esc="codEstabDestino" />
-                    <ruta t-esc="ruta" />
-                    <codDocSustento t-esc="codDocSustento" />
-                    <numDocSustento t-esc="numDocSustento" />
-                    <numAutDocSustento t-esc="numAutDocSustento" />
-                    <fechaEmisionDocSustento t-esc="fechaEmisionDocSustento" />
+                    <identificacionDestinatario t-out="identificacionDestinatario" />
+                    <razonSocialDestinatario t-out="razonSocialDestinatario" />
+                    <dirDestinatario t-out="dirDestinatario" />
+                    <motivoTraslado t-out="motivoTraslado" />
+                    <codEstabDestino t-out="codEstabDestino" />
+                    <ruta t-out="ruta" />
+                    <codDocSustento t-out="codDocSustento" />
+                    <numDocSustento t-out="numDocSustento" />
+                    <numAutDocSustento t-out="numAutDocSustento" />
+                    <fechaEmisionDocSustento t-out="fechaEmisionDocSustento" />
                     <t t-if="docAduaneroUnico">
-                        <docAduaneroUnico t-esc="docAduaneroUnico" />
+                        <docAduaneroUnico t-out="docAduaneroUnico" />
                     </t>
                     <detalles t-if="detalles">
                         <detalle t-foreach="detalles" t-as="detalle">
-                            <codigoInterno t-esc="detalle.get('codigoInterno')" />
-                            <codigoAdicional t-esc="detalle.get('codigoAdicional')" />
-                            <descripcion t-esc="detalle.get('descripcion')" />
-                            <cantidad t-esc="detalle.get('cantidad')" />
+                            <codigoInterno t-out="detalle.get('codigoInterno')" />
+                            <codigoAdicional t-out="detalle.get('codigoAdicional')" />
+                            <descripcion t-out="detalle.get('descripcion')" />
+                            <cantidad t-out="detalle.get('cantidad')" />
                             <detallesAdicionales
                                 t-if="detalle.get('detallesAdicionales')"
                             >

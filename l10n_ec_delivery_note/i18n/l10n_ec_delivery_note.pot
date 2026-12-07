@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 15.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,20 +14,20 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
-#, python-format
 msgid " Electronic delivery note error(s)"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
-#, python-format
 msgid " Electronic delivery note info(s)"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
-#, python-format
 msgid " Electronic delivery note warning(s)"
 msgstr ""
 
@@ -43,30 +43,20 @@ msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.backorder_confirmation_form_view
-#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.view_immediate_transfer
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.wizard_input_document_number_form_view
 msgid "00X-00X-0000000XXX"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model:ir.model.fields.selection,name:l10n_ec_delivery_note.selection__res_company__l10n_ec_delivery_note_version__1_0_0
-msgid "1.0.0"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:ir.model.fields.selection,name:l10n_ec_delivery_note.selection__res_company__l10n_ec_delivery_note_version__1_1_0
-msgid "1.1.0"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
 #: model:mail.template,body_html:l10n_ec_delivery_note.email_template_e_delivery_note
 msgid ""
-"<?xml version=\"1.0\"?>\n"
 "<div>\n"
 "                <p>\n"
 "                    Estimado(a) <strong t-out=\"object.partner_id.name\"/>\n"
 "                    <t t-if=\"object.partner_id.parent_id\">\n"
-"                        (<i><span t-out=\"object.partner_id.parent_id.name\"/></i>)\n"
+"                        (<i>\n"
+"                    <span t-out=\"object.partner_id.parent_id.name\"/>\n"
+"                </i>)\n"
 "                    </t>\n"
 "                    ,\n"
 "                </p>\n"
@@ -77,25 +67,25 @@ msgid ""
 "                    .\n"
 "                    Nos complace informarle que su documento electrónico ha sido generado\n"
 "                    con el siguiente detalle:\n"
-"                    <ul>\n"
-"                        <li>\n"
-"                            <strong>Tipo de Documento:</strong>\n"
-"                            <span>Guia de Remisión</span>\n"
-"                        </li>\n"
-"                        <li>\n"
-"                            <strong>Número de Documento:</strong>\n"
-"                            <span t-out=\"object.document_number\"/>\n"
-"                        </li>\n"
-"                        <li>\n"
-"                            <strong>Clave de acceso:</strong>\n"
-"                            <span t-out=\"object.l10n_ec_xml_access_key\"/>\n"
-"                        </li>\n"
-"                        <li t-if=\"object.origin\">\n"
-"                            <strong>Referencia:</strong>\n"
-"                            <span t-out=\"object.origin\"/>\n"
-"                        </li>\n"
-"                    </ul>\n"
-"                </p>\n"
+"                    </p><ul>\n"
+"                    <li>\n"
+"                        <strong>Tipo de Documento:</strong>\n"
+"                        <span>Guia de Remisión</span>\n"
+"                    </li>\n"
+"                    <li>\n"
+"                        <strong>Número de Documento:</strong>\n"
+"                        <span t-out=\"object.document_number\"/>\n"
+"                    </li>\n"
+"                    <li>\n"
+"                        <strong>Clave de acceso:</strong>\n"
+"                        <span t-out=\"object.l10n_ec_xml_access_key\"/>\n"
+"                    </li>\n"
+"                    <li t-if=\"object.origin\">\n"
+"                        <strong>Referencia:</strong>\n"
+"                        <span t-out=\"object.origin\"/>\n"
+"                    </li>\n"
+"                </ul>\n"
+"                \n"
 "                <br/>\n"
 "                <br/>\n"
 "                <t t-if=\"object.partner_id.user_ids and object.partner_id.signup_url\">\n"
@@ -109,16 +99,21 @@ msgid ""
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.view_delivery_note_form
-msgid ""
-"<span attrs=\"{'invisible': ['|', ('state', '!=', 'draft'), ('document_number', '!=', '/')]}\">\n"
-"                                Draft\n"
-"                            </span>"
+#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_config_settings_view_form
+msgid "<span class=\"o_form_label\">Delivery Note</span>"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_partner_carrier_contact_form_view
+#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_partner_carrier_form_view
 msgid "<span class=\"oe_read_only\">-</span>"
+msgstr ""
+
+#. module: l10n_ec_delivery_note
+#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.view_delivery_note_form
+msgid ""
+"<span invisible=\"state != 'draft' or document_number != '/'\">\n"
+"                                Draft\n"
+"                            </span>"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -214,8 +209,8 @@ msgid "Abstract Wizard to encapsulate logic to create new delivery notes"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__l10n_ec_authorization_date
-msgid "Access Key(EC)"
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__l10n_ec_xml_access_key
+msgid "Access Key (EC)"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -246,6 +241,11 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: l10n_ec_delivery_note
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note_line__allowed_uom_ids
+msgid "Allowed Uom"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -288,8 +288,8 @@ msgid "Cancelled"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
-#, python-format
 msgid "Cant'n unlink Delivery Note, Try cancel!"
 msgstr ""
 
@@ -299,11 +299,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_res_users__l10n_ec_car_plate
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_picking__l10n_ec_car_plate
 msgid "Car plate"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note_line__product_uom_category_id
-msgid "Category"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -345,13 +340,6 @@ msgid "Contact"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model:ir.model.fields,help:l10n_ec_delivery_note.field_l10n_ec_delivery_note_line__product_uom_category_id
-msgid ""
-"Conversion between Units of Measure can only occur if they belong to the "
-"same category. The conversion will be made based on the ratios."
-msgstr ""
-
-#. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__country_code
 msgid "Country Code"
 msgstr ""
@@ -362,8 +350,8 @@ msgid "Create Date"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/stock_picking.py:0
-#, python-format
 msgid "Create Delivery Note"
 msgstr ""
 
@@ -381,7 +369,6 @@ msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__l10n_ec_create_delivery_note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__l10n_ec_create_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_picking__l10n_ec_create_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__l10n_ec_create_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__l10n_ec_create_delivery_note
@@ -389,8 +376,8 @@ msgid "Create Delivery note?"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/stock_picking.py:0
-#, python-format
 msgid "Create from %s"
 msgstr ""
 
@@ -420,7 +407,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__dau
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__dau
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__dau
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__dau
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__dau
 msgid "D.A.U."
@@ -445,7 +431,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__delivery_date
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__delivery_date
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__delivery_date
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__delivery_date
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__delivery_date
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.delivery_note_search_view
@@ -453,17 +438,17 @@ msgid "Delivery Date"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
 #: model:ir.actions.report,name:l10n_ec_delivery_note.action_report_delivery_note
 #: model:ir.model,name:l10n_ec_delivery_note.model_l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note_line__delivery_note_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_sale_order__l10n_ec_delivery_note_ids
 #: model:ir.model.fields.selection,name:l10n_ec_delivery_note.selection__l10n_latam_document_type__internal_type__delivery_note
 #: model:ir.ui.menu,name:l10n_ec_delivery_note.delivery_note_menu
+#: model:l10n_latam.document.type,name:l10n_ec_delivery_note.ec_dt_06
+#: model:l10n_latam.document.type,report_name:l10n_ec_delivery_note.ec_dt_06
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_config_settings_form_view
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.stock_picking_form_view
-#, python-format
 msgid "Delivery Note"
 msgstr ""
 
@@ -483,8 +468,18 @@ msgid "Delivery Note Numbers"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#: model:ir.model,name:l10n_ec_delivery_note.model_report_l10n_ec_delivery_note_report_delivery_note
+msgid "Delivery Note Report"
+msgstr ""
+
+#. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__delivery_note_type
 msgid "Delivery Note Type"
+msgstr ""
+
+#. module: l10n_ec_delivery_note
+#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_config_settings_view_form
+msgid "Delivery Note Version"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -518,7 +513,6 @@ msgstr ""
 #: model:ir.actions.act_window,name:l10n_ec_delivery_note.action_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_bank_statement_line__l10n_ec_delivery_note_ids
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_move__l10n_ec_delivery_note_ids
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_payment__l10n_ec_delivery_note_ids
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.sale_order_tree_view_remission
 msgid "Delivery Notes"
 msgstr ""
@@ -550,8 +544,22 @@ msgid "Description"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_edi_document__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_edi_format__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_journal__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_move__display_name
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__display_name
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note_line__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_latam_document_type__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_report_l10n_ec_delivery_note_report_delivery_note__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_res_partner__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_sale_order__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_picking_type__display_name
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__display_name
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_create_delivery_note__display_name
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_create_delivery_note_line__display_name
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__display_name
@@ -561,7 +569,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__document_number
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__document_number
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__document_number
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__document_number
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__document_number
 msgid "Document Number"
@@ -574,9 +581,7 @@ msgid "Document Type"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
 #: model:ir.model.constraint,message:l10n_ec_delivery_note.constraint_l10n_ec_delivery_note_document_number_uniq
-#, python-format
 msgid ""
 "Document number of Delivery Note must be Unique by company, please check"
 msgstr ""
@@ -607,6 +612,11 @@ msgid "EDI format"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#: model:ir.model.fields,help:l10n_ec_delivery_note.field_account_journal__l10n_ec_emission_type
+msgid "Ecuador: whether the journal emits documents electronically."
+msgstr ""
+
+#. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__edi_blocking_level
 msgid "Edi Blocking Level"
 msgstr ""
@@ -632,7 +642,12 @@ msgid "Edi Web Services To Process"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__l10n_ec_xml_access_key
+#: model:ir.model.fields.selection,name:l10n_ec_delivery_note.selection__account_journal__l10n_ec_emission_type__electronic
+msgid "Electronic"
+msgstr ""
+
+#. module: l10n_ec_delivery_note
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__l10n_ec_authorization_date
 msgid "Electronic Authorization Date"
 msgstr ""
 
@@ -647,14 +662,14 @@ msgid "Electronic invoicing"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model:ir.model,name:l10n_ec_delivery_note.model_mail_template
-msgid "Email Templates"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__journal_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_picking__l10n_ec_delivery_note_journal_id
 msgid "Emission Point"
+msgstr ""
+
+#. module: l10n_ec_delivery_note
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_journal__l10n_ec_emission_type
+msgid "Emission Type"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -665,11 +680,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields.selection,name:l10n_ec_delivery_note.selection__l10n_ec_delivery_note__edi_blocking_level__error
 msgid "Error"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.delivery_note_search_view
-msgid "Filters"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -693,11 +703,6 @@ msgid "GR"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.delivery_note_search_view
-msgid "Group by"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_res_config_settings__l10n_ec_send_mail_remission
 msgid "Guía de Remisión?"
 msgstr ""
@@ -713,8 +718,22 @@ msgid "How many EDIs are in error for this move ?"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_edi_document__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_edi_format__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_journal__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_account_move__id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note_line__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_latam_document_type__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_report_l10n_ec_delivery_note_report_delivery_note__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_res_partner__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_sale_order__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_picking__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_picking_type__id
+#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_create_delivery_note__id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_create_delivery_note_line__id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__id
@@ -732,24 +751,18 @@ msgid "Icon to indicate an exception activity."
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_partner_carrier_contact_form_view
+#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_partner_carrier_form_view
 msgid "Identification Number"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,help:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_needaction
-#: model:ir.model.fields,help:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_unread
 msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,help:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:ir.model,name:l10n_ec_delivery_note.model_stock_immediate_transfer
-msgid "Immediate Transfer"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -768,8 +781,8 @@ msgid "Internal Type"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
-#, python-format
 msgid ""
 "Invalid delivery note configuration:\n"
 "\n"
@@ -779,7 +792,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__invoice_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__invoice_id
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__invoice_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__invoice_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__invoice_id
 msgid "Invoice"
@@ -807,8 +819,8 @@ msgid "Is Follower"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#: model:ir.model,name:l10n_ec_delivery_note.model_account_journal
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__l10n_ec_journal_id
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__l10n_ec_journal_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__l10n_ec_journal_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__l10n_ec_journal_id
 msgid "Journal"
@@ -817,15 +829,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model,name:l10n_ec_delivery_note.model_account_move
 msgid "Journal Entry"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note____last_update
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note_line____last_update
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_create_delivery_note____last_update
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_create_delivery_note_line____last_update
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number____last_update
-msgid "Last Modified on"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -859,11 +862,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_create_delivery_note_line__location_dest_id
 msgid "Location Dest"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_main_attachment_id
-msgid "Main Attachment"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -919,7 +917,6 @@ msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__note
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.view_delivery_note_form
@@ -932,7 +929,7 @@ msgid "Notes"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_partner_carrier_contact_form_view
+#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_partner_carrier_form_view
 msgid "Number"
 msgstr ""
 
@@ -948,17 +945,12 @@ msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,help:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_needaction_counter
-msgid "Number of messages which requires an action"
+msgid "Number of messages requiring action"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,help:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:ir.model.fields,help:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_unread_counter
-msgid "Number of unread messages"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -970,7 +962,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__partner_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__partner_id
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__partner_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__partner_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_create_delivery_note_line__partner_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__partner_id
@@ -980,7 +971,6 @@ msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__picking_id
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__picking_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__picking_id
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__picking_id
 msgid "Picking"
@@ -1002,20 +992,26 @@ msgid "Pickings related"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: code:addons/l10n_ec_delivery_note/models/stock_picking.py:0
-#, python-format
-msgid "Please add some lines to move"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/account_edi_format.py:0
-#, python-format
 msgid "Please enter DNI/RUC to partner: %s"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__access_url
 msgid "Portal Access URL"
+msgstr ""
+
+#. module: l10n_ec_delivery_note
+#: model:ir.model.fields.selection,name:l10n_ec_delivery_note.selection__account_journal__l10n_ec_emission_type__pre_printed
+msgid "Pre Printed"
+msgstr ""
+
+#. module: l10n_ec_delivery_note
+#. odoo-python
+#: code:addons/l10n_ec_delivery_note/report/report_delivery_note.py:0
+msgid ""
+"Pre-printed delivery note PDF report is not implemented yet (%(notes)s)."
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -1047,7 +1043,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__rise
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__rise
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__rise
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__rise
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__rise
 msgid "R.I.S.E"
@@ -1141,9 +1136,9 @@ msgid ""
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
 #: code:addons/l10n_ec_delivery_note/wizard/wizard_input_document_number.py:0
-#, python-format
 msgid "The Delivery Date can't less than transfer date, please check"
 msgstr ""
 
@@ -1172,17 +1167,16 @@ msgid "The commercial entity that will be used for this delivery note"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/wizard/wizard_create_delivery_note.py:0
-#, python-format
 msgid ""
 "The delivery note cannot be processed because the sale orders: %s do not "
 "have an invoice generated"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/wizard/wizard_create_delivery_note.py:0
-#: code:addons/l10n_ec_delivery_note/wizard/wizard_input_document_number.py:0
-#, python-format
 msgid ""
 "The delivery note: %(picking_name)s cannot be processed in internal "
 "transfers created from the sales order: %(sale_name)s"
@@ -1201,8 +1195,8 @@ msgid "This days are added to transfer date on delivery notes"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/account_edi_document.py:0
-#, python-format
 msgid "This document is being sent by another process already."
 msgstr ""
 
@@ -1224,7 +1218,6 @@ msgstr ""
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__transfer_date
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_backorder_confirmation__transfer_date
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_stock_immediate_transfer__transfer_date
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_abstract_delivery_note__transfer_date
 #: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_wizard_input_document_number__transfer_date
 #: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.delivery_note_search_view
@@ -1247,23 +1240,13 @@ msgid "Transfer information"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
-#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_partner_carrier_contact_form_view
+#: model_terms:ir.ui.view,arch_db:l10n_ec_delivery_note.res_partner_carrier_form_view
 msgid "Type"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
 #: model:ir.model.fields,help:l10n_ec_delivery_note.field_l10n_ec_delivery_note__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_unread
-msgid "Unread Messages"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:ir.model.fields,field_description:l10n_ec_delivery_note.field_l10n_ec_delivery_note__message_unread_counter
-msgid "Unread Messages Counter"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
@@ -1314,76 +1297,67 @@ msgid "Wizard to enter document number to delivery note"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/wizard/wizard_create_delivery_note.py:0
-#, python-format
 msgid "You can only group transfers from the same company, please check"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
-#, python-format
 msgid ""
 "You cannot create the delivery note electronic %s with a date later than the"
 " current one"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note_line.py:0
-#, python-format
 msgid ""
 "You cannot perform the move because the unit of measure: %(unit_name)s has a"
 " different category as the product unit of measure: %(categ_name)s."
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/stock_picking.py:0
-#, python-format
+#: code:addons/l10n_ec_delivery_note/wizard/wizard_input_document_number.py:0
 msgid ""
-"You cannot validate a transfer if has lines with quantity done equals to "
-"zero.Please, switch to Edit mode and input the done quantities."
+"You cannot validate multiple transfers with 'Create Delivery note?' enabled "
+"at once. Please validate them individually or use the 'Create Delivery Note'"
+" wizard."
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/delivery_note.py:0
-#, python-format
 msgid "You must be enter at least a line, please verify"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/account_edi_format.py:0
-#, python-format
 msgid ""
 "You must set Identification type as RUC, DNI or Passport for ecuadorian "
 "company, on partner %s"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/account_edi_format.py:0
-#, python-format
 msgid "You must set XML Version for Delivery Note company %s"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/account_edi_format.py:0
-#, python-format
 msgid "You must set delivery address for receiver: %s"
 msgstr ""
 
 #. module: l10n_ec_delivery_note
+#. odoo-python
 #: code:addons/l10n_ec_delivery_note/models/account_edi_format.py:0
-#, python-format
 msgid "You must set vat identification for carrier: %s"
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: code:addons/l10n_ec_delivery_note/models/stock_picking.py:0
-#, python-format
-msgid "You need to supply a Lot/Serial number for product %s."
-msgstr ""
-
-#. module: l10n_ec_delivery_note
-#: model:mail.template,report_name:l10n_ec_delivery_note.email_template_e_delivery_note
-msgid "{{ object._l10n_ec_get_document_name() }}"
 msgstr ""
 
 #. module: l10n_ec_delivery_note

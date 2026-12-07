@@ -53,7 +53,7 @@
                     <tr>
                         <td>
                             <strong>Departure point:</strong>
-                            <span t-esc="emission_address.street" />
+                            <span t-out="emission_address.street" />
                         </td>
                         <td>
                             <strong>Start date Transportation:</strong>
@@ -107,7 +107,7 @@
                     <tr name="punto_llegada">
                         <td colspan="3">
                             <strong>Destination (Arrival Point):</strong>
-                            <span t-esc="o.delivery_address_id.street or 'NA'" />
+                            <span t-out="o.delivery_address_id.street or 'NA'" />
                         </td>
                     </tr>
                     <tr name="identification_addressee">
@@ -122,7 +122,7 @@
                         <td>
                             <strong>Info. Contact:</strong>
                             <span
-                                t-esc="'%s %s' % (o.partner_id and (o.partner_id.phone or o.partner_id.mobile) or '', o.partner_id.name) or ''"
+                                t-out="'%s %s' % (o.partner_id.phone or '', o.partner_id.name or '')"
                             />
                         </td>
                     </tr>

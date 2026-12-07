@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -11,36 +11,59 @@ class DeliveryNoteLine(models.Model):
         "l10n_ec.delivery.note",
         "Delivery Note",
         ondelete="cascade",
+        bypass_search_access=True,
         index=True,
-        auto_join=True,
     )
-    product_id = fields.Many2one(
-        "product.product", "Product", index=True, auto_join=True
+    product_id = fields.Many2one("product.product", "Product", index=True)
+    allowed_uom_ids = fields.Many2many(
+        "uom.uom",
+        compute="_compute_allowed_uom_ids",
     )
-    product_uom_category_id = fields.Many2one(related="product_id.uom_id.category_id")
     product_uom_id = fields.Many2one(
         "uom.uom",
         string="UoM",
         ondelete="restrict",
-        domain="[('category_id', '=', product_uom_category_id)]",
+        domain="[('id', 'in', allowed_uom_ids)]",
     )
-    product_qty = fields.Float("Quantity", digits="Product Unit of Measure")
+    product_qty = fields.Float("Quantity", digits="Product Unit")
     production_lot_id = fields.Many2one(
-        "stock.production.lot",
+        "stock.lot",
         "Production Lot",
         index=True,
         domain="[('product_id', '=', product_id)]",
     )
-    move_id = fields.Many2one(
-        "stock.move", "Stock Move", required=False, index=True, auto_join=True
-    )
+    move_id = fields.Many2one("stock.move", "Stock Move", required=False, index=True)
     move_line_id = fields.Many2one(
-        "stock.move.line", "Stock Move line", required=False, index=True, auto_join=True
+        "stock.move.line", "Stock Move line", required=False, index=True
     )
     company_id = fields.Many2one(
         "res.company", "Company", related="delivery_note_id.company_id", store=True
     )
     description = fields.Char()
+
+    @api.depends("product_id", "product_id.uom_id", "product_id.uom_ids")
+    def _compute_allowed_uom_ids(self):
+        for line in self:
+            base_uom = line.product_id.uom_id
+            if not base_uom:
+                line.allowed_uom_ids = self.env["uom.uom"]
+                continue
+            allowed = (
+                base_uom
+                | line.product_id.uom_ids
+                | line.sudo().product_id.seller_ids.product_uom_id
+            )
+            if base_uom.parent_path:
+                root_id = base_uom.parent_path.split("/")[0]
+                allowed |= (
+                    self.env["uom.uom"]
+                    .with_context(active_test=True)
+                    .search([("parent_path", "=like", f"{root_id}/%")])
+                    .filtered(
+                        lambda u, base_uom=base_uom: u._has_common_reference(base_uom)
+                    )
+                )
+            line.allowed_uom_ids = allowed
 
     @api.onchange(
         "product_id",
@@ -53,22 +76,18 @@ class DeliveryNoteLine(models.Model):
     @api.constrains("product_id", "product_uom_id")
     def _check_product_uom(self):
         for line in self:
-            if (
-                line.product_id
-                and line.product_uom_id
-                and line.product_id.uom_id.category_id
-                != line.product_uom_id.category_id
-            ):
+            if not (line.product_id and line.product_uom_id and line.product_id.uom_id):
+                continue
+            if not line.product_uom_id._has_common_reference(line.product_id.uom_id):
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "You cannot perform the move "
-                        "because the unit of measure: %(unit_name)s has a different category "
-                        "as the product unit of measure: %(categ_name)s."
+                        "because the unit of measure: %(unit_name)s has a "
+                        "different category "
+                        "as the product unit of measure: %(categ_name)s.",
+                        unit_name=line.product_uom_id.display_name,
+                        categ_name=line.product_id.uom_id.display_name,
                     )
-                    % {
-                        "unit_name": line.product_uom_id.display_name,
-                        "categ_name": line.product_id.uom_id.category_id.display_name,
-                    }
                 )
 
     @api.model
@@ -78,7 +97,7 @@ class DeliveryNoteLine(models.Model):
             "product_id": stock_move_line.product_id.id,
             "description": stock_move_line.move_id.sale_line_id.name
             or stock_move_line.product_id.name,
-            "product_qty": stock_move_line.qty_done,
+            "product_qty": stock_move_line.quantity,
             "product_uom_id": stock_move_line.product_uom_id.id,
             "move_id": stock_move_line.move_id.id,
             "move_line_id": stock_move_line.id,
@@ -100,7 +119,9 @@ class DeliveryNoteLine(models.Model):
             "cantidad": EdiDocument._l10n_ec_number_format(
                 self.product_qty, decimals=6
             ),
-            "detallesAdicionales": self._l10n_ec_get_delivery_note_edi_additional_data(),
+            "detallesAdicionales": (
+                self._l10n_ec_get_delivery_note_edi_additional_data()
+            ),
         }
         return res
 

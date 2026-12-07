@@ -1,6 +1,6 @@
 from dateutil.relativedelta import relativedelta
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import DEFAULT_SERVER_DATE_FORMAT as DF
 
@@ -16,7 +16,14 @@ class WizardAbstractDeliveryNote(models.AbstractModel):
         comodel_name="account.journal",
         string="Journal",
         readonly=True,
-        check_company=True,
+        # No ``check_company``: this field lives on an AbstractModel whose two
+        # implementations (``wizard.input.document.number`` and
+        # ``stock.backorder.confirmation``) are TransientModels with neither
+        # ``company_id`` nor ``company_ids``, so the ORM cannot build the
+        # company domain and logs "Couldn't generate a company-dependent
+        # domain" for every one of them. The wizards are stateless
+        # confirmations that copy the journal off the picking, so there is
+        # nothing for the check to protect.
         domain=[("l10n_latam_internal_type", "=", "delivery_note")],
     )
     document_number = fields.Char()
@@ -35,9 +42,15 @@ class WizardAbstractDeliveryNote(models.AbstractModel):
                 days=self.env.company.l10n_ec_delivery_note_days
             )
 
-    @api.onchange("delivery_date")
     @api.constrains("transfer_date", "delivery_date")
     def _check_transfer_dates(self):
+        self._l10n_ec_check_transfer_dates()
+
+    @api.onchange("delivery_date")
+    def _onchange_delivery_date(self):
+        self._l10n_ec_check_transfer_dates()
+
+    def _l10n_ec_check_transfer_dates(self):
         for wizard in self:
             if (
                 wizard.transfer_date
@@ -45,7 +58,9 @@ class WizardAbstractDeliveryNote(models.AbstractModel):
                 and wizard.delivery_date < wizard.transfer_date
             ):
                 raise ValidationError(
-                    _("The Delivery Date can't less than transfer date, please check")
+                    self.env._(
+                        "The Delivery Date can't less than transfer date, please check"
+                    )
                 )
 
     @api.model
@@ -53,11 +68,28 @@ class WizardAbstractDeliveryNote(models.AbstractModel):
         picking_model = self.env["stock.picking"]
         res = super().default_get(fields_list)
         company = self.env.company
-        picking_id = (
-            res.get("picking_id", False)
-            or self.env.context.get("active_id", False)
-            or None
-        )
+        picking_id = res.get("picking_id", False)
+        if not picking_id and self._name == "stock.backorder.confirmation":
+            pick_ids = []
+            for cmd in res.get("pick_ids") or []:
+                if isinstance(cmd, (list, tuple)):
+                    if cmd[0] == 6 and cmd[2]:
+                        pick_ids.extend(cmd[2])
+                    elif cmd[0] == 4 and cmd[1]:
+                        pick_ids.append(cmd[1])
+                elif isinstance(cmd, int):
+                    pick_ids.append(cmd)
+            if pick_ids:
+                candidate_pickings = picking_model.browse(pick_ids)
+                dn_picking = candidate_pickings.filtered(
+                    lambda p: (
+                        p.l10n_ec_create_delivery_note
+                        and p.picking_type_id.code in ("outgoing", "internal")
+                    )
+                )[:1]
+                picking_id = (dn_picking or candidate_pickings[:1]).id
+        if not picking_id:
+            picking_id = self.env.context.get("active_id", False) or None
         if picking_id:
             picking = picking_model.browse(picking_id)
             partner_id = None
@@ -102,9 +134,21 @@ class WizardInputDocumentNumber(models.TransientModel):
     _description = "Wizard to enter document number to delivery note"
 
     def action_create_delivery_note(self):
-        res = self.create_delivery_note()
-        self.picking_id._action_done()
-        return res
+        self.create_delivery_note()
+        # Complete the validation of every transfer that was pending when the
+        # wizard was opened, not only the one the delivery note was created for.
+        picking_ids = (
+            self.env.context.get("button_validate_picking_ids") or self.picking_id.ids
+        )
+        res = (
+            self.env["stock.picking"]
+            .browse(picking_ids)
+            .with_context(l10n_ec_skip_delivery_note_wizard=True)
+            .button_validate()
+        )
+        if isinstance(res, dict):
+            return res
+        return {"type": "ir.actions.act_window_close"}
 
 
 class StockBackorderConfirmation(models.TransientModel):
@@ -112,40 +156,41 @@ class StockBackorderConfirmation(models.TransientModel):
     _name = "stock.backorder.confirmation"
 
     def process(self):
-        res = super().process()
-        if self.picking_id.l10n_ec_create_delivery_note:
-            self.create_delivery_note()
+        # ``process()`` re-enters ``button_validate()`` with ``skip_backorder``,
+        # so suppress the delivery note wizard here and create the note once the
+        # transfer is validated.
+        res = super(
+            StockBackorderConfirmation,
+            self.with_context(l10n_ec_skip_delivery_note_wizard=True),
+        ).process()
+        self._l10n_ec_create_delivery_note_from_backorder()
         return res
 
     def process_cancel_backorder(self):
-        res = super().process_cancel_backorder()
-        if self.picking_id.l10n_ec_create_delivery_note:
-            self.create_delivery_note()
+        res = super(
+            StockBackorderConfirmation,
+            self.with_context(l10n_ec_skip_delivery_note_wizard=True),
+        ).process_cancel_backorder()
+        self._l10n_ec_create_delivery_note_from_backorder()
         return res
 
-
-class StockImmediateTransfer(models.TransientModel):
-    _inherit = ["wizard.abstract.delivery.note", "stock.immediate.transfer"]
-    _name = "stock.immediate.transfer"
-
-    def process(self):
-        res = super().process()
-        if self.picking_id.l10n_ec_create_delivery_note:
-            if self.picking_id.sale_id and (
-                self.picking_id.location_id
-                and self.picking_id.location_dest_id.usage == "internal"
-            ):
-                raise UserError(
-                    _(
-                        "The delivery note: %(picking_name)s cannot be processed in internal "
-                        "transfers created from the sales order: %(sale_name)s"
-                    )
-                    % (
-                        {
-                            "picking_name": self.picking_id.name,
-                            "sale_name": self.picking_id.sale_id.name,
-                        }
-                    )
+    def _l10n_ec_create_delivery_note_from_backorder(self):
+        pickings = self.pick_ids.filtered(
+            lambda p: (
+                p.l10n_ec_create_delivery_note
+                and p.picking_type_id.code in ("outgoing", "internal")
+            )
+        )
+        if not pickings:
+            return
+        if len(pickings) > 1:
+            raise UserError(
+                self.env._(
+                    "You cannot validate multiple transfers with 'Create Delivery "
+                    "note?' enabled at once. Please validate them individually or use "
+                    "the 'Create Delivery Note' wizard."
                 )
-            self.create_delivery_note()
-        return res
+            )
+        if self.picking_id != pickings:
+            self.picking_id = pickings
+        self.create_delivery_note()

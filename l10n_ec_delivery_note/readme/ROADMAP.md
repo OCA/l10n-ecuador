@@ -1,0 +1,2 @@
+- Implement a dedicated QWeb PDF template for pre-printed delivery notes (`l10n_ec_emission_type = 'pre_printed'`) instead of raising a `UserError` in `report.l10n_ec_delivery_note.report_delivery_note`.
+- Migrate legacy XML IDs to follow standard OCA naming conventions in a future major release.
