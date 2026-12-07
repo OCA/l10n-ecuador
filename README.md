@@ -25,6 +25,7 @@ addon | version | maintainers | summary
 [l10n_ec_base](l10n_ec_base/) | 17.0.1.0.2 |  | Ecuadorian Localization
 [l10n_ec_credit_note](l10n_ec_credit_note/) | 17.0.1.0.0 |  | Credit Notes extension for Ecuador
 [l10n_ec_withhold](l10n_ec_withhold/) | 17.0.1.0.1 |  | Electronic Withholding adapted Ecuadorian localization
+[payment_payphone](payment_payphone/) | 17.0.1.0.0 |  | Payphone Payment Provider
 
 [//]: # (end addons)
 
