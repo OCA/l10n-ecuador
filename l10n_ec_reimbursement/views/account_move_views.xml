@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- A single page covers both Ecuadorian EDI reimbursement documents:
+         sales invoices (out_invoice, codDocReembolso 41) and purchase
+         liquidations (in_invoice / purchase_liquidation, codDoc 03). Because
+         the liquidation form is a primary view on account.view_move_form,
+         inheriting l10n_ec_account_edi.view_move_form composes into both. -->
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.reimbursement</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="l10n_ec_account_edi.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@id='other_tab']" position="before">
+                <page
+                    string="Reimbursements"
+                    name="l10n_ec_reimbursement"
+                    invisible="country_code != 'EC' or not ((move_type == 'out_invoice' and l10n_latam_internal_type == 'invoice') or (move_type == 'in_invoice' and l10n_latam_internal_type == 'purchase_liquidation'))"
+                >
+                    <field name="reimbursement_ids" readonly="state != 'draft'">
+                        <list editable="bottom">
+                            <field name="company_id" column_invisible="1" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="document_type_id" />
+                            <field name="partner_id" />
+                            <field name="sri_number" />
+                            <field name="issue_date" />
+                            <field name="auth_number" />
+                            <field name="tax_id" />
+                            <field name="taxed_base" sum="Taxed Base" />
+                            <field name="no_tax_base" sum="No-Object Base" />
+                            <field name="exempt_base" sum="Exempt Base" />
+                            <field name="iva_amount" sum="VAT" />
+                            <field name="base_amount" sum="Total Base" />
+                        </list>
+                        <form string="Reimbursed Voucher">
+                            <group>
+                                <group string="Voucher">
+                                    <field name="company_id" invisible="1" />
+                                    <field name="currency_id" invisible="1" />
+                                    <field name="document_type_id" />
+                                    <field name="partner_id" />
+                                    <field name="sri_number" />
+                                    <field name="issue_date" />
+                                    <field name="auth_number" />
+                                </group>
+                                <group string="Amounts">
+                                    <field name="tax_id" />
+                                    <field name="taxed_base" />
+                                    <field name="iva_amount" />
+                                    <field name="no_tax_base" />
+                                    <field name="exempt_base" />
+                                    <field name="base_amount" />
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
