@@ -35,24 +35,31 @@
             <form>
                 <header>
                     <button name="action_load_receipts" string="Load Receipts" type="object"
-                            class="btn-primary" invisible="state != 'draft' or line_ids"/>
+                            class="btn-primary" invisible="state != 'draft' or line_ids"
+                            groups="purchase.group_purchase_user"/>
                     <button name="action_load_receipts" string="Reload Receipts" type="object"
-                            invisible="state not in ('draft', 'calculated') or not line_ids"/>
+                            invisible="state not in ('draft', 'calculated') or not line_ids"
+                            groups="purchase.group_purchase_user"/>
                     <button name="action_calculate" string="Calculate" type="object"
-                            class="btn-primary" invisible="state not in ('draft', 'calculated')"/>
+                            class="btn-primary" invisible="state not in ('draft', 'calculated')"
+                            groups="purchase.group_purchase_user"/>
                     <button name="action_publish" string="Publish" type="object"
-                            class="btn-primary" invisible="state != 'calculated'"/>
+                            class="btn-primary" invisible="state != 'calculated'"
+                            groups="purchase.group_purchase_user"/>
                     <button name="action_create_landed_cost" string="Create Landed Cost" type="object"
-                            class="btn-primary" invisible="state != 'published' or landed_cost_id"/>
+                            class="btn-primary" invisible="state != 'published' or landed_cost_id"
+                            groups="stock.group_stock_manager"/>
                     <button name="action_create_customs_bill" string="Create Customs Bill" type="object"
-                            class="btn-primary" invisible="state != 'published' or customs_bill_id"/>
+                            class="btn-primary" invisible="state != 'published' or customs_bill_id"
+                            groups="account.group_account_invoice"/>
                     <button name="%(action_report_l10n_ec_import)d" string="Print" type="action"
                             invisible="state == 'draft'"/>
                     <button name="action_export_xlsx" string="Excel" type="object" invisible="state == 'draft'"/>
                     <button name="action_reset_draft" string="Reset to Draft" type="object"
-                            invisible="state not in ('published', 'cancel')"/>
+                            invisible="state not in ('published', 'cancel')"
+                            groups="purchase.group_purchase_user"/>
                     <button name="action_cancel" string="Cancel" type="object"
-                            invisible="state == 'cancel'"/>
+                            invisible="state == 'cancel'" groups="purchase.group_purchase_user"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,calculated,published"/>
                 </header>
                 <sheet>
@@ -70,11 +77,13 @@
                             <field name="vendor_bill_count" widget="statinfo" string="Vendor Bills"/>
                         </button>
                         <button name="action_view_landed_cost" type="object" class="oe_stat_button"
-                                icon="fa-plus-square" invisible="not landed_cost_id">
+                                icon="fa-plus-square" invisible="not landed_cost_id"
+                                groups="stock.group_stock_manager">
                             <span>Landed Cost</span>
                         </button>
                         <button name="action_view_customs_bill" type="object" class="oe_stat_button"
-                                icon="fa-university" invisible="not customs_bill_id">
+                                icon="fa-university" invisible="not customs_bill_id"
+                                groups="account.group_account_invoice">
                             <span>Customs Bill</span>
                         </button>
                     </div>

@@ -33,3 +33,8 @@ access_l10n_ec_import_cost_user,l10n_ec.import.cost user,model_l10n_ec_import_co
 access_l10n_ec_import_cost_account,l10n_ec.import.cost accountant,model_l10n_ec_import_cost,account.group_account_invoice,1,0,0,0
 access_l10n_ec_import_revision_user,l10n_ec.import.revision user,model_l10n_ec_import_revision,purchase.group_purchase_user,1,1,1,1
 access_l10n_ec_import_revision_account,l10n_ec.import.revision accountant,model_l10n_ec_import_revision,account.group_account_invoice,1,0,0,0
+access_l10n_ec_import_stock,l10n_ec.import stock,model_l10n_ec_import,stock.group_stock_user,1,0,0,0
+access_l10n_ec_import_line_stock,l10n_ec.import.line stock,model_l10n_ec_import_line,stock.group_stock_user,1,0,0,0
+access_l10n_ec_import_tribute_stock,l10n_ec.import.tribute stock,model_l10n_ec_import_tribute,stock.group_stock_user,1,0,0,0
+access_l10n_ec_import_cost_stock,l10n_ec.import.cost stock,model_l10n_ec_import_cost,stock.group_stock_user,1,0,0,0
+access_l10n_ec_import_revision_stock,l10n_ec.import.revision stock,model_l10n_ec_import_revision,stock.group_stock_user,1,0,0,0

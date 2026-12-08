@@ -270,8 +270,8 @@ class L10nEcImport(models.Model):
             ))
 
         # 1. Freight and insurance allocated by FOB value -> CIF.
-        freight_split = self._split_by_weight(self.freight_amount, lines, lines.mapped("fob_amount"))
-        insurance_split = self._split_by_weight(self.insurance_amount, lines, lines.mapped("fob_amount"))
+        freight_split = self._split_by_base(self.freight_amount, lines, lines.mapped("fob_amount"))
+        insurance_split = self._split_by_base(self.insurance_amount, lines, lines.mapped("fob_amount"))
         for line in lines:
             line.write({
                 "freight_amount": freight_split[line],
@@ -289,7 +289,7 @@ class L10nEcImport(models.Model):
         for tariff, fixed in fixed_by_tariff.items():
             if fixed:
                 tariff_lines = lines.filtered(lambda line, t=tariff: line.tariff_id == t)
-                split = self._split_by_weight(fixed, tariff_lines, tariff_lines.mapped("cif_amount"))
+                split = self._split_by_base(fixed, tariff_lines, tariff_lines.mapped("cif_amount"))
                 for line, value in split.items():
                     advalorem[line] += value
 
@@ -326,7 +326,7 @@ class L10nEcImport(models.Model):
             make("vat", vat_base, self.vat_rate, vat_base * self.vat_rate / 100.0)
         self.state = "calculated"
 
-    def _split_by_weight(self, total, records, weights):
+    def _split_by_base(self, total, records, weights):
         """Split ``total`` among ``records`` proportionally to ``weights``; the
         rounding difference goes to the last record so the sum is exact."""
         cur = self.company_id.currency_id
@@ -357,12 +357,14 @@ class L10nEcImport(models.Model):
 
     def action_reset_draft(self):
         for imp in self:
-            if imp.landed_cost_id.state == "done":
-                raise UserError(self.env._("The landed cost %s is already validated.", imp.landed_cost_id.name))
-            if imp.customs_bill_id.state == "posted":
-                raise UserError(self.env._("The customs bill %s is already posted.", imp.customs_bill_id.name))
-        self.landed_cost_id.filtered(lambda lc: lc.state == "draft").unlink()
-        self.customs_bill_id.filtered(lambda m: m.state == "draft").unlink()
+            landed_cost = imp.sudo().landed_cost_id
+            bill = imp.sudo().customs_bill_id
+            if landed_cost.state == "done":
+                raise UserError(self.env._("The landed cost %s is already validated.", landed_cost.name))
+            if bill.state == "posted":
+                raise UserError(self.env._("The customs bill %s is already posted.", bill.name))
+        self.sudo().landed_cost_id.filtered(lambda lc: lc.state == "draft").unlink()
+        self.sudo().customs_bill_id.filtered(lambda m: m.state == "draft").unlink()
         self.write({"state": "draft"})
         return True
 
@@ -385,7 +387,8 @@ class L10nEcImport(models.Model):
     def action_create_landed_cost(self):
         self.ensure_one()
         self._check_published()
-        if self.landed_cost_id and self.landed_cost_id.state != "cancel":
+        current = self.sudo().landed_cost_id
+        if current and current.state != "cancel":
             return self.action_view_landed_cost()
         cost_lines = []
 
@@ -425,21 +428,21 @@ class L10nEcImport(models.Model):
             }))
         if not cost_lines:
             raise UserError(self.env._("There is no amount to add to the stock value."))
-        landed_cost = self.env["stock.landed.cost"].with_company(self.company_id).create({
+        landed_cost = self.env["stock.landed.cost"].sudo().with_company(self.company_id).create({
             "date": self.date,
             "picking_ids": [Command.set(self.line_ids.move_ids.picking_id.ids)],
-            "vendor_bill_id": self.customs_bill_id.id,
+            "vendor_bill_id": self.sudo().customs_bill_id.id,
             "description": self.env._("Import %(name)s - DAI %(dai)s", name=self.name, dai=self.dai_number or "-"),
             "cost_lines": cost_lines,
         })
         landed_cost.compute_landed_cost()
-        self.landed_cost_id = landed_cost
+        self.sudo().write({"landed_cost_id": landed_cost.id})
         return self.action_view_landed_cost()
 
     def action_create_customs_bill(self):
         self.ensure_one()
         self._check_published()
-        if self.customs_bill_id:
+        if self.sudo().customs_bill_id:
             return self.action_view_customs_bill()
         partner = self.customs_partner_id or self.company_id.l10n_ec_customs_partner_id
         if not partner:
@@ -485,9 +488,10 @@ class L10nEcImport(models.Model):
         if self.company_id.l10n_ec_import_journal_id:
             vals["journal_id"] = self.company_id.l10n_ec_import_journal_id.id
         bill = self.env["account.move"].with_company(self.company_id).create(vals)
-        self.customs_bill_id = bill
-        if self.landed_cost_id and not self.landed_cost_id.vendor_bill_id:
-            self.landed_cost_id.vendor_bill_id = bill
+        self.sudo().write({"customs_bill_id": bill.id})
+        landed_cost = self.sudo().landed_cost_id
+        if landed_cost and not landed_cost.vendor_bill_id:
+            landed_cost.vendor_bill_id = bill
         return self.action_view_customs_bill()
 
     # ------------------------------------------------------------------
@@ -495,11 +499,11 @@ class L10nEcImport(models.Model):
     # ------------------------------------------------------------------
     def action_view_landed_cost(self):
         self.ensure_one()
-        return records_action(self.landed_cost_id, self.env._("Landed Cost"))
+        return records_action(self.sudo().landed_cost_id, self.env._("Landed Cost"))
 
     def action_view_customs_bill(self):
         self.ensure_one()
-        return records_action(self.customs_bill_id, self.env._("Customs Bill"))
+        return records_action(self.sudo().customs_bill_id, self.env._("Customs Bill"))
 
     def action_view_vendor_bills(self):
         self.ensure_one()

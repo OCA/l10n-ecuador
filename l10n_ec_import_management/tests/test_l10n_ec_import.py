@@ -100,18 +100,6 @@ class TestL10nEcImport(L10nEcImportCommon):
         with self.assertRaises(UserError):
             imp.action_reset_draft()
 
-    def test_07_print_and_excel(self):
-        imp = self._new_import()
-        imp.action_publish()
-        action = imp.action_export_xlsx()
-        self.assertEqual(action["type"], "ir.actions.act_url")
-        attachment = self.env["ir.attachment"].search([("res_model", "=", imp._name), ("res_id", "=", imp.id)])
-        self.assertEqual(attachment.mimetype.split(".")[-1], "sheet")
-        html, _fmt = self.env["ir.actions.report"]._render_qweb_html(
-            "l10n_ec_import_management.action_report_l10n_ec_import", imp.ids
-        )
-        self.assertIn(imp.dai_number.encode(), html)
-
     def test_06_freight_to_stock_and_block_rule(self):
         self.tariff.rule_ids = [
             Command.clear(),
@@ -130,3 +118,15 @@ class TestL10nEcImport(L10nEcImportCommon):
             imp.landed_cost_id.amount_total,
             imp.amount_advalorem + imp.amount_fodinfa + imp.amount_freight,
         )
+
+    def test_07_print_and_excel(self):
+        imp = self._new_import()
+        imp.action_publish()
+        action = imp.action_export_xlsx()
+        self.assertEqual(action["type"], "ir.actions.act_url")
+        attachment = self.env["ir.attachment"].search([("res_model", "=", imp._name), ("res_id", "=", imp.id)])
+        self.assertEqual(attachment.mimetype.split(".")[-1], "sheet")
+        html, _fmt = self.env["ir.actions.report"]._render_qweb_html(
+            "l10n_ec_import_management.action_report_l10n_ec_import", imp.ids
+        )
+        self.assertIn(imp.dai_number.encode(), html)

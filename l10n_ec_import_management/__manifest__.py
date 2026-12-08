@@ -34,7 +34,7 @@ No se conecta con ECUAPASS/SENAE.
     "category": "Accounting/Localizations",
     "countries": ["ec"],
     "license": "AGPL-3",
-    "author": "OCA , Leonarfo Gomez",
+    "author": "Odoo Community Association (OCA), Leonardo Gomez",
     "website": "https://github.com/OCA/l10n-ecuador",
     "depends": ["purchase_stock", "stock_landed_costs", "mail"],
     "external_dependencies": {"python": ["xlsxwriter"]},
