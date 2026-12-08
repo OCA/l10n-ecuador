@@ -221,6 +221,6 @@ canton_2302,base.ec,base.state_ec_23,2302,LA CONCORDIA
 canton_2401,base.ec,base.state_ec_24,2401,SANTA ELENA
 canton_2402,base.ec,base.state_ec_24,2402,LA LIBERTAD
 canton_2403,base.ec,base.state_ec_24,2403,SALINAS
-canton_9001,base.ec,base.state_ec_90,9001,LAS GOLONDRINAS
-canton_9003,base.ec,base.state_ec_90,9003,MANGA DEL CURA
-canton_9004,base.ec,base.state_ec_90,9004,EL PIEDRERO
+canton_9001,base.ec,l10n_ec_ote.state_ec_90,9001,LAS GOLONDRINAS
+canton_9003,base.ec,l10n_ec_ote.state_ec_90,9003,MANGA DEL CURA
+canton_9004,base.ec,l10n_ec_ote.state_ec_90,9004,EL PIEDRERO
