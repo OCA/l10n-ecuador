@@ -1,0 +1,1 @@
+odoo-addon-l10n_ec_hr_employee @ git+https://github.com/OCA/l10n-ecuador.git@refs/pull/115/head#subdirectory=l10n_ec_hr_employee
