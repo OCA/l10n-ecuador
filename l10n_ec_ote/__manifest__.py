@@ -5,8 +5,8 @@
     "author": "Odoo Community Association (OCA), Odoo-EC",
     "website": "https://github.com/OCA/l10n-ecuador",
     "license": "LGPL-3",
-    "version": "15.0.1.0.0",
-    "depends": ["base", "contacts", "sales_team", "base_address_city"],
+    "version": "19.0.1.0.0",
+    "depends": ["base", "contacts", "sales_team", "base_address_extended"],
     "data": [
         "views/res_city_view.xml",
         "views/l10n_ec_parish_view.xml",
