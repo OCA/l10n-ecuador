@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record model="resource.calendar" id="jornada_laboral">
+            <field name="name">JORNADA LABORAL</field>
+            <field
+                name="attendance_ids"
+                eval="[
+                    (5, 0, 0),
+                    (0, 0, {'name': 'LUNES', 'dayofweek': '0', 'hour_from': 8, 'hour_to': 17}),
+                    (0, 0, {'name': 'MARTES', 'dayofweek': '1', 'hour_from': 8, 'hour_to': 17}),
+                    (0, 0, {'name': 'MIERCOLES', 'dayofweek': '2', 'hour_from': 8, 'hour_to': 17}),
+                    (0, 0, {'name': 'JUEVES', 'dayofweek': '3', 'hour_from': 8, 'hour_to': 17}),
+                    (0, 0, {'name': 'VIERNES', 'dayofweek': '4', 'hour_from': 8, 'hour_to': 17}),
+                ]"
+            />
+        </record>
+
+        <record model="hr.leave.type" id="holiday_status_vac">
+            <field name="name">Vacaciones de Ley</field>
+        </record>
+
+        <!-- Sick leave -->
+        <record model="hr.leave.type" id="holiday_status_enf">
+            <field name="name">Ausencias por Enfermedad</field>
+        </record>
+
+        <!-- Compensatory Days -->
+        <record model="hr.leave.type" id="holiday_status_mat">
+            <field name="name">Ausencias por Maternidad</field>
+        </record>
+
+        <!-- Unpaid Leave -->
+        <record model="hr.leave.type" id="holiday_status_falta">
+            <field name="name">Faltas</field>
+            <field name="unpaid">True</field>
+        </record>
+
+        <record id="hr_category_employee_ec" model="hr.employee.category">
+            <field name="name">GENERAL DE EMPLEADOS</field>
+        </record>
+
+        <record id="hr_holidays_legal_ec" model="hr.leave.type">
+            <field name="name">VACACIONES PRIMER AÑO</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>
