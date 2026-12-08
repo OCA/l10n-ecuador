@@ -1,0 +1,24 @@
+# Temporary references to pull requests that are not merged yet.
+#
+# l10n_ec_104_ats_reconcile depends on l10n_ec_104 (#108) and l10n_ec_ats
+# (#119, which includes Part 1 #105 plus the ATS Part 2 l10n.ec.ats.collector
+# needed by l10n_ec_104_ats_reconcile), and l10n_ec_ats depends on
+# l10n_ec_withhold (#104), all still open.
+# l10n_ec_base (#101) and l10n_ec_account_edi (#102) are already merged in
+# 19.0 and therefore need no reference here.
+# CI resolves `depends` against the target branch, where the unmerged addons
+# do not exist yet, so the install and the tests fail without these
+# references.
+#
+# Remove this file by dropping the "[DON'T MERGE] test-requirements.txt" commit
+# once #104, #105, #119, and #108 are all merged.
+# The OCA CI "Detect unreleased dependencies" check fails by design while a
+# temporary reference is present; that red is expected and must not be
+# suppressed.
+#
+# Format for >= v17: each addon is its own Python project with its own
+# pyproject.toml, so the subdirectory fragment is the module name itself.
+# See https://github.com/OCA/maintainer-tools/wiki/Use-temporary-reference(s)-to-another-pull-request(s)
+odoo-addon-l10n_ec_104 @ git+https://github.com/OCA/l10n-ecuador.git@refs/pull/108/head#subdirectory=l10n_ec_104
+odoo-addon-l10n_ec_ats @ git+https://github.com/OCA/l10n-ecuador.git@refs/pull/119/head#subdirectory=l10n_ec_ats
+odoo-addon-l10n_ec_withhold @ git+https://github.com/OCA/l10n-ecuador.git@refs/pull/104/head#subdirectory=l10n_ec_withhold
