@@ -26,11 +26,18 @@ class L10nEcImportTariff(models.Model):
     _order = "code"
     _rec_names_search = ["code", "name"]
 
-    code = fields.Char(required=True, index=True, help="Subpartida arancelaria (e.g. 8471.30.00.00)")
+    code = fields.Char(
+        required=True, index=True, help="Subpartida arancelaria (e.g. 8471.30.00.00)"
+    )
     name = fields.Char(string="Description", required=True)
     active = fields.Boolean(default=True)
     company_id = fields.Many2one("res.company", index=True)
-    rule_ids = fields.One2many("l10n_ec.import.tariff.rule", "tariff_id", string="Ad Valorem Components", copy=True)
+    rule_ids = fields.One2many(
+        "l10n_ec.import.tariff.rule",
+        "tariff_id",
+        string="Ad Valorem Components",
+        copy=True,
+    )
     note = fields.Text()
 
     _code_company_uniq = models.Constraint(
@@ -41,7 +48,9 @@ class L10nEcImportTariff(models.Model):
     @api.depends("code", "name")
     def _compute_display_name(self):
         for tariff in self:
-            tariff.display_name = f"{tariff.code} - {tariff.name}" if tariff.name else tariff.code
+            tariff.display_name = (
+                f"{tariff.code} - {tariff.name}" if tariff.name else tariff.code
+            )
 
     def _compute_advalorem(self, cif, quantity, weight, volume):
         """Return the Ad Valorem amount for one product line.
@@ -53,7 +62,12 @@ class L10nEcImportTariff(models.Model):
         """
         self.ensure_one()
         variable = fixed = 0.0
-        basis_values = {"quantity": quantity, "weight": weight, "volume": volume, "cif": cif}
+        basis_values = {
+            "quantity": quantity,
+            "weight": weight,
+            "volume": volume,
+            "cif": cif,
+        }
         for rule in self.rule_ids:
             if rule.rule_type == "percent":
                 variable += cif * rule.rate / 100.0
@@ -77,7 +91,9 @@ class L10nEcImportTariffRule(models.Model):
     _description = "Ecuador Tariff Ad Valorem Component"
     _order = "sequence, id"
 
-    tariff_id = fields.Many2one("l10n_ec.import.tariff", required=True, ondelete="cascade", index=True)
+    tariff_id = fields.Many2one(
+        "l10n_ec.import.tariff", required=True, ondelete="cascade", index=True
+    )
     sequence = fields.Integer(default=10)
     rule_type = fields.Selection(RULE_TYPES, required=True, default="percent")
     rate = fields.Float(string="Rate (%)", digits=(16, 4))
@@ -89,6 +105,10 @@ class L10nEcImportTariffRule(models.Model):
     def _check_values(self):
         for rule in self:
             if rule.rate < 0 or rule.amount < 0:
-                raise ValidationError(self.env._("Tariff rates and amounts cannot be negative."))
+                raise ValidationError(
+                    self.env._("Tariff rates and amounts cannot be negative.")
+                )
             if rule.rule_type == "per_block" and rule.block_size <= 0:
-                raise ValidationError(self.env._("The block size must be greater than zero."))
+                raise ValidationError(
+                    self.env._("The block size must be greater than zero.")
+                )

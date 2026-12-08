@@ -8,5 +8,8 @@ class ProductTemplate(models.Model):
         "l10n_ec.import.tariff",
         string="Tariff Subheading",
         company_dependent=True,
-        help="Customs tariff subheading (subpartida arancelaria) used to compute Ad Valorem.",
+        help=(
+            "Customs tariff subheading (subpartida arancelaria) used to compute Ad "
+            "Valorem."
+        ),
     )

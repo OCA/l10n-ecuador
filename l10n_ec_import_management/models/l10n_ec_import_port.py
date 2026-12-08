@@ -10,12 +10,18 @@ class L10nEcImportPort(models.Model):
     name = fields.Char(required=True, translate=True)
     code = fields.Char(help="UN/LOCODE or internal code, e.g. ECGYE.")
     country_id = fields.Many2one("res.country", required=True)
-    state_id = fields.Many2one("res.country.state", string="State", domain="[('country_id', '=', country_id)]")
+    state_id = fields.Many2one(
+        "res.country.state", string="State", domain="[('country_id', '=', country_id)]"
+    )
     is_water = fields.Boolean(string="Sea")
     is_air = fields.Boolean(string="Air")
     is_land = fields.Boolean(string="Land")
     active = fields.Boolean(default=True)
-    company_id = fields.Many2one("res.company", index=True, help="Leave empty to share the port between companies.")
+    company_id = fields.Many2one(
+        "res.company",
+        index=True,
+        help="Leave empty to share the port between companies.",
+    )
 
     @api.depends("code", "name")
     def _compute_display_name(self):

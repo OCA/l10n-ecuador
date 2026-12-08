@@ -7,10 +7,12 @@ from .common import L10nEcImportCommon
 
 @tagged("post_install", "-at_install")
 class TestL10nEcImport(L10nEcImportCommon):
-
     def test_01_fob_cif_and_tributes(self):
         imp = self._new_import()
-        fridge, oven = self._line(imp, self.product_refrigerator), self._line(imp, self.product_oven)
+        fridge, oven = (
+            self._line(imp, self.product_refrigerator),
+            self._line(imp, self.product_oven),
+        )
         self.assertEqual(fridge.fob_amount, 1000.0)
         self.assertEqual(oven.fob_amount, 900.0, "FOB uses the discounted subtotal")
 
@@ -40,7 +42,9 @@ class TestL10nEcImport(L10nEcImportCommon):
         fridge.ice_amount = 100.0
         imp.action_calculate()
         vat = self._tribute(imp, self.product_refrigerator, "vat")
-        expected_base = fridge.cif_amount + fridge.advalorem_amount + fridge.fodinfa_amount + 100.0
+        expected_base = (
+            fridge.cif_amount + fridge.advalorem_amount + fridge.fodinfa_amount + 100.0
+        )
         self.assertAlmostEqual(vat.base_amount, imp.currency_id.round(expected_base))
         self.assertAlmostEqual(imp.amount_ice, 100.0)
 
@@ -52,11 +56,15 @@ class TestL10nEcImport(L10nEcImportCommon):
         self.assertEqual(adv.amount, 0.0)
         with self.assertRaises(UserError):
             imp.action_publish()
-        self._tribute(imp, self.product_oven, "advalorem").relief_reason = "Trade agreement, Annex I"
+        self._tribute(
+            imp, self.product_oven, "advalorem"
+        ).relief_reason = "Trade agreement, Annex I"
         imp.action_publish()
         self.assertEqual(imp.state, "published")
         oven = self._line(imp, self.product_oven)
-        self.assertEqual(oven.advalorem_amount, 0.0, "relief kept after the publish recalculation")
+        self.assertEqual(
+            oven.advalorem_amount, 0.0, "relief kept after the publish recalculation"
+        )
         vat = self._tribute(imp, self.product_oven, "vat")
         self.assertAlmostEqual(vat.base_amount, oven.cif_amount + oven.fodinfa_amount)
 
@@ -77,16 +85,22 @@ class TestL10nEcImport(L10nEcImportCommon):
         self.assertEqual(bill.partner_id, self.customs)
         self.assertEqual(bill.state, "draft")
         self.assertAlmostEqual(bill.amount_total, imp.amount_tributes)
-        vat_line = bill.invoice_line_ids.filtered(lambda line: line.account_id == self.vat_account)
+        vat_line = bill.invoice_line_ids.filtered(
+            lambda line: line.account_id == self.vat_account
+        )
         self.assertAlmostEqual(vat_line.price_subtotal, imp.amount_vat)
-        self.assertEqual(len(bill.invoice_line_ids), 3, "Ad Valorem, FODINFA and IVA (no ICE)")
+        self.assertEqual(
+            len(bill.invoice_line_ids), 3, "Ad Valorem, FODINFA and IVA (no ICE)"
+        )
 
         moves = self.receipt.move_ids
         value_before = {m.product_id: m.value for m in moves}
         imp.action_create_landed_cost()
         lc = imp.landed_cost_id
         self.assertEqual(lc.vendor_bill_id, bill)
-        self.assertAlmostEqual(lc.amount_total, imp.amount_advalorem + imp.amount_fodinfa)
+        self.assertAlmostEqual(
+            lc.amount_total, imp.amount_advalorem + imp.amount_fodinfa
+        )
         lc.button_validate()
         self.assertEqual(lc.state, "done")
         for move in moves:
@@ -103,12 +117,22 @@ class TestL10nEcImport(L10nEcImportCommon):
     def test_06_freight_to_stock_and_block_rule(self):
         self.tariff.rule_ids = [
             Command.clear(),
-            Command.create({"rule_type": "per_block", "amount": 3.0, "block_size": 4.0, "block_basis": "quantity"}),
+            Command.create(
+                {
+                    "rule_type": "per_block",
+                    "amount": 3.0,
+                    "block_size": 4.0,
+                    "block_basis": "quantity",
+                }
+            ),
             Command.create({"rule_type": "fixed", "amount": 21.0}),
         ]
         imp = self._new_import(add_freight_to_stock=True)
         imp.action_publish()
-        fridge, oven = self._line(imp, self.product_refrigerator), self._line(imp, self.product_oven)
+        fridge, oven = (
+            self._line(imp, self.product_refrigerator),
+            self._line(imp, self.product_oven),
+        )
         # 10 units -> 3 blocks of 4; 5 units -> 2 blocks. Fixed 21 split by CIF.
         fixed_fridge = imp.currency_id.round(21.0 * fridge.cif_amount / imp.amount_cif)
         self.assertAlmostEqual(fridge.advalorem_amount, 9.0 + fixed_fridge)
@@ -124,7 +148,9 @@ class TestL10nEcImport(L10nEcImportCommon):
         imp.action_publish()
         action = imp.action_export_xlsx()
         self.assertEqual(action["type"], "ir.actions.act_url")
-        attachment = self.env["ir.attachment"].search([("res_model", "=", imp._name), ("res_id", "=", imp.id)])
+        attachment = self.env["ir.attachment"].search(
+            [("res_model", "=", imp._name), ("res_id", "=", imp.id)]
+        )
         self.assertEqual(attachment.mimetype.split(".")[-1], "sheet")
         html, _fmt = self.env["ir.actions.report"]._render_qweb_html(
             "l10n_ec_import_management.action_report_l10n_ec_import", imp.ids

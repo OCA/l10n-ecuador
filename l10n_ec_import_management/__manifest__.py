@@ -1,35 +1,7 @@
 {
     "name": "Ecuador - Import Management (Embarques y Liquidación de Importaciones)",
-    "summary": "Embarques (puertos, contenedores, tracking, documentos), despacho aduanero (DAI) "
-    "y liquidación FOB/CIF, Ad Valorem, FODINFA, ICE e IVA con costo en destino",
-    "description": """
-Gestión de importaciones para Ecuador (empresa importadora)
-===========================================================
-Embarque (logística)
---------------------
-* Embarque por proveedor con órdenes de compra, Incoterm, transporte
-  (marítimo FCL/LCL, aéreo, terrestre FTL/LTL), puertos de carga y descarga,
-  BL/AWB/carta de porte, ETD/ETA.
-* Contenedores (tipo, número, sello, peso, volumen).
-* Tracking del embarque con historial en el chatter.
-* Documentos de soporte (BL, factura comercial, packing list, póliza,
-  certificado de origen, documentos de control previo...).
-
-Despacho aduanero y liquidación (DAI)
--------------------------------------
-* Liquidación por DAI desde las recepciones terminadas del embarque.
-* Agente de aduana, régimen, canal de aforo, fecha de levante y revisiones.
-* Gastos de importación (flete, seguro y otros) por proveedor y moneda,
-  convertidos a la fecha de llegada; el flete y el seguro alimentan el CIF.
-* Subpartidas arancelarias con reglas mixtas; Ad Valorem, FODINFA, ICE e IVA
-  por producto con exoneraciones justificadas.
-* Costo en destino (landed cost) asignado al producto que causa cada tributo.
-* Factura en borrador para la autoridad aduanera (IVA en su propia cuenta).
-* Reportes PDF y exportación Excel.
-
-Herramienta de cálculo: compare siempre con la liquidación aduanera.
-No se conecta con ECUAPASS/SENAE.
-""",
+    "summary": "Embarques, despacho aduanero (DAI) y liquidación FOB/CIF "
+    "con Ad Valorem, FODINFA, ICE e IVA y costo en destino",
     "version": "19.0.1.0.0",
     "category": "Accounting/Localizations",
     "countries": ["ec"],

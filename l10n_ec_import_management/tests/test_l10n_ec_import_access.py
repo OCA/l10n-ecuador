@@ -6,7 +6,6 @@ from .common import L10nEcImportCommon
 
 @tagged("post_install", "-at_install")
 class TestL10nEcImportAccess(L10nEcImportCommon):
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -16,22 +15,30 @@ class TestL10nEcImportAccess(L10nEcImportCommon):
 
     @classmethod
     def _new_user(cls, login, group_xmlid):
-        return cls.env["res.users"].create({
-            "name": login,
-            "login": login,
-            "email": f"{login}@example.com",
-            "company_id": cls.env.company.id,
-            "company_ids": [Command.link(cls.env.company.id)],
-            "group_ids": [Command.link(cls.env.ref(group_xmlid).id)],
-        })
+        return cls.env["res.users"].create(
+            {
+                "name": login,
+                "login": login,
+                "email": f"{login}@example.com",
+                "company_id": cls.env.company.id,
+                "company_ids": [Command.link(cls.env.company.id)],
+                "group_ids": [Command.link(cls.env.ref(group_xmlid).id)],
+            }
+        )
 
     def _published_import_as_purchase(self):
-        imp = self.env["l10n_ec.import"].with_user(self.purchase_user).create({
-            "dai_number": "028-2026-10-00012345",
-            "picking_ids": [Command.set(self.receipt.ids)],
-            "freight_amount": 150.0,
-            "insurance_amount": 50.0,
-        })
+        imp = (
+            self.env["l10n_ec.import"]
+            .with_user(self.purchase_user)
+            .create(
+                {
+                    "dai_number": "028-2026-10-00012345",
+                    "picking_ids": [Command.set(self.receipt.ids)],
+                    "freight_amount": 150.0,
+                    "insurance_amount": 50.0,
+                }
+            )
+        )
         imp.action_load_receipts()
         imp.action_calculate()
         imp.action_publish()
