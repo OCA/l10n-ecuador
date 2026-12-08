@@ -33,8 +33,8 @@ Ecuadorian SRI ATS (Anexo Transaccional Simplificado)
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
 This module provides the effective-dated SRI *Anexo Transaccional
-Simplificado* (ATS) referential catalogs and temporal foundation for
-Ecuadorian companies.
+Simplificado* (ATS) referential catalogs and the ATS XML generation
+engine for Ecuadorian companies.
 
 The referential catalogs published by the SRI (``Catalogo_ATS.xls``) are
 **effective-dated**: the VAT rate regimes of ``Tabla 12`` change over
@@ -46,13 +46,23 @@ no ``fields.Date`` at all, so a rate change is currently modelled by
 duplicating the record and archiving it with ``active = False``, which
 leaves the history implicit and unqueryable.
 
-This module therefore introduces ``l10n.ec.temporal``, an abstract mixin
-that gives effective dating to the catalog models it hosts: a
-``[date_start, date_end]`` window that is inclusive of both endpoints,
-where a null ``date_end`` means open-ended, plus the resolution and
-structural-check helpers (``_applicable_on``, ``_temporal_overlapping``,
-and ``_temporal_gaps``) needed to verify catalog completeness and
-support the ATS XML generator.
+This module therefore provides:
+
+- ``l10n.ec.temporal``: an abstract mixin giving effective dating to
+  catalog models (``[date_start, date_end]`` inclusive windows,
+  open-ended when ``date_end`` is null) plus ``_applicable_on``,
+  ``_temporal_overlapping``, and ``_temporal_gaps``.
+- **Versioned SRI referential catalogs**: ``l10n.ec.ats.catalog.table``,
+  ``l10n.ec.ats.catalog.entry``,
+  ``l10n.ec.ats.income.withholding.concept``, and
+  ``l10n.ec.ats.income.withholding.rate`` covering
+  ``Tablas A, 01, 02, 04, 05, 11, 12, 13, 14, 15, 20, 21`` and
+  ``Tabla 3.10`` (including the 15% IVA regime under Decreto 198).
+- **ATS generation engine**: ``l10n.ec.ats.collector`` (collecting
+  ``compras``, ``ventas``, ``ventasEstablecimiento``, ``anulados``, and
+  the ``iva`` header), the schema-ordered XML builder, the SRI
+  business-rule validator, the ``ats.xsd`` schema validator, and the
+  ``l10n.ec.ats.generate`` wizard producing ``AT{mmaaaa}.zip``.
 
 **Table of contents**
 
@@ -88,231 +98,322 @@ follow-up phase built on top of this foundation.
 Configuration
 =============
 
-Nothing to configure.
+The module requires ``l10n_ec_base``, ``l10n_ec_account_edi``, and
+``l10n_ec_withhold``, and exposes the generation wizard under
+**Invoicing ‣ SRI ‣ ATS**.
 
-The module installs the ``l10n.ec.temporal`` abstract mixin and the SRI
-referential catalog models, requiring only ``l10n_ec_base`` to be
-installed. It exposes no user interface and adds no technical setting.
+Access rights
+-------------
 
-Effective-dated catalog entries
--------------------------------
+Users who generate ATS files need **Accounting / Billing Administrator**
+(``account.group_account_manager``) rights, which grant access to
+``l10n.ec.ats.generate``. Referential catalog models and
+``l10n.ec.ats.collector`` are readable by
+``account.group_account_invoice``.
 
-Every ``l10n.ec.ats.catalog.entry`` carries a validity window.
-``date_start`` is the first day the entry applies to and ``date_end``
-the last one, both included; leaving ``date_end`` empty means the entry
-is still in force.
+Company and journals
+--------------------
 
-The SRI publishes no validity date for the referred transaction types,
-for the month codes, for ``Tabla 14``, ``Tabla 15``, or for ``Tabla 4``
-— the last one spells its ``Fecha de vigencia`` column ``vacío`` in all
-forty rows. Those entries carry ``1900-01-01`` in ``date_start`` as a
-**sentinel meaning "the source states no date"**, not as a real start
-date, and their ``date_end`` is empty. Do not read that date as business
-data and do not filter on it.
+- **Company (``res.company``)**: set a valid Ecuadorian RUC on
+  ``partner_id.vat`` (validated by the module 11 check digit) and a
+  business name on ``l10n_ec_business_name`` or ``partner_id.name``. Set
+  ``l10n_ec_regimen`` when the taxpayer files under a semestral RIMPE
+  regime (``regimenMicroempresa``).
+- **Journals (``account.journal``)**: configure ``l10n_ec_entity`` and
+  ``l10n_ec_emission`` (``001`` or higher; ``000`` is rejected across
+  collectors, builder, and validators) on issuing and purchase journals,
+  and set ``l10n_latam_use_documents`` so ``tipoEmision`` (``E`` vs
+  ``F``) resolves accurately. Configure ``l10n_ec_sri_payment_id`` for
+  default payment forms (``Tabla 13``).
 
-Catalog tables
---------------
+Partners, vendor bills, and taxes
+---------------------------------
 
-``l10n.ec.ats.catalog.table`` is the registry. ``entry_count`` is the
-coverage manifest: how many rows the source spreadsheet has for that
-table, asserted against the loaded entries by the test suite so a
-truncated import cannot pass silently. ``source_reference`` names the
-sheet and row range every value came from.
+- **Partners (``res.partner``)**: ensure ``vat``, identification type,
+  and ``country_id`` (required for foreign partners to resolve
+  ``tipoProv`` / ``tipoCliente`` from ``Tabla 14``) are set, along with
+  ``l10n_ec_related_party``.
+- **Vendor bills (``account.move``)**: capture ``l10n_ec_tax_support``
+  (``Tabla 05``), supplier document number
+  (``ESTABLISHMENT-POINT-SEQUENTIAL``), and
+  ``l10n_ec_electronic_authorization``. Missing authorizations or
+  document numbers abort generation rather than substituting placeholder
+  values.
+- **Taxes (``account.tax``)**: set ``l10n_ec_code_ats`` to the
+  ``Tabla 3.10`` concept code on income withholding taxes and ensure
+  each tax belongs to its corresponding Ecuadorian tax group
+  (``l10n_ec_type``).
 
-Income withholding concepts (``Tabla 3.10``)
---------------------------------------------
+Effective-dated catalogs
+------------------------
 
-``Tabla 3.10`` is split in two models, because the SRI **reuses a
-concept code for a different concept from one era to the next**:
+All referential tables
+(``Tablas A, 01, 02, 04, 05, 11, 12, 13, 14, 15, 20, 21`` and
+``Tabla 3.10``) are loaded as data records with inclusive
+``[date_start, date_end]`` windows:
 
-- ``l10n.ec.ats.income.withholding.concept`` is a **code registry and
-  nothing else** — one field, ``code``. It does **not** inherit
-  ``l10n.ec.temporal``: a code has no validity window, so it needs no
-  sentinel date.
-- ``l10n.ec.ats.income.withholding.rate`` carries everything the SRI
-  says about a concept **within one era**: ``description``, ``family``,
-  ``percentage``, and the window from the ``l10n.ec.temporal`` mixin.
-
-**Description and family are era-scoped. Read them from the rate, never
-from the concept.** Code ``341`` is *Otras retenciones aplicables el 2%*
-through 2014 and *Impuesto único a la exportación de banano de
-producción propia - componente 2* from 2015. Code ``303A`` is
-*Utilización o aprovechamiento de la imagen o renombre* in the 2014-10
-era and *Servicios profesionales prestados por sociedades residentes*
-from 2024-03. 106 of the 414 codes carry a different description in
-different eras, so a description on the concept would force one era's
-wording onto every era — a fact the SRI does not state. Nothing is
-merged, and no era borrows another era's value.
-
-Read a rate through ``_applicable_on(day)``, never directly. The ATS is
-filed per month, and the description, the family and the rate that apply
-all depend on that month.
-
-A period inside a concept's hole resolves to nothing
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Fifteen concepts have an era hole: the SRI drops them from one era and
-brings them back in a later one — ``343`` is absent for the whole
-2014-10-01 to 2018-02-28 run. The holes are kept, not filled, because
-filling one would mean publishing a rate for a period the SRI never
-stated.
-
-**``_applicable_on`` therefore returns no rate at all for a day inside a
-hole**, not the nearest rate and not the previous era's. The planned ATS
-generation preflight turns that into a named refusal. A concept that
-simply did not exist before its first appearance is not a hole — that is
-the mixin's documented behaviour, since the span checked runs from the
-earliest ``date_start``.
-
-``unresolved`` rates are not errors
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-**1689 of the 3149 rates carry no percentage.** That is what the SRI
-publishes: most cells of the table hold a range (``25 o 37``), a dash
-(``-``), a list of CDI tariffs, or a legal reference. Those are imported
-with ``unresolved`` set and the cell text kept verbatim in
-``source_note``. Guessing a single number would produce a catalog that
-looks plausible and is silently wrong, which is the one outcome worse
-than a refusal.
-
-Do not resolve one of these by hand without the ficha tecnica. Concept
-``310`` in the newest era reads
-``1 /0 según resolución NAC-DGERCGC26-00000028``: the cell names two
-candidate rates and the resolution holding the real one, and picking
-either would be a guess dressed as data.
-
-Eight cells read as numbers but are **not** percentages: ``0.0175``
-(code ``322``), ``0.13`` (``504F``) and ``0.25`` (``504G``). They are
-rates written as fractions — ``504G`` reads ``0.25`` in 2015 and 2016
-and ``25`` from 2018 on — so they are ``unresolved`` too. Reading
-``0.25`` as a percentage would state a quarter of one percent for a
-concept withheld at 25, and the wrong number would look entirely
-plausible.
-
-Their ``source_note`` carries three parts, in this order: the verbatim
-cell, the candidate reading marked **NOT DATA, PROPOSAL ONLY**, and
-whether the same code's other eras corroborate it. Only ``504G`` is
-corroborated — ``322`` and ``504F`` read something else in every other
-era and never the value their fraction would give. Read the note; do not
-read the candidate as a rate.
-
-``family`` is optional, and empty where the era states none
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-``family`` mirrors ``Tabla 15``: ``residente`` is code ``01`` (*pago a
-residente / establecimiento permanente*), ``no_residente`` is code
-``02`` (*pago a no residente*). The sheet states it as the section
-header a row sits under.
-
-**854 rates state no family and carry none.** Blocks ``CS``, ``CW`` and
-``DA`` have no ``Módulo`` column at all, and row ``AG5`` sits above
-block ``AF``'s only header. Those rows are left empty rather than filled
-from a neighbouring era: no era's value belongs to another era's row. A
-description that names a foreign country is suggestive, but a suggestive
-description is not a section header.
-
-**Blocks ``AF`` and ``AK`` state no non-resident header**, so their 87
-rows over the 44 ``5xx`` codes read ``residente`` while nineteen other
-eras read ``no_residente``. That is a missing header in the source, not
-a family change. It is recorded literally and pinned by the test suite
-rather than corrected, because correcting it would mean substituting one
-era's value for another era's statement. Treat the family of any ``5xx``
-code in the 2024-03-01 to 2024-06-30 window with suspicion.
-
-Two other things the sheet does not support
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-- **Four codes carry a space.** ``C37``..\ ``C40`` read ``323 M`` ..
-  ``323 P``, and ``ats.xsd``'s ``codRetAirType`` (``[A-Za-z0-9]{3,5}``)
-  rejects it, so those codes could never be emitted. The space is
-  dropped, which is what the sheet's own sibling codes (``323A``,
-  ``323B1``, ``323C``..\ ``323K``, ``323E``, ``323E2``) already do.
-  Nothing else about a code is touched: codes are opaque strings, never
-  parsed as numbers.
-- **One cell is empty.** ``CL56``, code ``335A`` in the 2014-10 era. It
-  is imported as ``unresolved`` with an empty ``source_note``, which is
-  the only honest reading and the only rate in the table with nothing to
-  go on.
+- Undated SRI tables carry the sentinel ``1900-01-01`` in ``date_start``
+  with an empty ``date_end``.
+- ``Tabla 3.10`` entries whose SRI cell states a range, dash, or legal
+  reference instead of a single percentage are marked ``unresolved``
+  with the verbatim cell text in ``source_note``; periods that reference
+  an ``unresolved`` rate refuse to generate rather than guessing a
+  percentage.
 
 Usage
 =====
 
 This module ships the ``l10n.ec.temporal`` mixin, the effective-dated
-SRI referential catalog models (``l10n.ec.ats.catalog.table``,
-``l10n.ec.ats.catalog.entry``,
-``l10n.ec.ats.income.withholding.concept``, and
-``l10n.ec.ats.income.withholding.rate``), and their referential data.
-There is no user interface or wizard yet; the ATS XML generation
-collectors, builder, validators, and wizard follow in a separate phase.
+SRI referential catalogs, the block collectors, the XML builder, the
+business and schema validators, and the generation wizard that composes
+them.
 
-The temporal semantics the catalogs depend on are these:
+Generating a month
+------------------
 
-- A window is **inclusive of both endpoints**. A record applies on date
-  ``d`` when ``date_start <= d`` and (``date_end`` is null or
-  ``d <= date_end``).
-- A null ``date_end`` means **open-ended**, not "invalid". It applies
-  arbitrarily far into the future.
-- ``date_start > date_end`` is a **data error** and raises a
-  ``ValidationError``.
-- Two windows **overlap** when they share at least one day.
-  ``2024-01-31`` and ``2024-02-01`` are adjacent, not overlapping.
-- The union of the windows of one series should be **contiguous**. A
-  hole means a period the SRI covered and the catalog does not.
+``l10n.ec.ats.generate`` takes a company, a year, and a month, and
+produces one ``AT{mmaaaa}.zip`` holding a single XML that passes
+``ats.xsd`` and SRI business rules.
 
-Models that inherit ``l10n.ec.temporal`` gain ``date_start`` and
-``date_end`` fields plus:
+In the interface, open **Invoicing ‣ SRI ‣ ATS**, select the company,
+year, and month, and follow the two-step workflow:
 
-- ``_applicable_on(date, domain=None)``: the recordset applicable on
-  ``date``, optionally narrowed in the same ORM query by ``domain``.
-- ``_temporal_overlapping(other)``: whether two windows intersect.
-- ``_temporal_gaps(key)``: the uncovered ranges inside one series, where
-  ``key`` is the caller-supplied domain identifying the series.
-
-Example lookups:
+1. Click **Generate** (``action_generate()``). This validates the
+   period, runs the full pipeline
+   (``collect -> business rules -> build -> ats.xsd -> zip``), attaches
+   the ZIP archive to the wizard, writes any non-blocking alerts to the
+   ``warnings`` field, and keeps the dialog open.
+2. Inspect any alerts displayed in ``warnings``, adjust source records
+   and click **Recompute** if needed, then click **Download ZIP**
+   (``action_download()``) to download the archive.
 
 .. code:: python
 
-   # Resolve the VAT percentage regime in force on 2024-04-01 (Tabla 12 -> 15%)
-   vat_entry = env["l10n.ec.ats.catalog.entry"]._applicable_on(
-       "2024-04-01", domain=[("table_id.code", "=", "12")]
+   wizard = env["l10n.ec.ats.generate"].create(
+       {"company_id": company.id, "anio": 2026, "mes": 8}
    )
+   wizard.action_generate()
+   if wizard.warnings:
+       _logger.info(wizard.warnings)
+   action = wizard.action_download()  # {"type": "ir.actions.act_url", "url": "/web/content/<id>?download=true"}
 
-   # Resolve an income withholding concept rate on 2026-08-06 (Tabla 3.10)
-   rate = env["l10n.ec.ats.income.withholding.rate"]._applicable_on(
-       "2026-08-06", domain=[("concept_id.code", "=", "303")]
-   )
+The archive name follows ficha técnica §1.2: ``AT`` then the month then
+the year, both zero-padded, with no separator or special character (for
+example, March 2026 is ``AT032026.zip``). Inside it there is one member,
+``AT{mmaaaa}.xml``. The archive is attached to the wizard record and
+served through ``/web/content``, so the bytes downloaded are the exact
+bytes that were validated.
+
+|ATS wizard|
+
+When generation is refused
+--------------------------
+
+Every blocking problem in a period arrives in **one** numbered
+``UserError``, and no file is produced. One error per lookup would make
+a bad period unreadable, and quietly omitting unusable documents is
+refused; the message always closes by stating that no value was assumed.
+
+Four categories stop generation, naming the table, code, or record:
+
++----------------------------------+----------------------------------+
+| Cause                            | How it is reached                |
++==================================+==================================+
+| **Catalog gap**                  | No entry covers the reported day |
+|                                  | (e.g. ``Tabla 13`` publishes     |
+|                                  | card payment forms from          |
+|                                  | 2016-05-01, so a sale declaring  |
+|                                  | form ``20`` in March 2016 cannot |
+|                                  | be filed)                        |
++----------------------------------+----------------------------------+
+| **Catalog overlap**              | Two entries claim the same day   |
+|                                  | (e.g. ``Tabla 12`` resolved as a |
+|                                  | whole so two VAT regimes cannot  |
+|                                  | apply at once)                   |
++----------------------------------+----------------------------------+
+| **``unresolved`` ``Tabla 3.10``  | A withheld ``codRetAir``         |
+| rate**                           | resolves to a rate window marked |
+|                                  | ``unresolved`` because the SRI   |
+|                                  | source states no single          |
+|                                  | percentage                       |
++----------------------------------+----------------------------------+
+| **Missing or invalid source      | Collectors aggregate             |
+| data**                           | per-document errors (e.g.        |
+|                                  | missing SRI authorization,       |
+|                                  | missing ``l10n_ec_tax_support``, |
+|                                  | ``000`` establishment, invalid   |
+|                                  | RUC)                             |
++----------------------------------+----------------------------------+
+
+An out-of-range period (``anio < 2000`` or ``mes`` outside ``1..12``)
+raises a ``ValidationError`` directly on the wizard record.
+
+Warnings do not block
+---------------------
+
+``ESQUEMA`` classifies some findings as *advertencias* / *alertas*
+(non-blocking) and others as *graves* (blocking). Both come back from
+``l10n.ec.ats.generate._l10n_ec_run()`` as ``(attachment, violations)``:
+blocking violations abort generation with a ``UserError``, while
+non-blocking alerts are written into ``wizard.warnings`` and rendered in
+the wizard dialog beside **Download ZIP** so the user can review them
+before filing.
+
+A programmatic caller can inspect the raw violation objects directly:
+
+.. code:: python
+
+   attachment, violations = wizard._l10n_ec_run()
+   for violation in violations:
+       _logger.info("%s -- %s", violation.rule, violation)
+
+Reading a historical period
+---------------------------
+
+The reported period is the only input. Every catalog lookup resolves
+through ``_applicable_on(last day of the reported month)``, so
+generating 2016-06 resolves ``Tabla 12``'s 14% VAT regime,
+``Tabla 3.10``'s 8% ``porcentajeAir`` for concept ``304``, and the
+``Tabla 13`` payment forms active in that month, while periods from
+2024-04-01 onward resolve ``Tabla 12``'s 15% VAT regime (Decreto 198).
+
+**``valorRetIva`` of ``0.00`` is not an error.** ``ESQUEMA`` row 24
+states *"Debe ser igual a la baseImpGrav aplicando el porcentajeIva
+(tabla 11). El valor puede ser mayor o igual, si no existe valor colocar
+0.00"*. A ``ventas`` row where the client withheld no IVA files ``0.00``
+with no finding. A non-zero value is checked against the ``Tabla 11``
+shares in force for the reported period, and any mismatch produces a
+non-blocking alert rather than a blocking error.
+
+Validating an ATS document
+--------------------------
+
+``l10n_ec_ats.schema`` exposes the schema validator directly:
+
+.. code:: python
+
+   from odoo.addons.l10n_ec_ats.schema import ATS_XSD_PATH, validate_ats_xml
+
+   result = validate_ats_xml(xml_string)
+   if not result.is_valid:
+       raise UserError("\n".join(result.errors))
+
+``validate_ats_xml`` accepts ``str`` or ``bytes`` and returns
+``AtsValidationResult(is_valid, errors)``. It never raises on malformed
+XML: unparseable input returns ``is_valid=False`` with parser
+diagnostics in ``errors``.
+
+The schema is grammar, not the norm
+-----------------------------------
+
+``data/xsd/ats.xsd`` is the official SRI schema, shipped with four
+mechanical text normalizations (BOM removed, UTF-8 XML declaration, LF
+line endings, trailing whitespace stripped) pinned by tests without
+altering any type, facet, pattern, or element.
+
+The schema enforces lexical shape and element ordering, not full SRI
+business rules:
+
+- ``totalVentas`` may be negative in the XSD, whereas ``monedaType``
+  cannot.
+- ``fechaType`` checks ``01..31`` / ``01..12`` without calendar
+  validation (such as ``31/02/2020``).
+- ``establecimientoType`` allows ``000``, whereas ``numEstabRucType``
+  and ``codEstab`` set ``minExclusive 000``.
+- ``razonSocial`` and ``denoProv`` only allow ``[a-zA-Z0-9\s]``, so
+  accents and punctuation are stripped by the builder.
+
+Both layers — ``validators.py`` for SRI business rules and ``schema.py``
+for ``ats.xsd`` grammar — run on every generated document.
+
+Catalog semantics
+-----------------
+
+The temporal semantics of ``l10n.ec.temporal`` are:
+
+- Windows are **inclusive of both endpoints** (``date_start <= d`` and
+  ``date_end is null or d <= date_end``).
+- A null ``date_end`` means **open-ended**.
+- ``date_start > date_end`` raises a ``ValidationError``.
+- Two windows **overlap** when they share at least one day.
+- Models inheriting ``l10n.ec.temporal`` provide
+  ``_applicable_on(date, domain=None)``,
+  ``_temporal_overlapping(other)``, and ``_temporal_gaps(key)``.
+
+Evidence: SRI validator acceptance
+----------------------------------
+
+A generated ``AT112026.xml`` (four purchase invoices including a foreign
+supplier on a passport, one credit note, one debit note, one ICE
+invoice, and one invoice with purchase withholdings) was submitted to
+the SRI ATS validator and returned **accepted** with the following talón
+summary:
+
++-----------+-----------+------------+-------------+------------+------------+
+| Concept   | Registros | BI tarifa  | BI tarifa   | BI no      | Valor IVA  |
+|           |           | 0%         | != 0%       | objeto     |            |
++===========+===========+============+=============+============+============+
+| 01        | 4         | 200.00     | 2100.00     | 300.00     | 315.00     |
+| Factura   |           |            |             |            |            |
++-----------+-----------+------------+-------------+------------+------------+
+| 04 Nota   | 1         | 0.00       | 100.00      | 0.00       | 15.00      |
+| de        |           |            |             |            |            |
+| crédito   |           |            |             |            |            |
++-----------+-----------+------------+-------------+------------+------------+
+| 05 Nota   | 1         | 0.00       | 250.00      | 0.00       | 37.50      |
+| de débito |           |            |             |            |            |
++-----------+-----------+------------+-------------+------------+------------+
+| **Total** | **6**     | **200.00** | **2450.00** | **300.00** | **367.50** |
++-----------+-----------+------------+-------------+------------+------------+
+
++-----------+-----------------------+-----------+---------+------------+
+| Retención | Concepto              | Registros | Base    | Retenido   |
++===========+=======================+===========+=========+============+
+| Renta     | ``304`` servicios     | 1         | 1200.00 | **120.00** |
+|           | donde predomina el    |           |         |            |
+|           | intelecto             |           |         |            |
++-----------+-----------------------+-----------+---------+------------+
+| IVA       | ``50%``               | —         | —       | **75.00**  |
++-----------+-----------------------+-----------+---------+------------+
+
+|DIMM talón of a generated month|
+
+With ``Tabla 12`` including the 15% IVA regime under Decreto 198
+(effective 2024-04-01), 15% transactions match the active catalog
+regime. Note that the upstream SRI validator (plugin 1.19.0) throws a
+``NullPointerException`` when building the talón summary if a ``ventas``
+block contains physical-emission sales (``tipoEmision = F``); see
+``ROADMAP.md`` for details.
+
+.. |ATS wizard| image:: https://raw.githubusercontent.com/OCA/l10n-ecuador/19.0/l10n_ec_ats/static/description/ats-generate-wizard.png
+.. |DIMM talón of a generated month| image:: https://raw.githubusercontent.com/OCA/l10n-ecuador/19.0/l10n_ec_ats/static/description/ats-dimm-talon.png
 
 Known issues / Roadmap
 ======================
 
-This module currently delivers the ``l10n.ec.temporal`` mixin and the
-effective-dated SRI ATS referential catalogs
+This module delivers the ``l10n.ec.temporal`` mixin, the effective-dated
+SRI ATS referential catalogs
 (``Tablas A, 01, 02, 04, 05, 11, 12, 13, 14, 15, 20, 21`` and
-``Tabla 3.10``).
+``Tabla 3.10``), and the ATS XML generation engine (``compras``,
+``ventas``, ``ventasEstablecimiento``, ``anulados``, XML builder,
+business/XSD validators, and generation wizard).
 
-Upcoming ATS XML generation phase
----------------------------------
+ATS blocks outside v1 scope
+---------------------------
 
-The ATS XML generation engine—document collectors (``compras``,
-``ventas``, ``ventasEstablecimiento``, ``anulados``), schema-ordered XML
-builder, business and XSD validators, and the ``AT{mmaaaa}.zip``
-generation wizard—will be added in a follow-up phase built on top of
-these catalogs.
+V1 covers the five core blocks (``iva`` header, ``compras``, ``ventas``,
+``ventasEstablecimiento``, and ``anulados``). Blocks for exports
+(``exportaciones``), trusts/funds (``fideicomisos``), credit card
+acquirers (``recap``), and foreign tax regimes remain out of scope until
+their underlying Odoo models are settled.
 
 Referential tables that are deliberately not loaded
 ---------------------------------------------------
 
 Only the tables an in-scope ATS block needs are loaded. The rest exist
-in ``Catalogo_ATS.xls`` and serve blocks outside the initial scope
-(exports, trusts/funds, card issuers, and foreign tax regimes), so
-loading them now would be speculative: entries nobody reads that a
-completeness check would have to vouch for. Each is listed here with the
-sheet it lives in and its row count, so a later version knows exactly
-what is missing.
-
-Row counts are the number of data rows in the source, counted from the
-cells named. They are not entry counts: a later import must re-derive
-them.
+in ``Catalogo_ATS.xls`` and serve blocks outside v1 scope, so loading
+them now would be speculative. Each is listed here with its workbook
+location and data row count:
 
 +---------+-------------+--------------------------+------+---------------+----------------+
 | Table   | Title       | Sheet                    | Rows | Cells         | Why not loaded |
@@ -320,202 +421,192 @@ them.
 | ``6``   | Distrito    | ``TABLAS REFERENCIALES`` | 14   | ``B118:C131`` | Customs        |
 |         | aduanero    |                          |      |               | district, used |
 |         |             |                          |      |               | by the export  |
-|         |             |                          |      |               | block. Exports |
-|         |             |                          |      |               | are deferred   |
-|         |             |                          |      |               | on a           |
-|         |             |                          |      |               | data-model     |
-|         |             |                          |      |               | gap, not a     |
-|         |             |                          |      |               | policy one.    |
+|         |             |                          |      |               | block          |
 +---------+-------------+--------------------------+------+---------------+----------------+
 | ``7``   | Código      | ``TABLAS REFERENCIALES`` | 44   | ``B136:C179`` | Pre-2012       |
 |         | régimen     |                          |      |               | customs        |
-|         | (hasta      |                          |      |               | regime, same   |
-|         | septiembre  |                          |      |               | export block.  |
+|         | (hasta      |                          |      |               | regime, export |
+|         | septiembre  |                          |      |               | block          |
 |         | 2012)       |                          |      |               |                |
 +---------+-------------+--------------------------+------+---------------+----------------+
 | ``7.1`` | Código      | ``TABLAS REFERENCIALES`` | 9    | ``E136:F145`` | Current        |
 |         | régimen     |                          |      |               | customs        |
-|         | (desde      |                          |      |               | regime, same   |
-|         | octubre     |                          |      |               | export block.  |
+|         | (desde      |                          |      |               | regime, export |
+|         | octubre     |                          |      |               | block          |
 |         | 2012)       |                          |      |               |                |
 +---------+-------------+--------------------------+------+---------------+----------------+
 | ``8``   | Tarjetas de | ``TABLAS REFERENCIALES`` | 5    | ``B184:C188`` | Card brand,    |
 |         | crédito     |                          |      |               | used by        |
-|         |             |                          |      |               | ``RECAP``.     |
-|         |             |                          |      |               | ``RECAP`` is a |
-|         |             |                          |      |               | Tipo 2         |
-|         |             |                          |      |               | contributor    |
-|         |             |                          |      |               | block.         |
+|         |             |                          |      |               | ``RECAP``      |
 +---------+-------------+--------------------------+------+---------------+----------------+
 | ``9``   | Tipos       | ``TABLAS REFERENCIALES`` | 19   | ``B193:F211`` | Trust type,    |
-|         | fideicomiso |                          |      |               | used by the    |
+|         | fideicomiso |                          |      |               | used by        |
 |         |             |                          |      |               | trusts/funds   |
-|         |             |                          |      |               | block.         |
+|         |             |                          |      |               | block          |
 +---------+-------------+--------------------------+------+---------------+----------------+
 | ``10``  | Tipo de     | ``TABLAS REFERENCIALES`` | 3    | ``B216:E218`` | Export /       |
 |         | exportación |                          |      |               | foreign-income |
-|         | / ingreso   |                          |      |               | kind, same     |
-|         | del         |                          |      |               | export block.  |
+|         | / ingreso   |                          |      |               | kind, export   |
+|         | del         |                          |      |               | block          |
 |         | exterior    |                          |      |               |                |
 +---------+-------------+--------------------------+------+---------------+----------------+
-| ``16``  | Países      | ``TABLAS REFERENCIALES`` | 260  | ``B278:G364`` | Three country  |
-|         |             |                          |      |               | pairs per row  |
+| ``16``  | Países      | ``TABLAS REFERENCIALES`` | 260  | ``B278:G364`` | Country pairs  |
 |         |             |                          |      |               | across 87      |
-|         |             |                          |      |               | rows. Export   |
-|         |             |                          |      |               | block.         |
+|         |             |                          |      |               | rows, export   |
+|         |             |                          |      |               | block          |
 +---------+-------------+--------------------------+------+---------------+----------------+
 | ``17``  | Paraísos    | ``TABLAS REFERENCIALES`` | 88   | ``B369:H456`` | Tax havens,    |
-|         | fiscales    |                          |      |               | used by the    |
-|         |             |                          |      |               | foreign-regime |
-|         |             |                          |      |               | block.         |
+|         | fiscales    |                          |      |               | foreign-regime |
+|         |             |                          |      |               | block          |
 +---------+-------------+--------------------------+------+---------------+----------------+
 | ``18``  | Tipos de    | ``TABLAS REFERENCIALES`` | 39   | ``B461:F499`` | Foreign-income |
-|         | ingresos    |                          |      |               | kind, same     |
-|         | del         |                          |      |               | export block.  |
+|         | ingresos    |                          |      |               | kind, export   |
+|         | del         |                          |      |               | block          |
 |         | exterior    |                          |      |               |                |
 +---------+-------------+--------------------------+------+---------------+----------------+
 | ``19``  | Tipos de    | ``TABLAS REFERENCIALES`` | 3    | ``B504:D506`` | Foreign tax    |
-|         | régimen     |                          |      |               | regime, same   |
-|         | fiscal del  |                          |      |               | export block.  |
+|         | régimen     |                          |      |               | regime, export |
+|         | fiscal del  |                          |      |               | block          |
 |         | exterior    |                          |      |               |                |
 +---------+-------------+--------------------------+------+---------------+----------------+
 
-``Tabla 3.10`` is **not** in that list: it needs date eras per concept
-and per rate, so it is loaded through its own models
+``Tabla 3.10`` is loaded through its own models
 (``l10n.ec.ats.income.withholding.concept`` and
-``l10n.ec.ats.income.withholding.rate``) instead of a generic table
-code.
-
-``Tabla 3.10`` also remains unreconciled against
-``l10n_ec_base/data/account_tax_group_data.py``: its 414 concepts do not
-reconcile with the 17 tax groups there, and all nine VAT groups carry
-the same XML FE code ``"2"``. That is stated, not resolved — see the
-open questions below.
+``l10n.ec.ats.income.withholding.rate``) because it requires date eras
+per concept and rate. Its 414 concepts remain unreconciled against the
+17 tax groups in ``l10n_ec_base/data/account_tax_group_data.py`` (where
+VAT groups share XML FE code ``"2"``).
 
 Where the withholding referential lives
 ---------------------------------------
 
-``Tabla 3.10`` (renta concepts and rates) and ``Tabla 11`` (IVA
-retention shares) are loaded here — in the ATS addon — and not in
-``l10n_ec_withhold``. The split is deliberate and its cost is stated
-rather than hidden.
-
-- **What each module owns.** ``l10n_ec_withhold`` owns the *tax* side:
-  an ``account.tax`` carries ``l10n_ec_code_ats``, its group carries
-  ``l10n_ec_type``, and ``l10n_ec_tax_support`` is a timeless
-  ``Selection`` on the move. It owns no catalog model and no temporal
-  primitive: ``l10n.ec.temporal`` lives in ``l10n_ec_ats``.
-- **Why the era data is here.** A withholding rate only means something
-  for a reported period. ``Tabla 3.10`` spreads its concepts and rates
-  across date eras, and concept codes carry a different description in a
-  different era, so every read must be resolved against the reported
-  month.
-- **The duplication it creates, which is real.** ``Tabla 5`` exists
-  twice: as the timeless ``l10n_ec_tax_support`` ``Selection`` and as
-  the era-dated catalog here, because ``document_type_codes`` changes by
-  period and a ``Selection`` cannot say that.
-- **The alternative, and its price.** Moving ``3.10``, ``11`` and ``5``
-  into ``l10n_ec_withhold`` is defensible on ownership — they are
-  withholding catalogues — but it requires that module to take the
-  temporal primitive and the generic catalog models, and to resolve
-  concepts per period. It does not use that machinery today, and the
-  upcoming ATS generator depends on ``l10n_ec_withhold``, so moving them
-  belongs to a separate change against that module once its migration is
-  merged.
+``Tabla 3.10`` (income withholding concepts/rates) and ``Tabla 11`` (IVA
+retention shares) live in ``l10n_ec_ats`` rather than
+``l10n_ec_withhold``. ``l10n_ec_withhold`` owns the tax capture
+(``account.tax.l10n_ec_code_ats``, ``l10n_ec_type``, and the timeless
+``l10n_ec_tax_support`` ``Selection``), whereas ``l10n_ec_ats`` owns
+``l10n.ec.temporal`` and per-period catalog resolution. Moving
+``Tabla 3.10``, ``11``, and ``5`` into ``l10n_ec_withhold`` is feasible
+later if that module adopts effective dating.
 
 Open questions
 --------------
 
+``totalVentas``: *"Solo Facturación Física F"*
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``ESQUEMA TIPO 1 Y 2`` row 10 and ``ESQUEMA REGIMEN RIMPE`` row 11
+append *"Solo Facturación Física F"* to the ``totalVentas`` formula
+(``baseNoGraIva + baseImponible + baseImpGrav``), without explaining
+whether electronic invoices are derived differently or whether this is a
+legacy clause. Following the ficha técnica prose, the generator sums the
+three bases across all ``ventas`` rows for the period without filtering
+by ``tipoEmision``.
+
+The ``000`` establishment hole in ``l10n_ec_base``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``account.journal._constrains_l10n_ec_entity_emission`` in
+``l10n_ec_base`` checks only ``len(value) < 3`` and
+``not value.isnumeric()``, allowing ``"000"``. The collectors, builder,
+and validators in ``l10n_ec_ats`` each refuse ``"000"`` independently;
+tightening the upstream journal constraint belongs in a separate change
+to ``l10n_ec_base``.
+
+Two ``account.tax`` rows carrying unmapped ATS codes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``l10n_ec_base/data/account_tax_data.xml`` defines two template taxes
+carrying ``l10n_ec_code_ats`` values that do not match ``Tabla 3.10``
+concepts, while the real catalog lookup refuses any withheld code absent
+from ``Tabla 3.10``. Auditing those template rows belongs in
+``l10n_ec_base`` / ``l10n_ec_withhold``.
+
 The ``1900-01-01`` sentinel
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``l10n.ec.temporal`` makes ``date_start`` required. Five in-scope tables
-carry no date in the source at all: the referred transaction types and
-the month codes have no date column, ``Tabla 14`` and ``Tabla 15`` have
-none either, and ``Tabla 4`` spells ``vacío`` in all forty rows of its
-``Fecha de vigencia`` column. Their entries therefore carry
-``1900-01-01`` as a sentinel that means *"the source states no date"*,
-with ``date_end`` empty.
+Five in-scope tables (``A``, ``01``, ``04``, ``14``, ``15``) carry no
+validity dates in the SRI workbook. Their entries use ``1900-01-01`` as
+a sentinel for "undated in source" with an empty ``date_end``, avoiding
+any collision with real ``2000-01-01`` effective dates.
 
-``1900-01-01`` was chosen over a plausible-looking date such as
-``2000-01-01`` (the earliest ``Fecha Inicio`` the workbook itself uses
-elsewhere) precisely because a sentinel must not be mistakable for real
-data. A decision to change it belongs in the mixin's field help, which
-is where a reader looks first.
+``Tabla 4`` validity dates in prose footnotes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``Tabla 4`` validity dates live in prose footnotes
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Rows ``B91`` and ``B92`` mention prose validity dates for codes ``364``
+and ``375`` while the ``Fecha de vigencia`` column reads ``vacío``
+across all forty rows. All ``Tabla 4`` rows remain undated until the SRI
+publishes structured effective dates.
 
-The ``Fecha de vigencia`` column is empty for every row, yet rows
-``B91`` and ``B92`` state in prose that code ``364`` is in force from
-``01/04/2017`` and that code ``375`` was in force from ``01/12/2020`` to
-``31/12/2021``. Those dates were **not** imported. Encoding two of forty
-rows while the other thirty-eight keep the sentinel would make the two
-sets overlap, and giving the rest a start date early enough to avoid
-that would be inventing thirty-eight values to keep two real ones. Until
-the SRI publishes the column, the whole table reads as undated. Worth a
-maintainer's view.
+``Tabla 2`` rows without transaction types
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``Tabla 2`` rows that name no transaction type
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Codes ``15``, ``16``, ``17`` (*FONDOS Y FIDEICOMISOS* vs *Fondos y
+Financiero*), and ``18`` (*COMPROBANTES ANULADOS*, absent from
+``Tabla A``) leave ``transaction_type_codes`` empty rather than guessing
+links.
 
-``Tabla 2`` states, per row, which transaction type of the referred
-tables applies. Six of the seven names it uses appear there verbatim;
-two do not:
+``Tabla 4`` and ``Tabla 5`` asymmetry on code ``375``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- ``C37:C39`` read ``FONDOS Y FIDEICOMISOS``, while the referred tables
-  ``B13`` reads ``Fondos y Financiero``. Same concept family, different
-  words, and the workbook offers no other link.
-- ``C40`` reads ``COMPROBANTES ANULADOS``, which the referred tables
-  does not carry at all.
+``Tabla 4`` column F lists sustentos ``01..08`` for document ``375``,
+while ``Tabla 5`` rows ``D97..D104`` do not list ``375`` back. Both
+sides are stored verbatim as published.
 
-``transaction_type_codes`` is left empty for codes ``15``, ``16``,
-``17`` and ``18`` rather than guessed. The planned ATS generation
-preflight is what reports them: an unresolvable lookup must raise, not
-invent.
+Verbatim source spellings
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The SRI contradicts itself on ``Tabla 4`` ↔ ``Tabla 5``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- ``Tabla 12`` title is stored as ``PROCENTAJE DE IVA`` matching the
+  workbook cell.
+- ``Tabla 4`` codes ``373`` and ``374`` share the identical description
+  ``Nota de  débito operadora transporte / socio`` and are kept
+  distinct.
 
-``Tabla 4`` column F says document ``375`` (liquidación de compra RISE)
-is supported by sustentos ``01`` through ``08``. None of ``Tabla 5``'s
-rows ``D97`` to ``D104`` names ``375`` back. Every other pair in the two
-tables is reciprocal. Both sides are stored as the source states them
-and the gap is asserted in the test suite, so a future release that
-closes it changes the assertion rather than passing unnoticed.
+Cancelled documents: SRI portal *bajas* and cancelled withholdings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``Tabla 12`` has no code column
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- **Portal bajas**: ficha técnica §2.5 excludes documents cancelled via
+  the SRI online transactional portal, which no Odoo field records
+  today.
+- **Cancelled withholdings**: ``anulados`` currently selects cancelled
+  sales documents (``out_invoice``, ``out_refund``). Whether cancelled
+  purchase withholdings belong in ``anulados`` remains open for
+  maintainer decision.
 
-The sheet identifies a VAT regime by its percentage only. The entry
-``code`` is therefore that percentage rendered as two digits (``12``,
-``14``, ``15``) and ``percentage`` is the source percentage as a whole
-number, because the ATS field is a whole percent. ``Tabla 12`` includes
-the 15% IVA rate effective ``2024-04-01`` (closing the prior 12% regime
-on ``2024-03-31``), and is the only table whose ``code`` repeats across
-rows.
+Collector error dictionary shape
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Two source spellings left verbatim
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The ``anulados`` error dictionaries include a ``journal`` key (``False``
+when inapplicable) alongside ``move``, ``field``, and ``message``,
+whereas earlier ``compras`` and ``ventas`` helpers omit ``journal`` on
+move-only errors. Harmonizing the two shapes is a minor cleanup for a
+future pass.
 
-``Tabla 12``'s title reads ``PROCENTAJE DE IVA`` — ``PROCENTAJE``, not
-``PORCENTAJE``. The ``name`` field reproduces it rather than correcting
-it, because a catalog value nobody can trace to a cell is a value nobody
-can trust. Correcting a typo is a maintainer's call, not an importer's.
+SRI DIMM validator crash on physical-emission sales
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Separately, ``Tabla 4`` gives codes ``373`` and ``374`` the same
-description, ``Nota de  débito  operadora transporte / socio``, with
-different ``Código Secuenciales Transacción`` values. The catalog keeps
-both rows distinct and keeps the duplicate description.
+The SRI validator (plugin 1.19.0) raises a ``NullPointerException``
+while building the talón grid when a ``ventas`` block includes
+``tipoEmision = F``. The generator continues to emit ``F`` truthfully
+for journals with ``l10n_latam_use_documents = False``.
+
+``Tabla 3.10`` ``detail_group`` era grouping
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``detail_group`` (``dividend`` / ``banana``) is populated per era based
+on each era's description rather than timelessly from the ficha prose,
+so retired codes such as ``330``, ``341``, and ``342`` are ungrouped in
+post-2020 eras.
 
 Deferred work
 -------------
 
-Effective-dated taxes on ``account.tax`` itself — ``l10n_ec_date_start``
-/ ``l10n_ec_date_end`` plus ``_l10n_ec_tax_for_date()`` and a coverage
-report — are a separate proposal in ``l10n_ec_base``, not in ATS v1. ATS
-reads the rate from the invoice line's own tax, so v1 is functionally
-independent of it.
+Effective-dated taxes on ``account.tax`` itself (``l10n_ec_date_start``
+/ ``l10n_ec_date_end``, ``_l10n_ec_tax_for_date(date)``, overlap
+constraints, and a period coverage report) remain a separate
+localization-wide proposal for ``l10n_ec_base`` (needed by reports 103
+and 104). ATS v1 reads the tax rate from each invoice line's own tax and
+is functionally independent of it.
 
 Bug Tracker
 ===========

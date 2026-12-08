@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="l10n_ec_ats_generate_view_form" model="ir.ui.view">
+        <field name="name">l10n.ec.ats.generate.form</field>
+        <field name="model">l10n.ec.ats.generate</field>
+        <field name="arch" type="xml">
+            <form string="Generate ATS">
+                <field name="attachment_id" invisible="1" />
+                <group>
+                    <group>
+                        <field name="company_id" />
+                        <field name="anio" options="{'format': false}" />
+                        <field name="mes" />
+                    </group>
+                    <group string="File">
+                        <div class="text-muted">
+                            <p>
+                                Generates one monthly ATS document as
+                                <code>AT{mm}{yyyy}.zip</code> holding an XML
+                                validated against <code>ats.xsd</code> and SRI
+                                business rules. Non-blocking alerts appear below
+                                so you can review them before downloading.
+                            </p>
+                        </div>
+                    </group>
+                </group>
+                <field
+                    name="warnings"
+                    nolabel="1"
+                    readonly="1"
+                    invisible="not warnings"
+                />
+                <footer>
+                    <button
+                        name="action_generate"
+                        type="object"
+                        string="Generate"
+                        class="btn-primary"
+                        invisible="attachment_id"
+                    />
+                    <button
+                        name="action_generate"
+                        type="object"
+                        string="Recompute"
+                        class="btn-secondary"
+                        invisible="not attachment_id"
+                    />
+                    <button
+                        name="action_download"
+                        type="object"
+                        string="Download ZIP"
+                        class="btn-primary"
+                        invisible="not attachment_id"
+                    />
+                    <button string="Discard" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_ec_ats_generate_action" model="ir.actions.act_window">
+        <field name="name">ATS</field>
+        <field name="res_model">l10n.ec.ats.generate</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="l10n_ec_ats_generate_view_form" />
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="l10n_ec_ats_generate_menu"
+        name="ATS"
+        parent="l10n_ec.sri_menu"
+        action="l10n_ec_ats_generate_action"
+        sequence="10"
+    />
+</odoo>

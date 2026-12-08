@@ -11689,6 +11689,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2026_08_06"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11702,6 +11703,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2026_08_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11716,6 +11718,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2026_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11730,6 +11733,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2026_02_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11744,6 +11748,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2025_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11758,6 +11763,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2024_07_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11774,6 +11780,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2024_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11790,6 +11797,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2024_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11806,6 +11814,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2024_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11822,6 +11831,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2022_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11838,6 +11848,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2020_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11854,6 +11865,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2020_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11870,6 +11882,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2020_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11886,6 +11899,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2019_11_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11902,6 +11916,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2018_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11918,6 +11933,7 @@
         id="l10n_ec_ats_income_withholding_rate_327_2016_05_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -11935,6 +11951,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_327_2015_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_327" />
         <field
             name="description"
@@ -12506,6 +12523,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_330_2020_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_330" />
         <field
             name="description"
@@ -12519,6 +12537,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_330_2019_11_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_330" />
         <field
             name="description"
@@ -12532,6 +12551,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_330_2018_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_330" />
         <field
             name="description"
@@ -12548,6 +12568,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_330_2016_05_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_330" />
         <field
             name="description"
@@ -12565,6 +12586,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_330_2015_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_330" />
         <field
             name="description"
@@ -16125,6 +16147,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2026_08_06"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16138,6 +16161,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2026_08_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16152,6 +16176,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2026_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16166,6 +16191,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2026_02_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16180,6 +16206,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2025_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16194,6 +16221,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2024_07_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16208,6 +16236,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2024_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16222,6 +16251,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2024_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16236,6 +16266,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2024_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16250,6 +16281,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2022_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16264,6 +16296,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2020_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16278,6 +16311,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2020_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16292,6 +16326,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2020_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field
             name="description"
@@ -16306,6 +16341,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2019_11_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field name="description">Compra local de banano a productor</field>
         <field name="family">residente</field>
@@ -16320,6 +16356,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2018_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field name="description">Compra local de banano a productor</field>
         <field name="family">residente</field>
@@ -16334,6 +16371,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2016_05_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field name="description">Compra local de banano a productor</field>
         <field name="family">residente</field>
@@ -16348,6 +16386,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_338_2015_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_338" />
         <field name="description">Compra local de banano a productor</field>
         <field name="family">residente</field>
@@ -16418,6 +16457,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2026_08_06"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16428,6 +16468,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2026_08_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16439,6 +16480,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2026_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16450,6 +16492,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2026_02_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16461,6 +16504,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2025_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16472,6 +16516,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2024_07_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16483,6 +16528,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2024_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16494,6 +16540,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2024_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16505,6 +16552,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2024_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16516,6 +16564,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2022_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16527,6 +16576,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2020_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16538,6 +16588,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2020_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16549,6 +16600,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2020_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field name="description">Impuesto único a la exportación de banano</field>
         <field name="family">residente</field>
@@ -16560,6 +16612,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2019_11_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field
             name="description"
@@ -16576,6 +16629,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2018_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field
             name="description"
@@ -16592,6 +16646,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2016_05_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field
             name="description"
@@ -16608,6 +16663,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_340_2015_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_340" />
         <field
             name="description"
@@ -16689,6 +16745,7 @@ Agosto 2015 en adelante: Acorde a tabla progresiva según resolución NAC-DGERCG
         id="l10n_ec_ats_income_withholding_rate_341_2019_11_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_341" />
         <field
             name="description"
@@ -16706,6 +16763,7 @@ Si hay la marca de "relacionada" no puede ser menor al 2%</field>
         id="l10n_ec_ats_income_withholding_rate_341_2018_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_341" />
         <field
             name="description"
@@ -16723,6 +16781,7 @@ Si hay la marca de "relacionada" no puede ser menor al 2%</field>
         id="l10n_ec_ats_income_withholding_rate_341_2016_05_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_341" />
         <field
             name="description"
@@ -16740,6 +16799,7 @@ Si hay la marca de "relacionada" no puede ser menor al 2%</field>
         id="l10n_ec_ats_income_withholding_rate_341_2015_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_341" />
         <field
             name="description"
@@ -16809,6 +16869,7 @@ Si hay la marca de "relacionada" no puede ser menor al 2%</field>
         id="l10n_ec_ats_income_withholding_rate_342_2019_11_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_342" />
         <field
             name="description"
@@ -16824,6 +16885,7 @@ Si hay la marca de "relacionada" no puede ser menor al 2%</field>
         id="l10n_ec_ats_income_withholding_rate_342_2018_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_342" />
         <field
             name="description"
@@ -16839,6 +16901,7 @@ Si hay la marca de "relacionada" no puede ser menor al 2%</field>
         id="l10n_ec_ats_income_withholding_rate_342_2016_05_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_342" />
         <field
             name="description"
@@ -16854,6 +16917,7 @@ Si hay la marca de "relacionada" no puede ser menor al 2%</field>
         id="l10n_ec_ats_income_withholding_rate_342_2015_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">banana</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_342" />
         <field
             name="description"
@@ -31269,6 +31333,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China)</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2026_08_06"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31283,6 +31348,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2026_08_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31298,6 +31364,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2026_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31313,6 +31380,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2026_02_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31328,6 +31396,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2025_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31341,6 +31410,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2024_07_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31357,6 +31427,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2024_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31373,6 +31444,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2024_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31389,6 +31461,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2024_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31405,6 +31478,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2022_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31421,6 +31495,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2020_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31437,6 +31512,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2020_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31453,6 +31529,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2020_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31469,6 +31546,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2019_11_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31485,6 +31563,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2018_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31501,6 +31580,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2016_05_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field name="description">Pago al exterior - Dividendos a sociedades</field>
         <field name="family">no_residente</field>
@@ -31515,6 +31595,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2015_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -31531,6 +31612,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504a_2014_10_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504a" />
         <field
             name="description"
@@ -32062,6 +32144,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2026_08_06"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32076,6 +32159,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2026_08_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32091,6 +32175,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2026_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32106,6 +32191,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2026_02_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32121,6 +32207,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2025_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32134,6 +32221,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2024_07_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32150,6 +32238,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2024_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32166,6 +32255,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2024_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32182,6 +32272,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2024_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32198,6 +32289,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2022_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32214,6 +32306,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2020_09_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32230,6 +32323,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2020_04_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32246,6 +32340,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2020_01_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32262,6 +32357,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2019_11_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32278,6 +32374,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2018_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"
@@ -32291,6 +32388,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2016_05_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field name="description">Pago al exterior - Dividendos a fideicomisos</field>
         <field name="family">no_residente</field>
@@ -32306,6 +32404,7 @@ Las tarifas 3 y 8 aplica únicamente  bajo el CDI con China</field>
         id="l10n_ec_ats_income_withholding_rate_504d_2015_03_01"
         model="l10n.ec.ats.income.withholding.rate"
     >
+        <field name="detail_group">dividend</field>
         <field name="concept_id" ref="l10n_ec_ats_income_withholding_concept_504d" />
         <field
             name="description"

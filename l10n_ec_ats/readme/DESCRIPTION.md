@@ -1,5 +1,6 @@
 This module provides the effective-dated SRI *Anexo Transaccional Simplificado*
-(ATS) referential catalogs and temporal foundation for Ecuadorian companies.
+(ATS) referential catalogs and the ATS XML generation engine for Ecuadorian
+companies.
 
 The referential catalogs published by the SRI (`Catalogo_ATS.xls`) are
 **effective-dated**: the VAT rate regimes of `Tabla 12` change over time, the
@@ -10,9 +11,19 @@ withholding concepts across 22 date eras. Odoo 19 has no way to express that:
 modelled by duplicating the record and archiving it with `active = False`,
 which leaves the history implicit and unqueryable.
 
-This module therefore introduces `l10n.ec.temporal`, an abstract mixin that
-gives effective dating to the catalog models it hosts: a
-`[date_start, date_end]` window that is inclusive of both endpoints, where a
-null `date_end` means open-ended, plus the resolution and structural-check
-helpers (`_applicable_on`, `_temporal_overlapping`, and `_temporal_gaps`)
-needed to verify catalog completeness and support the ATS XML generator.
+This module therefore provides:
+
+- `l10n.ec.temporal`: an abstract mixin giving effective dating to catalog
+  models (`[date_start, date_end]` inclusive windows, open-ended when
+  `date_end` is null) plus `_applicable_on`, `_temporal_overlapping`, and
+  `_temporal_gaps`.
+- **Versioned SRI referential catalogs**: `l10n.ec.ats.catalog.table`,
+  `l10n.ec.ats.catalog.entry`, `l10n.ec.ats.income.withholding.concept`, and
+  `l10n.ec.ats.income.withholding.rate` covering `Tablas A, 01, 02, 04, 05, 11,
+  12, 13, 14, 15, 20, 21` and `Tabla 3.10` (including the 15% IVA regime under
+  Decreto 198).
+- **ATS generation engine**: `l10n.ec.ats.collector` (collecting `compras`,
+  `ventas`, `ventasEstablecimiento`, `anulados`, and the `iva` header), the
+  schema-ordered XML builder, the SRI business-rule validator, the `ats.xsd`
+  schema validator, and the `l10n.ec.ats.generate` wizard producing
+  `AT{mmaaaa}.zip`.
