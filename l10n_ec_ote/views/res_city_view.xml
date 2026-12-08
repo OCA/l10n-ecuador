@@ -1,6 +1,5 @@
 <?xml version="1.0" ?>
 <odoo>
-
     <record model="ir.ui.view" id="res_city_tree_view">
         <field name="name">res.city.tree</field>
         <field name="model">res.city</field>
