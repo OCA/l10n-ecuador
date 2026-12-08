@@ -1,0 +1,2 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+access_l10n_ec_104_ats_reconcile_manager,l10n.ec.104.ats.reconcile manager,model_l10n_ec_104_ats_reconcile,account.group_account_manager,1,1,1,1
