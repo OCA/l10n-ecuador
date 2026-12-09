@@ -1,0 +1,1151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
+<title>README.rst</title>
+<style type="text/css">
+
+/*
+:Author: David Goodger (goodger@python.org)
+:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
+:Copyright: This stylesheet has been placed in the public domain.
+
+Default cascading style sheet for the HTML output of Docutils.
+Despite the name, some widely supported CSS2 features are used.
+
+See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
+customize this style sheet.
+*/
+
+/* used to remove borders from tables and images */
+.borderless, table.borderless td, table.borderless th {
+  border: 0 }
+
+table.borderless td, table.borderless th {
+  /* Override padding for "table.docutils td" with "! important".
+     The right padding separates the table cells. */
+  padding: 0 0.5em 0 0 ! important }
+
+.first {
+  /* Override more specific margin styles with "! important". */
+  margin-top: 0 ! important }
+
+.last, .with-subtitle {
+  margin-bottom: 0 ! important }
+
+.hidden {
+  display: none }
+
+.subscript {
+  vertical-align: sub;
+  font-size: smaller }
+
+.superscript {
+  vertical-align: super;
+  font-size: smaller }
+
+a.toc-backref {
+  text-decoration: none ;
+  color: black }
+
+blockquote.epigraph {
+  margin: 2em 5em ; }
+
+dl.docutils dd {
+  margin-bottom: 0.5em }
+
+object[type="image/svg+xml"], object[type="application/x-shockwave-flash"] {
+  overflow: hidden;
+}
+
+/* Uncomment (and remove this text!) to get bold-faced definition list terms
+dl.docutils dt {
+  font-weight: bold }
+*/
+
+div.abstract {
+  margin: 2em 5em }
+
+div.abstract p.topic-title {
+  font-weight: bold ;
+  text-align: center }
+
+div.admonition, div.attention, div.caution, div.danger, div.error,
+div.hint, div.important, div.note, div.tip, div.warning {
+  margin: 2em ;
+  border: medium outset ;
+  padding: 1em }
+
+div.admonition p.admonition-title, div.hint p.admonition-title,
+div.important p.admonition-title, div.note p.admonition-title,
+div.tip p.admonition-title {
+  font-weight: bold ;
+  font-family: sans-serif }
+
+div.attention p.admonition-title, div.caution p.admonition-title,
+div.danger p.admonition-title, div.error p.admonition-title,
+div.warning p.admonition-title, .code .error {
+  color: red ;
+  font-weight: bold ;
+  font-family: sans-serif }
+
+/* Uncomment (and remove this text!) to get reduced vertical space in
+   compound paragraphs.
+div.compound .compound-first, div.compound .compound-middle {
+  margin-bottom: 0.5em }
+
+div.compound .compound-last, div.compound .compound-middle {
+  margin-top: 0.5em }
+*/
+
+div.dedication {
+  margin: 2em 5em ;
+  text-align: center ;
+  font-style: italic }
+
+div.dedication p.topic-title {
+  font-weight: bold ;
+  font-style: normal }
+
+div.figure {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+div.footer, div.header {
+  clear: both;
+  font-size: smaller }
+
+div.line-block {
+  display: block ;
+  margin-top: 1em ;
+  margin-bottom: 1em }
+
+div.line-block div.line-block {
+  margin-top: 0 ;
+  margin-bottom: 0 ;
+  margin-left: 1.5em }
+
+div.sidebar {
+  margin: 0 0 0.5em 1em ;
+  border: medium outset ;
+  padding: 1em ;
+  background-color: #ffffee ;
+  width: 40% ;
+  float: right ;
+  clear: right }
+
+div.sidebar p.rubric {
+  font-family: sans-serif ;
+  font-size: medium }
+
+div.system-messages {
+  margin: 5em }
+
+div.system-messages h1 {
+  color: red }
+
+div.system-message {
+  border: medium outset ;
+  padding: 1em }
+
+div.system-message p.system-message-title {
+  color: red ;
+  font-weight: bold }
+
+div.topic {
+  margin: 2em }
+
+h1.section-subtitle, h2.section-subtitle, h3.section-subtitle,
+h4.section-subtitle, h5.section-subtitle, h6.section-subtitle {
+  margin-top: 0.4em }
+
+h1.title {
+  text-align: center }
+
+h2.subtitle {
+  text-align: center }
+
+hr.docutils {
+  width: 75% }
+
+img.align-left, .figure.align-left, object.align-left, table.align-left {
+  clear: left ;
+  float: left ;
+  margin-right: 1em }
+
+img.align-right, .figure.align-right, object.align-right, table.align-right {
+  clear: right ;
+  float: right ;
+  margin-left: 1em }
+
+img.align-center, .figure.align-center, object.align-center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.align-left {
+  text-align: left }
+
+.align-center {
+  clear: both ;
+  text-align: center }
+
+.align-right {
+  text-align: right }
+
+/* reset inner alignment in figures */
+div.align-right {
+  text-align: inherit }
+
+/* div.align-center * { */
+/*   text-align: left } */
+
+.align-top    {
+  vertical-align: top }
+
+.align-middle {
+  vertical-align: middle }
+
+.align-bottom {
+  vertical-align: bottom }
+
+ol.simple, ul.simple {
+  margin-bottom: 1em }
+
+ol.arabic {
+  list-style: decimal }
+
+ol.loweralpha {
+  list-style: lower-alpha }
+
+ol.upperalpha {
+  list-style: upper-alpha }
+
+ol.lowerroman {
+  list-style: lower-roman }
+
+ol.upperroman {
+  list-style: upper-roman }
+
+p.attribution {
+  text-align: right ;
+  margin-left: 50% }
+
+p.caption {
+  font-style: italic }
+
+p.credits {
+  font-style: italic ;
+  font-size: smaller }
+
+p.label {
+  white-space: nowrap }
+
+p.rubric {
+  font-weight: bold ;
+  font-size: larger ;
+  color: maroon ;
+  text-align: center }
+
+p.sidebar-title {
+  font-family: sans-serif ;
+  font-weight: bold ;
+  font-size: larger }
+
+p.sidebar-subtitle {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+p.topic-title {
+  font-weight: bold }
+
+pre.address {
+  margin-bottom: 0 ;
+  margin-top: 0 ;
+  font: inherit }
+
+pre.literal-block, pre.doctest-block, pre.math, pre.code {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+pre.code .ln { color: gray; } /* line numbers */
+pre.code, code { background-color: #eeeeee }
+pre.code .comment, code .comment { color: #5C6576 }
+pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
+pre.code .literal.string, code .literal.string { color: #0C5404 }
+pre.code .name.builtin, code .name.builtin { color: #352B84 }
+pre.code .deleted, code .deleted { background-color: #DEB0A1}
+pre.code .inserted, code .inserted { background-color: #A3D289}
+
+span.classifier {
+  font-family: sans-serif ;
+  font-style: oblique }
+
+span.classifier-delimiter {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+span.interpreted {
+  font-family: sans-serif }
+
+span.option {
+  white-space: nowrap }
+
+span.pre {
+  white-space: pre }
+
+span.problematic, pre.problematic {
+  color: red }
+
+span.section-subtitle {
+  /* font-size relative to parent (h1..h6 element) */
+  font-size: 80% }
+
+table.citation {
+  border-left: solid 1px gray;
+  margin-left: 1px }
+
+table.docinfo {
+  margin: 2em 4em }
+
+table.docutils {
+  margin-top: 0.5em ;
+  margin-bottom: 0.5em }
+
+table.footnote {
+  border-left: solid 1px black;
+  margin-left: 1px }
+
+table.docutils td, table.docutils th,
+table.docinfo td, table.docinfo th {
+  padding-left: 0.5em ;
+  padding-right: 0.5em ;
+  vertical-align: top }
+
+table.docutils th.field-name, table.docinfo th.docinfo-name {
+  font-weight: bold ;
+  text-align: left ;
+  white-space: nowrap ;
+  padding-left: 0 }
+
+/* "booktabs" style (no vertical lines) */
+table.docutils.booktabs {
+  border: 0px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-collapse: collapse;
+}
+table.docutils.booktabs * {
+  border: 0px;
+}
+table.docutils.booktabs th {
+  border-bottom: thin solid;
+  text-align: left;
+}
+
+h1 tt.docutils, h2 tt.docutils, h3 tt.docutils,
+h4 tt.docutils, h5 tt.docutils, h6 tt.docutils {
+  font-size: 100% }
+
+ul.auto-toc {
+  list-style-type: none }
+
+</style>
+</head>
+<body>
+<div class="document">
+
+
+<a class="reference external image-reference" href="https://odoo-community.org/get-involved?utm_source=readme">
+<img alt="Odoo Community Association" src="https://odoo-community.org/readme-banner-image" />
+</a>
+<div class="section" id="ecuadorian-sri-ats-anexo-transaccional-simplificado">
+<h1>Ecuadorian SRI ATS (Anexo Transaccional Simplificado)</h1>
+<!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! This file is generated by oca-gen-addon-readme !!
+!! changes will be overwritten.                   !!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! source digest: sha256:321fb520972843b2082073e424bfcce374e75e2baf046e2c998256b1910bb7de
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/l10n-ecuador/tree/19.0/l10n_ec_ats"><img alt="OCA/l10n-ecuador" src="https://img.shields.io/badge/github-OCA%2Fl10n--ecuador-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/l10n-ecuador-19-0/l10n-ecuador-19-0-l10n_ec_ats"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/l10n-ecuador&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p>This module provides the effective-dated SRI <em>Anexo Transaccional
+Simplificado</em> (ATS) referential catalogs and the ATS XML generation
+engine for Ecuadorian companies.</p>
+<p>The referential catalogs published by the SRI (<tt class="docutils literal">Catalogo_ATS.xls</tt>) are
+<strong>effective-dated</strong>: the VAT rate regimes of <tt class="docutils literal">Tabla 12</tt> change over
+time, the withholding codes of <tt class="docutils literal">Tabla 11</tt> start on different dates,
+most payment methods of <tt class="docutils literal">Tabla 13</tt> expired on 2016-08-31, and
+<tt class="docutils literal">Tabla 3.10</tt> spreads its 414 income withholding concepts across 22
+date eras. Odoo 19 has no way to express that: <tt class="docutils literal">account.tax</tt> carries
+no <tt class="docutils literal">fields.Date</tt> at all, so a rate change is currently modelled by
+duplicating the record and archiving it with <tt class="docutils literal">active = False</tt>, which
+leaves the history implicit and unqueryable.</p>
+<p>This module therefore provides:</p>
+<ul class="simple">
+<li><tt class="docutils literal">l10n.ec.temporal</tt>: an abstract mixin giving effective dating to
+catalog models (<tt class="docutils literal">[date_start, date_end]</tt> inclusive windows,
+open-ended when <tt class="docutils literal">date_end</tt> is null) plus <tt class="docutils literal">_applicable_on</tt>,
+<tt class="docutils literal">_temporal_overlapping</tt>, and <tt class="docutils literal">_temporal_gaps</tt>.</li>
+<li><strong>Versioned SRI referential catalogs</strong>: <tt class="docutils literal">l10n.ec.ats.catalog.table</tt>,
+<tt class="docutils literal">l10n.ec.ats.catalog.entry</tt>,
+<tt class="docutils literal">l10n.ec.ats.income.withholding.concept</tt>, and
+<tt class="docutils literal">l10n.ec.ats.income.withholding.rate</tt> covering
+<tt class="docutils literal">Tablas A, 01, 02, 04, 05, 11, 12, 13, 14, 15, 20, 21</tt> and
+<tt class="docutils literal">Tabla 3.10</tt> (including the 15% IVA regime under Decreto 198).</li>
+<li><strong>ATS generation engine</strong>: <tt class="docutils literal">l10n.ec.ats.collector</tt> (collecting
+<tt class="docutils literal">compras</tt>, <tt class="docutils literal">ventas</tt>, <tt class="docutils literal">ventasEstablecimiento</tt>, <tt class="docutils literal">anulados</tt>, and
+the <tt class="docutils literal">iva</tt> header), the schema-ordered XML builder, the SRI
+business-rule validator, the <tt class="docutils literal">ats.xsd</tt> schema validator, and the
+<tt class="docutils literal">l10n.ec.ats.generate</tt> wizard producing <tt class="docutils literal"><span class="pre">AT{mmaaaa}.zip</span></tt>.</li>
+</ul>
+<p><strong>Table of contents</strong></p>
+<div class="contents local topic" id="contents">
+<ul class="simple">
+<li><a class="reference internal" href="#use-cases-context" id="toc-entry-1">Use Cases / Context</a></li>
+<li><a class="reference internal" href="#configuration" id="toc-entry-2">Configuration</a><ul>
+<li><a class="reference internal" href="#access-rights" id="toc-entry-3">Access rights</a></li>
+<li><a class="reference internal" href="#company-and-journals" id="toc-entry-4">Company and journals</a></li>
+<li><a class="reference internal" href="#partners-vendor-bills-and-taxes" id="toc-entry-5">Partners, vendor bills, and taxes</a></li>
+<li><a class="reference internal" href="#effective-dated-catalogs" id="toc-entry-6">Effective-dated catalogs</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#usage" id="toc-entry-7">Usage</a><ul>
+<li><a class="reference internal" href="#generating-a-month" id="toc-entry-8">Generating a month</a></li>
+<li><a class="reference internal" href="#when-generation-is-refused" id="toc-entry-9">When generation is refused</a></li>
+<li><a class="reference internal" href="#warnings-do-not-block" id="toc-entry-10">Warnings do not block</a></li>
+<li><a class="reference internal" href="#reading-a-historical-period" id="toc-entry-11">Reading a historical period</a></li>
+<li><a class="reference internal" href="#validating-an-ats-document" id="toc-entry-12">Validating an ATS document</a></li>
+<li><a class="reference internal" href="#the-schema-is-grammar-not-the-norm" id="toc-entry-13">The schema is grammar, not the norm</a></li>
+<li><a class="reference internal" href="#catalog-semantics" id="toc-entry-14">Catalog semantics</a></li>
+<li><a class="reference internal" href="#evidence-sri-validator-acceptance" id="toc-entry-15">Evidence: SRI validator acceptance</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#known-issues-roadmap" id="toc-entry-16">Known issues / Roadmap</a><ul>
+<li><a class="reference internal" href="#ats-blocks-outside-v1-scope" id="toc-entry-17">ATS blocks outside v1 scope</a></li>
+<li><a class="reference internal" href="#referential-tables-that-are-deliberately-not-loaded" id="toc-entry-18">Referential tables that are deliberately not loaded</a></li>
+<li><a class="reference internal" href="#where-the-withholding-referential-lives" id="toc-entry-19">Where the withholding referential lives</a></li>
+<li><a class="reference internal" href="#open-questions" id="toc-entry-20">Open questions</a><ul>
+<li><a class="reference internal" href="#totalventas-solo-facturacion-fisica-f" id="toc-entry-21"><tt class="docutils literal">totalVentas</tt>: <em>“Solo Facturación Física F”</em></a></li>
+<li><a class="reference internal" href="#the-000-establishment-hole-in-l10n-ec-base" id="toc-entry-22">The <tt class="docutils literal">000</tt> establishment hole in <tt class="docutils literal">l10n_ec_base</tt></a></li>
+<li><a class="reference internal" href="#two-account-tax-rows-carrying-unmapped-ats-codes" id="toc-entry-23">Two <tt class="docutils literal">account.tax</tt> rows carrying unmapped ATS codes</a></li>
+<li><a class="reference internal" href="#the-1900-01-01-sentinel" id="toc-entry-24">The <tt class="docutils literal"><span class="pre">1900-01-01</span></tt> sentinel</a></li>
+<li><a class="reference internal" href="#tabla-4-validity-dates-in-prose-footnotes" id="toc-entry-25"><tt class="docutils literal">Tabla 4</tt> validity dates in prose footnotes</a></li>
+<li><a class="reference internal" href="#tabla-2-rows-without-transaction-types" id="toc-entry-26"><tt class="docutils literal">Tabla 2</tt> rows without transaction types</a></li>
+<li><a class="reference internal" href="#tabla-4-and-tabla-5-asymmetry-on-code-375" id="toc-entry-27"><tt class="docutils literal">Tabla 4</tt> and <tt class="docutils literal">Tabla 5</tt> asymmetry on code <tt class="docutils literal">375</tt></a></li>
+<li><a class="reference internal" href="#verbatim-source-spellings" id="toc-entry-28">Verbatim source spellings</a></li>
+<li><a class="reference internal" href="#cancelled-documents-sri-portal-bajas-and-cancelled-withholdings" id="toc-entry-29">Cancelled documents: SRI portal <em>bajas</em> and cancelled withholdings</a></li>
+<li><a class="reference internal" href="#collector-error-dictionary-shape" id="toc-entry-30">Collector error dictionary shape</a></li>
+<li><a class="reference internal" href="#sri-dimm-validator-crash-on-physical-emission-sales" id="toc-entry-31">SRI DIMM validator crash on physical-emission sales</a></li>
+<li><a class="reference internal" href="#tabla-3-10-detail-group-era-grouping" id="toc-entry-32"><tt class="docutils literal">Tabla 3.10</tt> <tt class="docutils literal">detail_group</tt> era grouping</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#deferred-work" id="toc-entry-33">Deferred work</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-34">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-35">Credits</a><ul>
+<li><a class="reference internal" href="#contributors" id="toc-entry-36">Contributors</a></li>
+<li><a class="reference internal" href="#maintainers" id="toc-entry-37">Maintainers</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="use-cases-context">
+<h2><a class="toc-backref" href="#toc-entry-1">Use Cases / Context</a></h2>
+<p>Ecuadorian companies required to file the <em>Anexo Transaccional
+Simplificado</em> (ATS) with the <em>Servicio de Rentas Internas</em> (SRI) must
+report tax support types, document types, payment methods, VAT rate
+regimes, and income withholding concepts using the official referential
+tables published in <tt class="docutils literal">Catalogo_ATS.xls</tt>.</p>
+<p>Those referential tables change over time: Ecuadorian VAT regimes shift
+between 12%, 14%, and 15%, payment methods expire, and income
+withholding concepts in <tt class="docutils literal">Tabla 3.10</tt> change rates, descriptions, and
+resident/non-resident families across 22 historical date eras while
+reusing the same codes. Filing or re-filing a historical period
+therefore requires resolving every catalog entry as of the reported
+period rather than reading only the currently active rows.</p>
+<p>This module provides the <tt class="docutils literal">l10n.ec.temporal</tt> effective-dated mixin and
+the versioned SRI ATS referential catalogs
+(<tt class="docutils literal">l10n.ec.ats.catalog.table</tt>, <tt class="docutils literal">l10n.ec.ats.catalog.entry</tt>,
+<tt class="docutils literal">l10n.ec.ats.income.withholding.concept</tt>, and
+<tt class="docutils literal">l10n.ec.ats.income.withholding.rate</tt>) with structural integrity
+guarantees. The ATS XML generation engine (collectors, XML builder,
+business/XSD validators, and generation wizard) is planned in a
+follow-up phase built on top of this foundation.</p>
+</div>
+<div class="section" id="configuration">
+<h2><a class="toc-backref" href="#toc-entry-2">Configuration</a></h2>
+<p>The module requires <tt class="docutils literal">l10n_ec_base</tt>, <tt class="docutils literal">l10n_ec_account_edi</tt>, and
+<tt class="docutils literal">l10n_ec_withhold</tt>, and exposes the generation wizard under
+<strong>Invoicing ‣ SRI ‣ ATS</strong>.</p>
+<div class="section" id="access-rights">
+<h3><a class="toc-backref" href="#toc-entry-3">Access rights</a></h3>
+<p>Users who generate ATS files need <strong>Accounting / Billing Administrator</strong>
+(<tt class="docutils literal">account.group_account_manager</tt>) rights, which grant access to
+<tt class="docutils literal">l10n.ec.ats.generate</tt>. Referential catalog models and
+<tt class="docutils literal">l10n.ec.ats.collector</tt> are readable by
+<tt class="docutils literal">account.group_account_invoice</tt>.</p>
+</div>
+<div class="section" id="company-and-journals">
+<h3><a class="toc-backref" href="#toc-entry-4">Company and journals</a></h3>
+<ul class="simple">
+<li><strong>Company (``res.company``)</strong>: set a valid Ecuadorian RUC on
+<tt class="docutils literal">partner_id.vat</tt> (validated by the module 11 check digit) and a
+business name on <tt class="docutils literal">l10n_ec_business_name</tt> or <tt class="docutils literal">partner_id.name</tt>. Set
+<tt class="docutils literal">l10n_ec_regimen</tt> when the taxpayer files under a semestral RIMPE
+regime (<tt class="docutils literal">regimenMicroempresa</tt>).</li>
+<li><strong>Journals (``account.journal``)</strong>: configure <tt class="docutils literal">l10n_ec_entity</tt> and
+<tt class="docutils literal">l10n_ec_emission</tt> (<tt class="docutils literal">001</tt> or higher; <tt class="docutils literal">000</tt> is rejected across
+collectors, builder, and validators) on issuing and purchase journals,
+and set <tt class="docutils literal">l10n_latam_use_documents</tt> so <tt class="docutils literal">tipoEmision</tt> (<tt class="docutils literal">E</tt> vs
+<tt class="docutils literal">F</tt>) resolves accurately. Configure <tt class="docutils literal">l10n_ec_sri_payment_id</tt> for
+default payment forms (<tt class="docutils literal">Tabla 13</tt>).</li>
+</ul>
+</div>
+<div class="section" id="partners-vendor-bills-and-taxes">
+<h3><a class="toc-backref" href="#toc-entry-5">Partners, vendor bills, and taxes</a></h3>
+<ul class="simple">
+<li><strong>Partners (``res.partner``)</strong>: ensure <tt class="docutils literal">vat</tt>, identification type,
+and <tt class="docutils literal">country_id</tt> (required for foreign partners to resolve
+<tt class="docutils literal">tipoProv</tt> / <tt class="docutils literal">tipoCliente</tt> from <tt class="docutils literal">Tabla 14</tt>) are set, along with
+<tt class="docutils literal">l10n_ec_related_party</tt>.</li>
+<li><strong>Vendor bills (``account.move``)</strong>: capture <tt class="docutils literal">l10n_ec_tax_support</tt>
+(<tt class="docutils literal">Tabla 05</tt>), supplier document number
+(<tt class="docutils literal"><span class="pre">ESTABLISHMENT-POINT-SEQUENTIAL</span></tt>), and
+<tt class="docutils literal">l10n_ec_electronic_authorization</tt>. Missing authorizations or
+document numbers abort generation rather than substituting placeholder
+values.</li>
+<li><strong>Taxes (``account.tax``)</strong>: set <tt class="docutils literal">l10n_ec_code_ats</tt> to the
+<tt class="docutils literal">Tabla 3.10</tt> concept code on income withholding taxes and ensure
+each tax belongs to its corresponding Ecuadorian tax group
+(<tt class="docutils literal">l10n_ec_type</tt>).</li>
+</ul>
+</div>
+<div class="section" id="effective-dated-catalogs">
+<h3><a class="toc-backref" href="#toc-entry-6">Effective-dated catalogs</a></h3>
+<p>All referential tables
+(<tt class="docutils literal">Tablas A, 01, 02, 04, 05, 11, 12, 13, 14, 15, 20, 21</tt> and
+<tt class="docutils literal">Tabla 3.10</tt>) are loaded as data records with inclusive
+<tt class="docutils literal">[date_start, date_end]</tt> windows:</p>
+<ul class="simple">
+<li>Undated SRI tables carry the sentinel <tt class="docutils literal"><span class="pre">1900-01-01</span></tt> in <tt class="docutils literal">date_start</tt>
+with an empty <tt class="docutils literal">date_end</tt>.</li>
+<li><tt class="docutils literal">Tabla 3.10</tt> entries whose SRI cell states a range, dash, or legal
+reference instead of a single percentage are marked <tt class="docutils literal">unresolved</tt>
+with the verbatim cell text in <tt class="docutils literal">source_note</tt>; periods that reference
+an <tt class="docutils literal">unresolved</tt> rate refuse to generate rather than guessing a
+percentage.</li>
+</ul>
+</div>
+</div>
+<div class="section" id="usage">
+<h2><a class="toc-backref" href="#toc-entry-7">Usage</a></h2>
+<p>This module ships the <tt class="docutils literal">l10n.ec.temporal</tt> mixin, the effective-dated
+SRI referential catalogs, the block collectors, the XML builder, the
+business and schema validators, and the generation wizard that composes
+them.</p>
+<div class="section" id="generating-a-month">
+<h3><a class="toc-backref" href="#toc-entry-8">Generating a month</a></h3>
+<p><tt class="docutils literal">l10n.ec.ats.generate</tt> takes a company, a year, and a month, and
+produces one <tt class="docutils literal"><span class="pre">AT{mmaaaa}.zip</span></tt> holding a single XML that passes
+<tt class="docutils literal">ats.xsd</tt> and SRI business rules.</p>
+<p>In the interface, open <strong>Invoicing ‣ SRI ‣ ATS</strong>, select the company,
+year, and month, and follow the two-step workflow:</p>
+<ol class="arabic simple">
+<li>Click <strong>Generate</strong> (<tt class="docutils literal">action_generate()</tt>). This validates the
+period, runs the full pipeline
+(<tt class="docutils literal">collect <span class="pre">-&gt;</span> business rules <span class="pre">-&gt;</span> build <span class="pre">-&gt;</span> ats.xsd <span class="pre">-&gt;</span> zip</tt>), attaches
+the ZIP archive to the wizard, writes any non-blocking alerts to the
+<tt class="docutils literal">warnings</tt> field, and keeps the dialog open.</li>
+<li>Inspect any alerts displayed in <tt class="docutils literal">warnings</tt>, adjust source records
+and click <strong>Recompute</strong> if needed, then click <strong>Download ZIP</strong>
+(<tt class="docutils literal">action_download()</tt>) to download the archive.</li>
+</ol>
+<pre class="code python literal-block">
+<span class="n">wizard</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s2">&quot;l10n.ec.ats.generate&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="w">
+</span>    <span class="p">{</span><span class="s2">&quot;company_id&quot;</span><span class="p">:</span> <span class="n">company</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">&quot;anio&quot;</span><span class="p">:</span> <span class="mi">2026</span><span class="p">,</span> <span class="s2">&quot;mes&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">}</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">wizard</span><span class="o">.</span><span class="n">action_generate</span><span class="p">()</span><span class="w">
+</span><span class="k">if</span> <span class="n">wizard</span><span class="o">.</span><span class="n">warnings</span><span class="p">:</span><span class="w">
+</span>    <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">wizard</span><span class="o">.</span><span class="n">warnings</span><span class="p">)</span><span class="w">
+</span><span class="n">action</span> <span class="o">=</span> <span class="n">wizard</span><span class="o">.</span><span class="n">action_download</span><span class="p">()</span>  <span class="c1"># {&quot;type&quot;: &quot;ir.actions.act_url&quot;, &quot;url&quot;: &quot;/web/content/&lt;id&gt;?download=true&quot;}</span>
+</pre>
+<p>The archive name follows ficha técnica §1.2: <tt class="docutils literal">AT</tt> then the month then
+the year, both zero-padded, with no separator or special character (for
+example, March 2026 is <tt class="docutils literal">AT032026.zip</tt>). Inside it there is one member,
+<tt class="docutils literal"><span class="pre">AT{mmaaaa}.xml</span></tt>. The archive is attached to the wizard record and
+served through <tt class="docutils literal">/web/content</tt>, so the bytes downloaded are the exact
+bytes that were validated.</p>
+<p><img alt="ATS wizard" src="https://raw.githubusercontent.com/OCA/l10n-ecuador/19.0/l10n_ec_ats/static/description/ats-generate-wizard.png" /></p>
+</div>
+<div class="section" id="when-generation-is-refused">
+<h3><a class="toc-backref" href="#toc-entry-9">When generation is refused</a></h3>
+<p>Every blocking problem in a period arrives in <strong>one</strong> numbered
+<tt class="docutils literal">UserError</tt>, and no file is produced. One error per lookup would make
+a bad period unreadable, and quietly omitting unusable documents is
+refused; the message always closes by stating that no value was assumed.</p>
+<p>Four categories stop generation, naming the table, code, or record:</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Cause</th>
+<th class="head">How it is reached</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td><strong>Catalog gap</strong></td>
+<td>No entry covers the reported day
+(e.g. <tt class="docutils literal">Tabla 13</tt> publishes
+card payment forms from
+2016-05-01, so a sale declaring
+form <tt class="docutils literal">20</tt> in March 2016 cannot
+be filed)</td>
+</tr>
+<tr><td><strong>Catalog overlap</strong></td>
+<td>Two entries claim the same day
+(e.g. <tt class="docutils literal">Tabla 12</tt> resolved as a
+whole so two VAT regimes cannot
+apply at once)</td>
+</tr>
+<tr><td><strong>``unresolved`` ``Tabla 3.10``
+rate</strong></td>
+<td>A withheld <tt class="docutils literal">codRetAir</tt>
+resolves to a rate window marked
+<tt class="docutils literal">unresolved</tt> because the SRI
+source states no single
+percentage</td>
+</tr>
+<tr><td><strong>Missing or invalid source
+data</strong></td>
+<td>Collectors aggregate
+per-document errors (e.g.
+missing SRI authorization,
+missing <tt class="docutils literal">l10n_ec_tax_support</tt>,
+<tt class="docutils literal">000</tt> establishment, invalid
+RUC)</td>
+</tr>
+</tbody>
+</table>
+<p>An out-of-range period (<tt class="docutils literal">anio &lt; 2000</tt> or <tt class="docutils literal">mes</tt> outside <tt class="docutils literal"><span class="pre">1..12</span></tt>)
+raises a <tt class="docutils literal">ValidationError</tt> directly on the wizard record.</p>
+</div>
+<div class="section" id="warnings-do-not-block">
+<h3><a class="toc-backref" href="#toc-entry-10">Warnings do not block</a></h3>
+<p><tt class="docutils literal">ESQUEMA</tt> classifies some findings as <em>advertencias</em> / <em>alertas</em>
+(non-blocking) and others as <em>graves</em> (blocking). Both come back from
+<tt class="docutils literal">l10n.ec.ats.generate._l10n_ec_run()</tt> as <tt class="docutils literal">(attachment, violations)</tt>:
+blocking violations abort generation with a <tt class="docutils literal">UserError</tt>, while
+non-blocking alerts are written into <tt class="docutils literal">wizard.warnings</tt> and rendered in
+the wizard dialog beside <strong>Download ZIP</strong> so the user can review them
+before filing.</p>
+<p>A programmatic caller can inspect the raw violation objects directly:</p>
+<pre class="code python literal-block">
+<span class="n">attachment</span><span class="p">,</span> <span class="n">violations</span> <span class="o">=</span> <span class="n">wizard</span><span class="o">.</span><span class="n">_l10n_ec_run</span><span class="p">()</span><span class="w">
+</span><span class="k">for</span> <span class="n">violation</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">:</span><span class="w">
+</span>    <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> -- </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">violation</span><span class="o">.</span><span class="n">rule</span><span class="p">,</span> <span class="n">violation</span><span class="p">)</span>
+</pre>
+</div>
+<div class="section" id="reading-a-historical-period">
+<h3><a class="toc-backref" href="#toc-entry-11">Reading a historical period</a></h3>
+<p>The reported period is the only input. Every catalog lookup resolves
+through <tt class="docutils literal">_applicable_on(last day of the reported month)</tt>, so
+generating 2016-06 resolves <tt class="docutils literal">Tabla 12</tt>’s 14% VAT regime,
+<tt class="docutils literal">Tabla 3.10</tt>’s 8% <tt class="docutils literal">porcentajeAir</tt> for concept <tt class="docutils literal">304</tt>, and the
+<tt class="docutils literal">Tabla 13</tt> payment forms active in that month, while periods from
+2024-04-01 onward resolve <tt class="docutils literal">Tabla 12</tt>’s 15% VAT regime (Decreto 198).</p>
+<p><strong>``valorRetIva`` of ``0.00`` is not an error.</strong> <tt class="docutils literal">ESQUEMA</tt> row 24
+states <em>“Debe ser igual a la baseImpGrav aplicando el porcentajeIva
+(tabla 11). El valor puede ser mayor o igual, si no existe valor colocar
+0.00”</em>. A <tt class="docutils literal">ventas</tt> row where the client withheld no IVA files <tt class="docutils literal">0.00</tt>
+with no finding. A non-zero value is checked against the <tt class="docutils literal">Tabla 11</tt>
+shares in force for the reported period, and any mismatch produces a
+non-blocking alert rather than a blocking error.</p>
+</div>
+<div class="section" id="validating-an-ats-document">
+<h3><a class="toc-backref" href="#toc-entry-12">Validating an ATS document</a></h3>
+<p><tt class="docutils literal">l10n_ec_ats.schema</tt> exposes the schema validator directly:</p>
+<pre class="code python literal-block">
+<span class="kn">from</span><span class="w"> </span><span class="nn">odoo.addons.l10n_ec_ats.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATS_XSD_PATH</span><span class="p">,</span> <span class="n">validate_ats_xml</span><span class="w">
+
+</span><span class="n">result</span> <span class="o">=</span> <span class="n">validate_ats_xml</span><span class="p">(</span><span class="n">xml_string</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">is_valid</span><span class="p">:</span><span class="w">
+</span>    <span class="k">raise</span> <span class="n">UserError</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">errors</span><span class="p">))</span>
+</pre>
+<p><tt class="docutils literal">validate_ats_xml</tt> accepts <tt class="docutils literal">str</tt> or <tt class="docutils literal">bytes</tt> and returns
+<tt class="docutils literal">AtsValidationResult(is_valid, errors)</tt>. It never raises on malformed
+XML: unparseable input returns <tt class="docutils literal">is_valid=False</tt> with parser
+diagnostics in <tt class="docutils literal">errors</tt>.</p>
+</div>
+<div class="section" id="the-schema-is-grammar-not-the-norm">
+<h3><a class="toc-backref" href="#toc-entry-13">The schema is grammar, not the norm</a></h3>
+<p><tt class="docutils literal">data/xsd/ats.xsd</tt> is the official SRI schema, shipped with four
+mechanical text normalizations (BOM removed, UTF-8 XML declaration, LF
+line endings, trailing whitespace stripped) pinned by tests without
+altering any type, facet, pattern, or element.</p>
+<p>The schema enforces lexical shape and element ordering, not full SRI
+business rules:</p>
+<ul class="simple">
+<li><tt class="docutils literal">totalVentas</tt> may be negative in the XSD, whereas <tt class="docutils literal">monedaType</tt>
+cannot.</li>
+<li><tt class="docutils literal">fechaType</tt> checks <tt class="docutils literal"><span class="pre">01..31</span></tt> / <tt class="docutils literal"><span class="pre">01..12</span></tt> without calendar
+validation (such as <tt class="docutils literal">31/02/2020</tt>).</li>
+<li><tt class="docutils literal">establecimientoType</tt> allows <tt class="docutils literal">000</tt>, whereas <tt class="docutils literal">numEstabRucType</tt>
+and <tt class="docutils literal">codEstab</tt> set <tt class="docutils literal">minExclusive 000</tt>.</li>
+<li><tt class="docutils literal">razonSocial</tt> and <tt class="docutils literal">denoProv</tt> only allow <tt class="docutils literal"><span class="pre">[a-zA-Z0-9\s]</span></tt>, so
+accents and punctuation are stripped by the builder.</li>
+</ul>
+<p>Both layers — <tt class="docutils literal">validators.py</tt> for SRI business rules and <tt class="docutils literal">schema.py</tt>
+for <tt class="docutils literal">ats.xsd</tt> grammar — run on every generated document.</p>
+</div>
+<div class="section" id="catalog-semantics">
+<h3><a class="toc-backref" href="#toc-entry-14">Catalog semantics</a></h3>
+<p>The temporal semantics of <tt class="docutils literal">l10n.ec.temporal</tt> are:</p>
+<ul class="simple">
+<li>Windows are <strong>inclusive of both endpoints</strong> (<tt class="docutils literal">date_start &lt;= d</tt> and
+<tt class="docutils literal">date_end is null or d &lt;= date_end</tt>).</li>
+<li>A null <tt class="docutils literal">date_end</tt> means <strong>open-ended</strong>.</li>
+<li><tt class="docutils literal">date_start &gt; date_end</tt> raises a <tt class="docutils literal">ValidationError</tt>.</li>
+<li>Two windows <strong>overlap</strong> when they share at least one day.</li>
+<li>Models inheriting <tt class="docutils literal">l10n.ec.temporal</tt> provide
+<tt class="docutils literal">_applicable_on(date, domain=None)</tt>,
+<tt class="docutils literal">_temporal_overlapping(other)</tt>, and <tt class="docutils literal">_temporal_gaps(key)</tt>.</li>
+</ul>
+</div>
+<div class="section" id="evidence-sri-validator-acceptance">
+<h3><a class="toc-backref" href="#toc-entry-15">Evidence: SRI validator acceptance</a></h3>
+<p>A generated <tt class="docutils literal">AT112026.xml</tt> (four purchase invoices including a foreign
+supplier on a passport, one credit note, one debit note, one ICE
+invoice, and one invoice with purchase withholdings) was submitted to
+the SRI ATS validator and returned <strong>accepted</strong> with the following talón
+summary:</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="15%" />
+<col width="15%" />
+<col width="17%" />
+<col width="18%" />
+<col width="17%" />
+<col width="17%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Concept</th>
+<th class="head">Registros</th>
+<th class="head">BI tarifa
+0%</th>
+<th class="head">BI tarifa
+!= 0%</th>
+<th class="head">BI no
+objeto</th>
+<th class="head">Valor IVA</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>01
+Factura</td>
+<td>4</td>
+<td>200.00</td>
+<td>2100.00</td>
+<td>300.00</td>
+<td>315.00</td>
+</tr>
+<tr><td>04 Nota
+de
+crédito</td>
+<td>1</td>
+<td>0.00</td>
+<td>100.00</td>
+<td>0.00</td>
+<td>15.00</td>
+</tr>
+<tr><td>05 Nota
+de débito</td>
+<td>1</td>
+<td>0.00</td>
+<td>250.00</td>
+<td>0.00</td>
+<td>37.50</td>
+</tr>
+<tr><td><strong>Total</strong></td>
+<td><strong>6</strong></td>
+<td><strong>200.00</strong></td>
+<td><strong>2450.00</strong></td>
+<td><strong>300.00</strong></td>
+<td><strong>367.50</strong></td>
+</tr>
+</tbody>
+</table>
+<table border="1" class="docutils">
+<colgroup>
+<col width="17%" />
+<col width="35%" />
+<col width="17%" />
+<col width="14%" />
+<col width="18%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Retención</th>
+<th class="head">Concepto</th>
+<th class="head">Registros</th>
+<th class="head">Base</th>
+<th class="head">Retenido</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>Renta</td>
+<td><tt class="docutils literal">304</tt> servicios
+donde predomina el
+intelecto</td>
+<td>1</td>
+<td>1200.00</td>
+<td><strong>120.00</strong></td>
+</tr>
+<tr><td>IVA</td>
+<td><tt class="docutils literal">50%</tt></td>
+<td>—</td>
+<td>—</td>
+<td><strong>75.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="DIMM talón of a generated month" src="https://raw.githubusercontent.com/OCA/l10n-ecuador/19.0/l10n_ec_ats/static/description/ats-dimm-talon.png" /></p>
+<p>With <tt class="docutils literal">Tabla 12</tt> including the 15% IVA regime under Decreto 198
+(effective 2024-04-01), 15% transactions match the active catalog
+regime. Note that the upstream SRI validator (plugin 1.19.0) throws a
+<tt class="docutils literal">NullPointerException</tt> when building the talón summary if a <tt class="docutils literal">ventas</tt>
+block contains physical-emission sales (<tt class="docutils literal">tipoEmision = F</tt>); see
+<tt class="docutils literal">ROADMAP.md</tt> for details.</p>
+</div>
+</div>
+<div class="section" id="known-issues-roadmap">
+<h2><a class="toc-backref" href="#toc-entry-16">Known issues / Roadmap</a></h2>
+<p>This module delivers the <tt class="docutils literal">l10n.ec.temporal</tt> mixin, the effective-dated
+SRI ATS referential catalogs
+(<tt class="docutils literal">Tablas A, 01, 02, 04, 05, 11, 12, 13, 14, 15, 20, 21</tt> and
+<tt class="docutils literal">Tabla 3.10</tt>), and the ATS XML generation engine (<tt class="docutils literal">compras</tt>,
+<tt class="docutils literal">ventas</tt>, <tt class="docutils literal">ventasEstablecimiento</tt>, <tt class="docutils literal">anulados</tt>, XML builder,
+business/XSD validators, and generation wizard).</p>
+<div class="section" id="ats-blocks-outside-v1-scope">
+<h3><a class="toc-backref" href="#toc-entry-17">ATS blocks outside v1 scope</a></h3>
+<p>V1 covers the five core blocks (<tt class="docutils literal">iva</tt> header, <tt class="docutils literal">compras</tt>, <tt class="docutils literal">ventas</tt>,
+<tt class="docutils literal">ventasEstablecimiento</tt>, and <tt class="docutils literal">anulados</tt>). Blocks for exports
+(<tt class="docutils literal">exportaciones</tt>), trusts/funds (<tt class="docutils literal">fideicomisos</tt>), credit card
+acquirers (<tt class="docutils literal">recap</tt>), and foreign tax regimes remain out of scope until
+their underlying Odoo models are settled.</p>
+</div>
+<div class="section" id="referential-tables-that-are-deliberately-not-loaded">
+<h3><a class="toc-backref" href="#toc-entry-18">Referential tables that are deliberately not loaded</a></h3>
+<p>Only the tables an in-scope ATS block needs are loaded. The rest exist
+in <tt class="docutils literal">Catalogo_ATS.xls</tt> and serve blocks outside v1 scope, so loading
+them now would be speculative. Each is listed here with its workbook
+location and data row count:</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="11%" />
+<col width="15%" />
+<col width="31%" />
+<col width="7%" />
+<col width="18%" />
+<col width="19%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Table</th>
+<th class="head">Title</th>
+<th class="head">Sheet</th>
+<th class="head">Rows</th>
+<th class="head">Cells</th>
+<th class="head">Why not loaded</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td><tt class="docutils literal">6</tt></td>
+<td>Distrito
+aduanero</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>14</td>
+<td><tt class="docutils literal">B118:C131</tt></td>
+<td>Customs
+district, used
+by the export
+block</td>
+</tr>
+<tr><td><tt class="docutils literal">7</tt></td>
+<td>Código
+régimen
+(hasta
+septiembre
+2012)</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>44</td>
+<td><tt class="docutils literal">B136:C179</tt></td>
+<td>Pre-2012
+customs
+regime, export
+block</td>
+</tr>
+<tr><td><tt class="docutils literal">7.1</tt></td>
+<td>Código
+régimen
+(desde
+octubre
+2012)</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>9</td>
+<td><tt class="docutils literal">E136:F145</tt></td>
+<td>Current
+customs
+regime, export
+block</td>
+</tr>
+<tr><td><tt class="docutils literal">8</tt></td>
+<td>Tarjetas de
+crédito</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>5</td>
+<td><tt class="docutils literal">B184:C188</tt></td>
+<td>Card brand,
+used by
+<tt class="docutils literal">RECAP</tt></td>
+</tr>
+<tr><td><tt class="docutils literal">9</tt></td>
+<td>Tipos
+fideicomiso</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>19</td>
+<td><tt class="docutils literal">B193:F211</tt></td>
+<td>Trust type,
+used by
+trusts/funds
+block</td>
+</tr>
+<tr><td><tt class="docutils literal">10</tt></td>
+<td>Tipo de
+exportación
+/ ingreso
+del
+exterior</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>3</td>
+<td><tt class="docutils literal">B216:E218</tt></td>
+<td>Export /
+foreign-income
+kind, export
+block</td>
+</tr>
+<tr><td><tt class="docutils literal">16</tt></td>
+<td>Países</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>260</td>
+<td><tt class="docutils literal">B278:G364</tt></td>
+<td>Country pairs
+across 87
+rows, export
+block</td>
+</tr>
+<tr><td><tt class="docutils literal">17</tt></td>
+<td>Paraísos
+fiscales</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>88</td>
+<td><tt class="docutils literal">B369:H456</tt></td>
+<td>Tax havens,
+foreign-regime
+block</td>
+</tr>
+<tr><td><tt class="docutils literal">18</tt></td>
+<td>Tipos de
+ingresos
+del
+exterior</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>39</td>
+<td><tt class="docutils literal">B461:F499</tt></td>
+<td>Foreign-income
+kind, export
+block</td>
+</tr>
+<tr><td><tt class="docutils literal">19</tt></td>
+<td>Tipos de
+régimen
+fiscal del
+exterior</td>
+<td><tt class="docutils literal">TABLAS REFERENCIALES</tt></td>
+<td>3</td>
+<td><tt class="docutils literal">B504:D506</tt></td>
+<td>Foreign tax
+regime, export
+block</td>
+</tr>
+</tbody>
+</table>
+<p><tt class="docutils literal">Tabla 3.10</tt> is loaded through its own models
+(<tt class="docutils literal">l10n.ec.ats.income.withholding.concept</tt> and
+<tt class="docutils literal">l10n.ec.ats.income.withholding.rate</tt>) because it requires date eras
+per concept and rate. Its 414 concepts remain unreconciled against the
+17 tax groups in <tt class="docutils literal">l10n_ec_base/data/account_tax_group_data.py</tt> (where
+VAT groups share XML FE code <tt class="docutils literal">&quot;2&quot;</tt>).</p>
+</div>
+<div class="section" id="where-the-withholding-referential-lives">
+<h3><a class="toc-backref" href="#toc-entry-19">Where the withholding referential lives</a></h3>
+<p><tt class="docutils literal">Tabla 3.10</tt> (income withholding concepts/rates) and <tt class="docutils literal">Tabla 11</tt> (IVA
+retention shares) live in <tt class="docutils literal">l10n_ec_ats</tt> rather than
+<tt class="docutils literal">l10n_ec_withhold</tt>. <tt class="docutils literal">l10n_ec_withhold</tt> owns the tax capture
+(<tt class="docutils literal">account.tax.l10n_ec_code_ats</tt>, <tt class="docutils literal">l10n_ec_type</tt>, and the timeless
+<tt class="docutils literal">l10n_ec_tax_support</tt> <tt class="docutils literal">Selection</tt>), whereas <tt class="docutils literal">l10n_ec_ats</tt> owns
+<tt class="docutils literal">l10n.ec.temporal</tt> and per-period catalog resolution. Moving
+<tt class="docutils literal">Tabla 3.10</tt>, <tt class="docutils literal">11</tt>, and <tt class="docutils literal">5</tt> into <tt class="docutils literal">l10n_ec_withhold</tt> is feasible
+later if that module adopts effective dating.</p>
+</div>
+<div class="section" id="open-questions">
+<h3><a class="toc-backref" href="#toc-entry-20">Open questions</a></h3>
+<div class="section" id="totalventas-solo-facturacion-fisica-f">
+<h4><a class="toc-backref" href="#toc-entry-21"><tt class="docutils literal">totalVentas</tt>: <em>“Solo Facturación Física F”</em></a></h4>
+<p><tt class="docutils literal">ESQUEMA TIPO 1 Y 2</tt> row 10 and <tt class="docutils literal">ESQUEMA REGIMEN RIMPE</tt> row 11
+append <em>“Solo Facturación Física F”</em> to the <tt class="docutils literal">totalVentas</tt> formula
+(<tt class="docutils literal">baseNoGraIva + baseImponible + baseImpGrav</tt>), without explaining
+whether electronic invoices are derived differently or whether this is a
+legacy clause. Following the ficha técnica prose, the generator sums the
+three bases across all <tt class="docutils literal">ventas</tt> rows for the period without filtering
+by <tt class="docutils literal">tipoEmision</tt>.</p>
+</div>
+<div class="section" id="the-000-establishment-hole-in-l10n-ec-base">
+<h4><a class="toc-backref" href="#toc-entry-22">The <tt class="docutils literal">000</tt> establishment hole in <tt class="docutils literal">l10n_ec_base</tt></a></h4>
+<p><tt class="docutils literal">account.journal._constrains_l10n_ec_entity_emission</tt> in
+<tt class="docutils literal">l10n_ec_base</tt> checks only <tt class="docutils literal">len(value) &lt; 3</tt> and
+<tt class="docutils literal">not value.isnumeric()</tt>, allowing <tt class="docutils literal">&quot;000&quot;</tt>. The collectors, builder,
+and validators in <tt class="docutils literal">l10n_ec_ats</tt> each refuse <tt class="docutils literal">&quot;000&quot;</tt> independently;
+tightening the upstream journal constraint belongs in a separate change
+to <tt class="docutils literal">l10n_ec_base</tt>.</p>
+</div>
+<div class="section" id="two-account-tax-rows-carrying-unmapped-ats-codes">
+<h4><a class="toc-backref" href="#toc-entry-23">Two <tt class="docutils literal">account.tax</tt> rows carrying unmapped ATS codes</a></h4>
+<p><tt class="docutils literal">l10n_ec_base/data/account_tax_data.xml</tt> defines two template taxes
+carrying <tt class="docutils literal">l10n_ec_code_ats</tt> values that do not match <tt class="docutils literal">Tabla 3.10</tt>
+concepts, while the real catalog lookup refuses any withheld code absent
+from <tt class="docutils literal">Tabla 3.10</tt>. Auditing those template rows belongs in
+<tt class="docutils literal">l10n_ec_base</tt> / <tt class="docutils literal">l10n_ec_withhold</tt>.</p>
+</div>
+<div class="section" id="the-1900-01-01-sentinel">
+<h4><a class="toc-backref" href="#toc-entry-24">The <tt class="docutils literal"><span class="pre">1900-01-01</span></tt> sentinel</a></h4>
+<p>Five in-scope tables (<tt class="docutils literal">A</tt>, <tt class="docutils literal">01</tt>, <tt class="docutils literal">04</tt>, <tt class="docutils literal">14</tt>, <tt class="docutils literal">15</tt>) carry no
+validity dates in the SRI workbook. Their entries use <tt class="docutils literal"><span class="pre">1900-01-01</span></tt> as
+a sentinel for “undated in source” with an empty <tt class="docutils literal">date_end</tt>, avoiding
+any collision with real <tt class="docutils literal"><span class="pre">2000-01-01</span></tt> effective dates.</p>
+</div>
+<div class="section" id="tabla-4-validity-dates-in-prose-footnotes">
+<h4><a class="toc-backref" href="#toc-entry-25"><tt class="docutils literal">Tabla 4</tt> validity dates in prose footnotes</a></h4>
+<p>Rows <tt class="docutils literal">B91</tt> and <tt class="docutils literal">B92</tt> mention prose validity dates for codes <tt class="docutils literal">364</tt>
+and <tt class="docutils literal">375</tt> while the <tt class="docutils literal">Fecha de vigencia</tt> column reads <tt class="docutils literal">vacío</tt>
+across all forty rows. All <tt class="docutils literal">Tabla 4</tt> rows remain undated until the SRI
+publishes structured effective dates.</p>
+</div>
+<div class="section" id="tabla-2-rows-without-transaction-types">
+<h4><a class="toc-backref" href="#toc-entry-26"><tt class="docutils literal">Tabla 2</tt> rows without transaction types</a></h4>
+<p>Codes <tt class="docutils literal">15</tt>, <tt class="docutils literal">16</tt>, <tt class="docutils literal">17</tt> (<em>FONDOS Y FIDEICOMISOS</em> vs <em>Fondos y
+Financiero</em>), and <tt class="docutils literal">18</tt> (<em>COMPROBANTES ANULADOS</em>, absent from
+<tt class="docutils literal">Tabla A</tt>) leave <tt class="docutils literal">transaction_type_codes</tt> empty rather than guessing
+links.</p>
+</div>
+<div class="section" id="tabla-4-and-tabla-5-asymmetry-on-code-375">
+<h4><a class="toc-backref" href="#toc-entry-27"><tt class="docutils literal">Tabla 4</tt> and <tt class="docutils literal">Tabla 5</tt> asymmetry on code <tt class="docutils literal">375</tt></a></h4>
+<p><tt class="docutils literal">Tabla 4</tt> column F lists sustentos <tt class="docutils literal"><span class="pre">01..08</span></tt> for document <tt class="docutils literal">375</tt>,
+while <tt class="docutils literal">Tabla 5</tt> rows <tt class="docutils literal"><span class="pre">D97..D104</span></tt> do not list <tt class="docutils literal">375</tt> back. Both
+sides are stored verbatim as published.</p>
+</div>
+<div class="section" id="verbatim-source-spellings">
+<h4><a class="toc-backref" href="#toc-entry-28">Verbatim source spellings</a></h4>
+<ul class="simple">
+<li><tt class="docutils literal">Tabla 12</tt> title is stored as <tt class="docutils literal">PROCENTAJE DE IVA</tt> matching the
+workbook cell.</li>
+<li><tt class="docutils literal">Tabla 4</tt> codes <tt class="docutils literal">373</tt> and <tt class="docutils literal">374</tt> share the identical description
+<tt class="docutils literal">Nota de&nbsp; débito operadora transporte / socio</tt> and are kept
+distinct.</li>
+</ul>
+</div>
+<div class="section" id="cancelled-documents-sri-portal-bajas-and-cancelled-withholdings">
+<h4><a class="toc-backref" href="#toc-entry-29">Cancelled documents: SRI portal <em>bajas</em> and cancelled withholdings</a></h4>
+<ul class="simple">
+<li><strong>Portal bajas</strong>: ficha técnica §2.5 excludes documents cancelled via
+the SRI online transactional portal, which no Odoo field records
+today.</li>
+<li><strong>Cancelled withholdings</strong>: <tt class="docutils literal">anulados</tt> currently selects cancelled
+sales documents (<tt class="docutils literal">out_invoice</tt>, <tt class="docutils literal">out_refund</tt>). Whether cancelled
+purchase withholdings belong in <tt class="docutils literal">anulados</tt> remains open for
+maintainer decision.</li>
+</ul>
+</div>
+<div class="section" id="collector-error-dictionary-shape">
+<h4><a class="toc-backref" href="#toc-entry-30">Collector error dictionary shape</a></h4>
+<p>The <tt class="docutils literal">anulados</tt> error dictionaries include a <tt class="docutils literal">journal</tt> key (<tt class="docutils literal">False</tt>
+when inapplicable) alongside <tt class="docutils literal">move</tt>, <tt class="docutils literal">field</tt>, and <tt class="docutils literal">message</tt>,
+whereas earlier <tt class="docutils literal">compras</tt> and <tt class="docutils literal">ventas</tt> helpers omit <tt class="docutils literal">journal</tt> on
+move-only errors. Harmonizing the two shapes is a minor cleanup for a
+future pass.</p>
+</div>
+<div class="section" id="sri-dimm-validator-crash-on-physical-emission-sales">
+<h4><a class="toc-backref" href="#toc-entry-31">SRI DIMM validator crash on physical-emission sales</a></h4>
+<p>The SRI validator (plugin 1.19.0) raises a <tt class="docutils literal">NullPointerException</tt>
+while building the talón grid when a <tt class="docutils literal">ventas</tt> block includes
+<tt class="docutils literal">tipoEmision = F</tt>. The generator continues to emit <tt class="docutils literal">F</tt> truthfully
+for journals with <tt class="docutils literal">l10n_latam_use_documents = False</tt>.</p>
+</div>
+<div class="section" id="tabla-3-10-detail-group-era-grouping">
+<h4><a class="toc-backref" href="#toc-entry-32"><tt class="docutils literal">Tabla 3.10</tt> <tt class="docutils literal">detail_group</tt> era grouping</a></h4>
+<p><tt class="docutils literal">detail_group</tt> (<tt class="docutils literal">dividend</tt> / <tt class="docutils literal">banana</tt>) is populated per era based
+on each era’s description rather than timelessly from the ficha prose,
+so retired codes such as <tt class="docutils literal">330</tt>, <tt class="docutils literal">341</tt>, and <tt class="docutils literal">342</tt> are ungrouped in
+post-2020 eras.</p>
+</div>
+</div>
+<div class="section" id="deferred-work">
+<h3><a class="toc-backref" href="#toc-entry-33">Deferred work</a></h3>
+<p>Effective-dated taxes on <tt class="docutils literal">account.tax</tt> itself (<tt class="docutils literal">l10n_ec_date_start</tt>
+/ <tt class="docutils literal">l10n_ec_date_end</tt>, <tt class="docutils literal">_l10n_ec_tax_for_date(date)</tt>, overlap
+constraints, and a period coverage report) remain a separate
+localization-wide proposal for <tt class="docutils literal">l10n_ec_base</tt> (needed by reports 103
+and 104). ATS v1 reads the tax rate from each invoice line’s own tax and
+is functionally independent of it.</p>
+</div>
+</div>
+<div class="section" id="bug-tracker">
+<h2><a class="toc-backref" href="#toc-entry-34">Bug Tracker</a></h2>
+<p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/l10n-ecuador/issues">GitHub Issues</a>.
+In case of trouble, please check there if your issue has already been reported.
+If you spotted it first, help us to smash it by providing a detailed and welcomed
+<a class="reference external" href="https://github.com/OCA/l10n-ecuador/issues/new?body=module:%20l10n_ec_ats%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<p>Do not contact contributors directly about support or help with technical issues.</p>
+</div>
+<div class="section" id="credits">
+<h2><a class="toc-backref" href="#toc-entry-35">Credits</a></h2>
+<div class="section" id="contributors">
+<h3><a class="toc-backref" href="#toc-entry-36">Contributors</a></h3>
+<p>Christopher Ormaza <a class="reference external" href="mailto:chris.ormaza&#64;gmail.com">chris.ormaza&#64;gmail.com</a></p>
+</div>
+<div class="section" id="maintainers">
+<h3><a class="toc-backref" href="#toc-entry-37">Maintainers</a></h3>
+<p>This module is maintained by the OCA.</p>
+<a class="reference external image-reference" href="https://odoo-community.org">
+<img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
+</a>
+<p>OCA, or the Odoo Community Association, is a nonprofit organization whose
+mission is to support the collaborative development of Odoo features and
+promote its widespread use.</p>
+<p>Current <a class="reference external" href="https://odoo-community.org/page/maintainer-role">maintainer</a>:</p>
+<p><a class="reference external image-reference" href="https://github.com/cormaza"><img alt="cormaza" src="https://github.com/cormaza.png?size=40px" /></a></p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/l10n-ecuador/tree/19.0/l10n_ec_ats">OCA/l10n-ecuador</a> project on GitHub.</p>
+<p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
