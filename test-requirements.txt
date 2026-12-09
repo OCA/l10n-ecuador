@@ -1,0 +1,9 @@
+# Temporary reference to a pull request that is not merged yet.
+#
+# l10n_ec_xml_import depends on l10n_ec_withhold (#104), which is still open.
+# Drop this "[DON'T MERGE] test-requirements.txt" commit once #104 is merged.
+# The OCA CI "Detect unreleased dependencies" check fails by design while a
+# temporary reference is present.
+#
+# See https://github.com/OCA/maintainer-tools/wiki/Use-temporary-reference(s)-to-another-pull-request(s)
+odoo-addon-l10n_ec_withhold @ git+https://github.com/OCA/l10n-ecuador.git@refs/pull/104/head#subdirectory=l10n_ec_withhold
