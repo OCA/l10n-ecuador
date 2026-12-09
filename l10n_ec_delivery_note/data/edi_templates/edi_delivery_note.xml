@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<odoo>
+    <template id="l10n_ec_delivery_note">
+        <guiaRemision
+            id="comprobante"
+            t-att-version="company.l10n_ec_delivery_note_version"
+        >
+            <t t-call="l10n_ec_account_edi.ec_edi_info_tributaria" />
+            <infoGuiaRemision>
+                <dirEstablecimiento t-out="dirEstablecimiento" />
+                <dirPartida t-out="dirPartida" />
+                <razonSocialTransportista t-out="razonSocialTransportista" />
+                <tipoIdentificacionTransportista
+                    t-out="tipoIdentificacionTransportista"
+                />
+                <rucTransportista t-out="rucTransportista" />
+                <t t-if="rise">
+                    <rise t-out="rise" />
+                </t>
+                <obligadoContabilidad t-out="obligadoContabilidad" />
+                <t t-if="contribuyenteEspecial">
+                    <contribuyenteEspecial t-out="contribuyenteEspecial" />
+                </t>
+                <fechaIniTransporte t-out="fechaIniTransporte" />
+                <fechaFinTransporte t-out="fechaFinTransporte" />
+                <placa t-out="placa" />
+            </infoGuiaRemision>
+            <destinatarios>
+                <destinatario>
+                    <identificacionDestinatario t-out="identificacionDestinatario" />
+                    <razonSocialDestinatario t-out="razonSocialDestinatario" />
+                    <dirDestinatario t-out="dirDestinatario" />
+                    <motivoTraslado t-out="motivoTraslado" />
+                    <codEstabDestino t-out="codEstabDestino" />
+                    <ruta t-out="ruta" />
+                    <codDocSustento t-out="codDocSustento" />
+                    <numDocSustento t-out="numDocSustento" />
+                    <numAutDocSustento t-out="numAutDocSustento" />
+                    <fechaEmisionDocSustento t-out="fechaEmisionDocSustento" />
+                    <t t-if="docAduaneroUnico">
+                        <docAduaneroUnico t-out="docAduaneroUnico" />
+                    </t>
+                    <detalles t-if="detalles">
+                        <detalle t-foreach="detalles" t-as="detalle">
+                            <codigoInterno t-out="detalle.get('codigoInterno')" />
+                            <codigoAdicional t-out="detalle.get('codigoAdicional')" />
+                            <descripcion t-out="detalle.get('descripcion')" />
+                            <cantidad t-out="detalle.get('cantidad')" />
+                            <detallesAdicionales
+                                t-if="detalle.get('detallesAdicionales')"
+                            >
+                                <detAdicional
+                                    t-as="detAdicional"
+                                    t-foreach="detalle.get('detallesAdicionales')"
+                                    t-att-nombre="detAdicional.get('nombre')"
+                                    t-att-valor="detAdicional.get('valor')"
+                                />
+                            </detallesAdicionales>
+                        </detalle>
+                    </detalles>
+                </destinatario>
+            </destinatarios>
+            <t t-call="l10n_ec_account_edi.ec_edi_info_adicional" />
+        </guiaRemision>
+    </template>
+</odoo>

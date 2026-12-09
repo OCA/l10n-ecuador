@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_journal_form" model="ir.ui.view">
+        <field name="name">account.journal.form</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="l10n_ec.view_account_journal_form" />
+        <field name="arch" type="xml">
+            <field name="l10n_ec_emission" position="after">
+                <field
+                    name="l10n_ec_emission_type"
+                    invisible="country_code != 'EC' or type != 'sale' or not l10n_ec_require_emission"
+                    required="country_code == 'EC' and type == 'sale' and l10n_ec_require_emission"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
