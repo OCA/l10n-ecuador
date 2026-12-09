@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="l10n_ec_103_generate_view_form" model="ir.ui.view">
+        <field name="name">l10n.ec.103.generate.form</field>
+        <field name="model">l10n.ec.103.generate</field>
+        <field name="arch" type="xml">
+            <form string="Prefill Form 103">
+                <field name="attachment_id" invisible="1" />
+                <group>
+                    <group>
+                        <field name="company_id" />
+                        <field name="year" options="{'enable_formatting': false}" />
+                        <field name="month" />
+                    </group>
+                    <group string="Return">
+                        <div class="text-muted">
+                            <p>
+                                Prefills derivable Form 103 boxes from posted
+                                vendor bills, credit notes, and withhold entries
+                                of the selected Ecuadorian company and month,
+                                displaying an on-screen preview and generating a
+                                CSV summary workpaper for download. Box 500
+                                defaults to zero: enter it from your dividends
+                                reading when applicable.
+                            </p>
+                        </div>
+                    </group>
+                </group>
+                <group string="Case-file boxes (manual)">
+                    <field name="carryover_500" />
+                </group>
+                <field
+                    name="boxes_preview"
+                    nolabel="1"
+                    readonly="1"
+                    invisible="not boxes_preview"
+                />
+                <footer>
+                    <button
+                        name="action_generate"
+                        type="object"
+                        string="Prefill"
+                        class="btn-primary"
+                        invisible="attachment_id"
+                    />
+                    <button
+                        name="action_generate"
+                        type="object"
+                        string="Recompute"
+                        class="btn-secondary"
+                        invisible="not attachment_id"
+                    />
+                    <button
+                        name="action_download"
+                        type="object"
+                        string="Download CSV"
+                        class="btn-primary"
+                        invisible="not attachment_id"
+                    />
+                    <button string="Discard" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_ec_103_generate_action" model="ir.actions.act_window">
+        <field name="name">Form 103 (Withholding)</field>
+        <field name="res_model">l10n.ec.103.generate</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="l10n_ec_103_generate_view_form" />
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="l10n_ec_103_generate_menu"
+        name="Form 103 (Withholding)"
+        parent="l10n_ec.sri_menu"
+        action="l10n_ec_103_generate_action"
+        sequence="30"
+    />
+</odoo>
