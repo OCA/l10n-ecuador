@@ -471,14 +471,14 @@ resident/non-resident families across 22 historical date eras while
 reusing the same codes. Filing or re-filing a historical period
 therefore requires resolving every catalog entry as of the reported
 period rather than reading only the currently active rows.</p>
-<p>This module provides the <tt class="docutils literal">l10n.ec.temporal</tt> effective-dated mixin and
-the versioned SRI ATS referential catalogs
-(<tt class="docutils literal">l10n.ec.ats.catalog.table</tt>, <tt class="docutils literal">l10n.ec.ats.catalog.entry</tt>,
+<p>This module provides the <tt class="docutils literal">l10n.ec.temporal</tt> effective-dated mixin, the
+versioned SRI ATS referential catalogs (<tt class="docutils literal">l10n.ec.ats.catalog.table</tt>,
+<tt class="docutils literal">l10n.ec.ats.catalog.entry</tt>,
 <tt class="docutils literal">l10n.ec.ats.income.withholding.concept</tt>, and
 <tt class="docutils literal">l10n.ec.ats.income.withholding.rate</tt>) with structural integrity
-guarantees. The ATS XML generation engine (collectors, XML builder,
-business/XSD validators, and generation wizard) is planned in a
-follow-up phase built on top of this foundation.</p>
+guarantees, and the ATS XML generation engine built on them: the block
+collectors, the XML builder, the business and <tt class="docutils literal">ats.xsd</tt> validators,
+and the generation wizard.</p>
 </div>
 <div class="section" id="configuration">
 <h2><a class="toc-backref" href="#toc-entry-2">Configuration</a></h2>
@@ -489,9 +489,10 @@ follow-up phase built on top of this foundation.</p>
 <h3><a class="toc-backref" href="#toc-entry-3">Access rights</a></h3>
 <p>Users who generate ATS files need <strong>Accounting / Billing Administrator</strong>
 (<tt class="docutils literal">account.group_account_manager</tt>) rights, which grant access to
-<tt class="docutils literal">l10n.ec.ats.generate</tt>. Referential catalog models and
-<tt class="docutils literal">l10n.ec.ats.collector</tt> are readable by
-<tt class="docutils literal">account.group_account_invoice</tt>.</p>
+<tt class="docutils literal">l10n.ec.ats.generate</tt>. Referential catalog models are readable by
+every internal user (<tt class="docutils literal">base.group_user</tt>) and maintained by <strong>Settings</strong>
+(<tt class="docutils literal">base.group_system</tt>). <tt class="docutils literal">l10n.ec.ats.collector</tt> is an
+<tt class="docutils literal">AbstractModel</tt> and carries no ACL of its own.</p>
 </div>
 <div class="section" id="company-and-journals">
 <h3><a class="toc-backref" href="#toc-entry-4">Company and journals</a></h3>
@@ -559,24 +560,14 @@ produces one <tt class="docutils literal"><span class="pre">AT{mmaaaa}.zip</span
 <p>In the interface, open <strong>Invoicing ‣ SRI ‣ ATS</strong>, select the company,
 year, and month, and follow the two-step workflow:</p>
 <ol class="arabic simple">
-<li>Click <strong>Generate</strong> (<tt class="docutils literal">action_generate()</tt>). This validates the
-period, runs the full pipeline
+<li>Click <strong>Generate</strong>. This validates the period, runs the full pipeline
 (<tt class="docutils literal">collect <span class="pre">-&gt;</span> business rules <span class="pre">-&gt;</span> build <span class="pre">-&gt;</span> ats.xsd <span class="pre">-&gt;</span> zip</tt>), attaches
 the ZIP archive to the wizard, writes any non-blocking alerts to the
 <tt class="docutils literal">warnings</tt> field, and keeps the dialog open.</li>
 <li>Inspect any alerts displayed in <tt class="docutils literal">warnings</tt>, adjust source records
-and click <strong>Recompute</strong> if needed, then click <strong>Download ZIP</strong>
-(<tt class="docutils literal">action_download()</tt>) to download the archive.</li>
+and click <strong>Recompute</strong> if needed, then click <strong>Download ZIP</strong> to
+download the archive.</li>
 </ol>
-<pre class="code python literal-block">
-<span class="n">wizard</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="s2">&quot;l10n.ec.ats.generate&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="w">
-</span>    <span class="p">{</span><span class="s2">&quot;company_id&quot;</span><span class="p">:</span> <span class="n">company</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">&quot;anio&quot;</span><span class="p">:</span> <span class="mi">2026</span><span class="p">,</span> <span class="s2">&quot;mes&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">}</span><span class="w">
-</span><span class="p">)</span><span class="w">
-</span><span class="n">wizard</span><span class="o">.</span><span class="n">action_generate</span><span class="p">()</span><span class="w">
-</span><span class="k">if</span> <span class="n">wizard</span><span class="o">.</span><span class="n">warnings</span><span class="p">:</span><span class="w">
-</span>    <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">wizard</span><span class="o">.</span><span class="n">warnings</span><span class="p">)</span><span class="w">
-</span><span class="n">action</span> <span class="o">=</span> <span class="n">wizard</span><span class="o">.</span><span class="n">action_download</span><span class="p">()</span>  <span class="c1"># {&quot;type&quot;: &quot;ir.actions.act_url&quot;, &quot;url&quot;: &quot;/web/content/&lt;id&gt;?download=true&quot;}</span>
-</pre>
 <p>The archive name follows ficha técnica §1.2: <tt class="docutils literal">AT</tt> then the month then
 the year, both zero-padded, with no separator or special character (for
 example, March 2026 is <tt class="docutils literal">AT032026.zip</tt>). Inside it there is one member,
@@ -642,18 +633,11 @@ raises a <tt class="docutils literal">ValidationError</tt> directly on the wizar
 <div class="section" id="warnings-do-not-block">
 <h3><a class="toc-backref" href="#toc-entry-10">Warnings do not block</a></h3>
 <p><tt class="docutils literal">ESQUEMA</tt> classifies some findings as <em>advertencias</em> / <em>alertas</em>
-(non-blocking) and others as <em>graves</em> (blocking). Both come back from
-<tt class="docutils literal">l10n.ec.ats.generate._l10n_ec_run()</tt> as <tt class="docutils literal">(attachment, violations)</tt>:
-blocking violations abort generation with a <tt class="docutils literal">UserError</tt>, while
-non-blocking alerts are written into <tt class="docutils literal">wizard.warnings</tt> and rendered in
-the wizard dialog beside <strong>Download ZIP</strong> so the user can review them
+(non-blocking) and others as <em>graves</em> (blocking). Blocking violations
+abort generation with a <tt class="docutils literal">UserError</tt> and produce no file, while
+non-blocking alerts are written into the <tt class="docutils literal">warnings</tt> field and rendered
+in the wizard dialog beside <strong>Download ZIP</strong> so the user can review them
 before filing.</p>
-<p>A programmatic caller can inspect the raw violation objects directly:</p>
-<pre class="code python literal-block">
-<span class="n">attachment</span><span class="p">,</span> <span class="n">violations</span> <span class="o">=</span> <span class="n">wizard</span><span class="o">.</span><span class="n">_l10n_ec_run</span><span class="p">()</span><span class="w">
-</span><span class="k">for</span> <span class="n">violation</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">:</span><span class="w">
-</span>    <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> -- </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">violation</span><span class="o">.</span><span class="n">rule</span><span class="p">,</span> <span class="n">violation</span><span class="p">)</span>
-</pre>
 </div>
 <div class="section" id="reading-a-historical-period">
 <h3><a class="toc-backref" href="#toc-entry-11">Reading a historical period</a></h3>
@@ -673,18 +657,11 @@ non-blocking alert rather than a blocking error.</p>
 </div>
 <div class="section" id="validating-an-ats-document">
 <h3><a class="toc-backref" href="#toc-entry-12">Validating an ATS document</a></h3>
-<p><tt class="docutils literal">l10n_ec_ats.schema</tt> exposes the schema validator directly:</p>
-<pre class="code python literal-block">
-<span class="kn">from</span><span class="w"> </span><span class="nn">odoo.addons.l10n_ec_ats.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATS_XSD_PATH</span><span class="p">,</span> <span class="n">validate_ats_xml</span><span class="w">
-
-</span><span class="n">result</span> <span class="o">=</span> <span class="n">validate_ats_xml</span><span class="p">(</span><span class="n">xml_string</span><span class="p">)</span><span class="w">
-</span><span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">is_valid</span><span class="p">:</span><span class="w">
-</span>    <span class="k">raise</span> <span class="n">UserError</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">errors</span><span class="p">))</span>
-</pre>
-<p><tt class="docutils literal">validate_ats_xml</tt> accepts <tt class="docutils literal">str</tt> or <tt class="docutils literal">bytes</tt> and returns
-<tt class="docutils literal">AtsValidationResult(is_valid, errors)</tt>. It never raises on malformed
-XML: unparseable input returns <tt class="docutils literal">is_valid=False</tt> with parser
-diagnostics in <tt class="docutils literal">errors</tt>.</p>
+<p>Every generated document is checked against <tt class="docutils literal">ats.xsd</tt> before it is
+packaged: a file that fails the schema is refused with the parser
+diagnostics and no archive is produced. Malformed XML never raises from
+the schema layer; it is reported as an invalid document with the parser
+diagnostics in its errors.</p>
 </div>
 <div class="section" id="the-schema-is-grammar-not-the-norm">
 <h3><a class="toc-backref" href="#toc-entry-13">The schema is grammar, not the norm</a></h3>

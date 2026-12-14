@@ -122,6 +122,12 @@ TABLA_14_KEYWORD_BY_COMPANY_TYPE = {
     "company": "SOCIEDAD",
 }
 
+#: ``Tabla 3.10`` is the one referential table with no registry row: it is
+#: genuinely relational and split across a concept model and a dated rate model
+#: rather than being a generic entry row, so it carries the name here for the
+#: messages instead of a table code.
+TABLA_INCOME_WITHHOLDING = "3.10"
+
 
 class L10nEcAtsCollector(models.AbstractModel):
     """Turn ``account.move`` records into ATS block payloads.
@@ -900,8 +906,10 @@ class L10nEcAtsCollector(models.AbstractModel):
         * **Exactly one** yields the five values, read off the withholding
           itself: the triple from its ``l10n_latam_document_number`` the way
           :meth:`_l10n_ec_document_triple` splits the bill's own, the
-          authorization from ``l10n_ec_electronic_authorization``, and the
-          emission date from ``invoice_date`` with ``date`` as the fallback.
+          authorization from ``l10n_ec_xml_access_key`` -- the access key the
+          company's own 07 receives from the SRI -- with
+          ``l10n_ec_electronic_authorization`` as the fallback, and the emission
+          date from ``invoice_date`` with ``date`` as the fallback.
         * **More than one** is an overlap, never a guess: the lookup resolved to
           more than one record, so the row is refused naming every document --
           the same rule :meth:`_l10n_ec_resolve_entry` enforces for the catalogue.
@@ -979,7 +987,17 @@ class L10nEcAtsCollector(models.AbstractModel):
                 else:
                     values[field] = value
             values["secRetencion1"] = sequence
-        authorization = (withhold.l10n_ec_electronic_authorization or "").strip()
+        # A purchase withholding (07) is a document the company files itself, so
+        # its authorization is the access key the SRI hands back
+        # (``l10n_ec_xml_access_key``). A sale withholding is filed by the
+        # customer and its authorization is the recorded
+        # ``l10n_ec_electronic_authorization``; it never carries this element,
+        # so only the purchase direction reaches this read.
+        authorization = (
+            withhold.l10n_ec_xml_access_key
+            or withhold.l10n_ec_electronic_authorization
+            or ""
+        ).strip()
         if not authorization:
             report(
                 "autRetencion1",
@@ -1205,8 +1223,11 @@ class L10nEcAtsCollector(models.AbstractModel):
                     candidate.tax_group_id.l10n_ec_type == "withhold_income_purchase"
                 )
             ):
-                rate = self._l10n_ec_air_rate(move, tax, reported, errors)
-                if not rate:
+                rate, problem = self._l10n_ec_air_rate_for(
+                    tax.l10n_ec_code_ats, reported
+                )
+                if problem:
+                    errors.append({"move": move, **problem})
                     continue
                 entries.append(
                     {
@@ -1219,79 +1240,89 @@ class L10nEcAtsCollector(models.AbstractModel):
         return entries, errors
 
     @api.model
-    def _l10n_ec_air_rate(self, move, tax, reported, errors):
-        """The ``Tabla 3.10`` rate of a withheld concept, or ``None``.
+    def _l10n_ec_air_rate_for(self, code, when):
+        """Resolve the ``Tabla 3.10`` rate of concept ``code`` on ``when``.
 
-        Three ways to fail, all reported and none papered over:
+        The one resolution both the collectors and the wizard's preflight use.
+        Three ways to fail, all named with the table, the code and the window:
 
         * the concept is not in ``Tabla 3.10`` at all;
         * no rate -- or more than one -- is in force on the reported day;
         * the rate that does apply is flagged ``unresolved``, meaning the source
           states a range or a legal reference instead of a number.
+
+        ``unresolved`` is the one that matters most: many historical rates
+        carry no single percentage in the SRI source, and a number invented to
+        fill one would be indistinguishable from a real one in a filed return.
+
+        :return: ``(rate, problem)``. ``rate`` is the single applicable record
+            and ``problem`` is ``None`` when it resolves; otherwise ``rate`` is
+            ``None`` and ``problem`` carries the ATS ``field`` and the
+            translated ``message``.
         """
-        code = tax.l10n_ec_code_ats
-        Concept = self.env["l10n.ec.ats.income.withholding.concept"]
-        concept = Concept.search([("code", "=", code or "")])
-        if not concept:
-            errors.append(
-                {
-                    "move": move,
-                    "field": "codRetAir",
-                    "message": self.env._(
-                        "%(move)s withholds income tax under code %(code)s, "
-                        "which Tabla 3.10 does not define. The tax's ATS code "
-                        "cannot be resolved to a rate, so no porcentajeAir is "
-                        "reported for it. Check l10n_ec_code_ats on the tax.",
-                        move=move.display_name,
-                        code=code or "-",
-                    ),
-                }
-            )
-            return None
-        day = fields.Date.to_date(reported)
+        day = fields.Date.to_date(when)
         cache = _ATS_CATALOG_CACHE.get()
-        key = ("air_rate", concept.id, day)
-        if cache is not None and key in cache:
-            rates = cache[key]
+        concept_key = ("air_concept", code or "")
+        if cache is not None and concept_key in cache:
+            concept = cache[concept_key]
+        else:
+            concept = self.env["l10n.ec.ats.income.withholding.concept"].search(
+                [("code", "=", code or "")]
+            )
+            if cache is not None:
+                cache[concept_key] = concept
+        if not concept:
+            return None, {
+                "field": "codRetAir",
+                "message": self.env._(
+                    "Tabla %(table)s does not define concept %(code)s, which "
+                    "the reported period withholds. The tax's ATS code cannot "
+                    "be resolved to a rate, so no porcentajeAir is reported "
+                    "for it. Check l10n_ec_code_ats on the tax.",
+                    table=TABLA_INCOME_WITHHOLDING,
+                    code=code or "-",
+                ),
+            }
+        rate_key = ("air_rate", concept.id, day)
+        if cache is not None and rate_key in cache:
+            rates = cache[rate_key]
         else:
             rates = self.env["l10n.ec.ats.income.withholding.rate"]._applicable_on(
                 day, domain=[("concept_id", "=", concept.id)]
             )
             if cache is not None:
-                cache[key] = rates
+                cache[rate_key] = rates
         if len(rates) != 1:
-            errors.append(
-                {
-                    "move": move,
-                    "field": "porcentajeAir",
-                    "message": self.env._(
-                        "Tabla 3.10 has %(count)s rates for concept %(code)s on "
-                        "%(when)s; exactly one is required.",
-                        count=len(rates),
-                        code=concept.code,
-                        when=self._l10n_ec_fecha(reported),
-                    ),
-                }
-            )
-            return None
+            return None, {
+                "field": "porcentajeAir",
+                "message": self.env._(
+                    "Tabla %(table)s has %(count)s rates for concept %(code)s "
+                    "on %(day)s, and exactly one is required: zero means a "
+                    "coverage hole and more than one means two eras claim the "
+                    "same day.",
+                    table=TABLA_INCOME_WITHHOLDING,
+                    count=len(rates),
+                    code=concept.code,
+                    day=day,
+                ),
+            }
         if rates.unresolved:
-            errors.append(
-                {
-                    "move": move,
-                    "field": "porcentajeAir",
-                    "message": self.env._(
-                        "Tabla 3.10 states no single percentage for concept "
-                        "%(code)s on %(when)s: %(note)s. Guessing one would put "
-                        "an invented rate in a filed return, so the document is "
-                        "not reported.",
-                        code=concept.code,
-                        when=self._l10n_ec_fecha(reported),
-                        note=rates.source_note or "no number in the source cell",
-                    ),
-                }
-            )
-            return None
-        return rates
+            return None, {
+                "field": "porcentajeAir",
+                "message": self.env._(
+                    "Tabla %(table)s states no single percentage for concept "
+                    "%(code)s in the window %(start)s..%(end)s: %(note)s. "
+                    "Guessing one would put an invented rate in a filed "
+                    "return, so it is not reported.",
+                    table=TABLA_INCOME_WITHHOLDING,
+                    code=concept.code,
+                    start=rates.date_start,
+                    end=rates.date_end or self.env._("open"),
+                    note=rates.source_note
+                    or self.env._("no number in the source cell"),
+                ),
+            }
+        return rates, None
 
     # ------------------------------------------------------------------
     # Payment form

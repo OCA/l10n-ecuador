@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import SQL
 
 
 class L10nEcAtsIncomeWithholdingRate(models.Model):
@@ -157,7 +158,10 @@ class L10nEcAtsIncomeWithholdingRate(models.Model):
             return {}
         self.flush_recordset(["percentage"])
         self.env.cr.execute(
-            f"SELECT id, percentage FROM {self._table} WHERE id IN %s",
-            [tuple(rates.ids)],
+            SQL(
+                "SELECT id, percentage FROM %s WHERE id IN %s",
+                SQL.identifier(self._table),
+                tuple(rates.ids),
+            )
         )
         return {row[0]: row[1] for row in self.env.cr.fetchall()}

@@ -351,6 +351,31 @@ class TestComprasRetencion1Collector(TestL10nEcAtsFormBase):
         message = " ".join(str(error["message"]) for error in errors)
         self.assertIn(withhold.l10n_latam_document_number, message)
 
+    def test_retencion1_authorization_reads_the_system_access_key(self):
+        """A purchase 07 is the company's own document: its authorization is
+        the access key the SRI returns on ``l10n_ec_xml_access_key``, which
+        takes precedence over a manually recorded
+        ``l10n_ec_electronic_authorization``. Sale withholdings keep the
+        manually recorded field, and never carry ``autRetencion1``."""
+        bill = self._create_bill(document_number="001-001-000000107")
+        withhold = self._create_withholding(
+            bill, self.tax_withhold_profit_303, authorization=WITHHOLD_AUTH
+        )
+        access_key = "1234567890123456789012345678901234567890123456789"
+        self.env["account.edi.document"].create(
+            {
+                "edi_format_id": self.edi_format.id,
+                "move_id": withhold.id,
+                "state": "sent",
+                "l10n_ec_xml_access_key": access_key,
+            }
+        )
+        self.assertEqual(withhold.l10n_ec_xml_access_key, access_key)
+        rows, errors = self._collect()
+        self.assertFalse(errors, errors)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["autRetencion1"], access_key)
+
     def test_retencion1_without_any_date_is_refused(self):
         bill = self._create_bill(document_number="001-001-000000105")
         withhold = self._create_withholding(

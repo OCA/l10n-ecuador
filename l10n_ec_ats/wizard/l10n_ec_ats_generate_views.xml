@@ -8,9 +8,13 @@
                 <field name="attachment_id" invisible="1" />
                 <group>
                     <group>
-                        <field name="company_id" />
-                        <field name="anio" options="{'format': false}" />
-                        <field name="mes" />
+                        <field name="company_id" readonly="attachment_id" />
+                        <field
+                            name="anio"
+                            options="{'format': false}"
+                            readonly="attachment_id"
+                        />
+                        <field name="mes" readonly="attachment_id" />
                     </group>
                     <group string="File">
                         <div class="text-muted">

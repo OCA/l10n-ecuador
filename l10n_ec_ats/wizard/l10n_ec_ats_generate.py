@@ -85,12 +85,6 @@ TABLA_PAYMENT_FORM = "13"
 #: a transaction, so it is resolved there and reported against the document that
 #: carries it.
 
-#: ``Tabla 3.10`` is the one referential table with no registry row: it is
-#: genuinely relational and split across a concept model and a dated rate model
-#: rather than being a generic entry row, so it carries the name here for the
-#: message instead of a table code.
-TABLA_INCOME_WITHHOLDING = "3.10"
-
 #: The word ``Tabla 01`` spells a semestral regime with. Its rows for June and
 #: December read *"Junio / I Semestre (régimen RIMPE)"* and *"Diciembre / II
 #: Semestre (régimen RIMPE)"*; the other ten name a plain month.
@@ -219,10 +213,10 @@ class L10nEcAtsGenerate(models.TransientModel):
         self.ensure_one()
         return f"{self.mes:02d}"
 
-    def _l10n_ec_reader(self, *, cache=False):
+    def _l10n_ec_reader(self):
         """A :class:`~l10n_ec_ats.validators.CatalogReader` over this env."""
         self.ensure_one()
-        return CatalogReader(self.env, cache={} if cache else None)
+        return CatalogReader(self.env)
 
     def _l10n_ec_month_entry(self, reader=None):
         """The one ``Tabla 01`` row the reported month must match.
@@ -304,7 +298,7 @@ class L10nEcAtsGenerate(models.TransientModel):
             Never raises: the caller aggregates.
         """
         self.ensure_one()
-        reader = self._l10n_ec_reader(cache=True)
+        reader = self._l10n_ec_reader()
         day = period.catalog_probe
         checks = (
             (
@@ -413,7 +407,7 @@ class L10nEcAtsGenerate(models.TransientModel):
         filed.
         """
         self.ensure_one()
-        collector = self.env["l10n.ec.ats.collector"]
+        collector = self.with_company(self.company_id).env["l10n.ec.ats.collector"]
         first_day, last_day = period.first_day, period.last_day
         codes = set()
         for move in collector._l10n_ec_compras_moves(
@@ -433,69 +427,25 @@ class L10nEcAtsGenerate(models.TransientModel):
     def _l10n_ec_air_rate_problems(self, period):
         """Every ``Tabla 3.10`` concept the period needs, resolved or refused.
 
-        Three ways to fail, all named with the table, the code and the window:
-
-        * the concept is not in ``Tabla 3.10`` at all;
-        * no rate -- or more than one -- is in force on the reported day;
-        * the rate that does apply is flagged ``unresolved``, meaning the source
-          states a range or a legal reference instead of a number.
-
-        ``unresolved`` is the one that matters most. Many historical rates
-        carry no single percentage in the SRI source, and a number invented to
-        fill one would be indistinguishable from a real one in the filed return.
+        The resolution itself is the collector's
+        :meth:`_l10n_ec_air_rate_for`, so the preflight and the collectors
+        report the same three failures in the same words: a concept absent from
+        ``Tabla 3.10``, no single rate in force on the reported day, or a rate
+        flagged ``unresolved`` because the SRI source states a range or a legal
+        reference instead of a number. That last one matters most: a number
+        invented to fill the cell would be indistinguishable from a real one in
+        the filed return.
 
         :return: a list of problem strings, empty when every concept resolves.
         """
         self.ensure_one()
         day = period.catalog_probe
-        concept_model = self.env["l10n.ec.ats.income.withholding.concept"]
-        rate_model = self.env["l10n.ec.ats.income.withholding.rate"]
+        collector = self.with_company(self.company_id).env["l10n.ec.ats.collector"]
         problems = []
         for code in sorted(self._l10n_ec_reported_concepts(period)):
-            concept = concept_model.search([("code", "=", code)], limit=1)
-            if not concept:
-                problems.append(
-                    self.env._(
-                        "Tabla %(table)s does not define concept %(code)s, which "
-                        "the reported period withholds. The tax's ATS code cannot "
-                        "be resolved to a rate, so no porcentajeAir is reported "
-                        "for it. Check l10n_ec_code_ats on the tax.",
-                        table=TABLA_INCOME_WITHHOLDING,
-                        code=code,
-                    )
-                )
-                continue
-            rates = rate_model._applicable_on(
-                day, domain=[("concept_id", "=", concept.id)]
-            )
-            if len(rates) != 1:
-                problems.append(
-                    self.env._(
-                        "Tabla %(table)s has %(count)s rates for concept "
-                        "%(code)s on %(day)s, and exactly one is required: zero "
-                        "means a coverage hole and more than one means two eras "
-                        "claim the same day.",
-                        table=TABLA_INCOME_WITHHOLDING,
-                        count=len(rates),
-                        code=code,
-                        day=day,
-                    )
-                )
-                continue
-            if rates.unresolved:
-                problems.append(
-                    self.env._(
-                        "Tabla %(table)s states no single percentage for concept "
-                        "%(code)s in the window %(start)s..%(end)s: %(note)s. "
-                        "Guessing one would put an invented rate in a filed "
-                        "return, so the period is not generated.",
-                        table=TABLA_INCOME_WITHHOLDING,
-                        code=code,
-                        start=rates.date_start,
-                        end=rates.date_end or "open",
-                        note=rates.source_note or "no number in the source cell",
-                    )
-                )
+            _rate, problem = collector._l10n_ec_air_rate_for(code, day)
+            if problem:
+                problems.append(problem["message"])
         return problems
 
     @staticmethod
@@ -528,7 +478,7 @@ class L10nEcAtsGenerate(models.TransientModel):
         self.ensure_one()
         company = self.company_id
         first_day, last_day = period.first_day, period.last_day
-        collector = self.env["l10n.ec.ats.collector"]
+        collector = self.with_company(company).env["l10n.ec.ats.collector"]
         problems = []
 
         with collector._l10n_ec_catalog_cache():
@@ -550,6 +500,11 @@ class L10nEcAtsGenerate(models.TransientModel):
             header, header_errors = collector.collect_iva_header_with_errors(
                 ventas, ventas_establecimiento
             )
+            preflight_problems = self._l10n_ec_preflight(period)
+            # After the preflight and on the documents rather than on the
+            # payload: the collector has already left an unresolvable document
+            # out of the block by now.
+            air_rate_problems = self._l10n_ec_air_rate_problems(period)
 
         problems.extend(self._l10n_ec_collector_problems("compras", compras_errors))
         problems.extend(self._l10n_ec_collector_problems("ventas", ventas_errors))
@@ -560,11 +515,8 @@ class L10nEcAtsGenerate(models.TransientModel):
         )
         problems.extend(self._l10n_ec_collector_problems("anulados", anulados_errors))
         problems.extend(self._l10n_ec_collector_problems("iva", header_errors))
-        problems.extend(self._l10n_ec_preflight(period))
-        # Last, because it is the one that has to run on the documents rather than
-        # on the payload: the collector has already left an unresolvable document
-        # out of the block by now.
-        problems.extend(self._l10n_ec_air_rate_problems(period))
+        problems.extend(preflight_problems)
+        problems.extend(air_rate_problems)
         if problems:
             return {}, problems
         return {

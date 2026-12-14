@@ -86,14 +86,14 @@ reusing the same codes. Filing or re-filing a historical period
 therefore requires resolving every catalog entry as of the reported
 period rather than reading only the currently active rows.
 
-This module provides the ``l10n.ec.temporal`` effective-dated mixin and
-the versioned SRI ATS referential catalogs
-(``l10n.ec.ats.catalog.table``, ``l10n.ec.ats.catalog.entry``,
+This module provides the ``l10n.ec.temporal`` effective-dated mixin, the
+versioned SRI ATS referential catalogs (``l10n.ec.ats.catalog.table``,
+``l10n.ec.ats.catalog.entry``,
 ``l10n.ec.ats.income.withholding.concept``, and
 ``l10n.ec.ats.income.withholding.rate``) with structural integrity
-guarantees. The ATS XML generation engine (collectors, XML builder,
-business/XSD validators, and generation wizard) is planned in a
-follow-up phase built on top of this foundation.
+guarantees, and the ATS XML generation engine built on them: the block
+collectors, the XML builder, the business and ``ats.xsd`` validators,
+and the generation wizard.
 
 Configuration
 =============
@@ -107,9 +107,10 @@ Access rights
 
 Users who generate ATS files need **Accounting / Billing Administrator**
 (``account.group_account_manager``) rights, which grant access to
-``l10n.ec.ats.generate``. Referential catalog models and
-``l10n.ec.ats.collector`` are readable by
-``account.group_account_invoice``.
+``l10n.ec.ats.generate``. Referential catalog models are readable by
+every internal user (``base.group_user``) and maintained by **Settings**
+(``base.group_system``). ``l10n.ec.ats.collector`` is an
+``AbstractModel`` and carries no ACL of its own.
 
 Company and journals
 --------------------
@@ -178,24 +179,13 @@ produces one ``AT{mmaaaa}.zip`` holding a single XML that passes
 In the interface, open **Invoicing ‣ SRI ‣ ATS**, select the company,
 year, and month, and follow the two-step workflow:
 
-1. Click **Generate** (``action_generate()``). This validates the
-   period, runs the full pipeline
+1. Click **Generate**. This validates the period, runs the full pipeline
    (``collect -> business rules -> build -> ats.xsd -> zip``), attaches
    the ZIP archive to the wizard, writes any non-blocking alerts to the
    ``warnings`` field, and keeps the dialog open.
 2. Inspect any alerts displayed in ``warnings``, adjust source records
-   and click **Recompute** if needed, then click **Download ZIP**
-   (``action_download()``) to download the archive.
-
-.. code:: python
-
-   wizard = env["l10n.ec.ats.generate"].create(
-       {"company_id": company.id, "anio": 2026, "mes": 8}
-   )
-   wizard.action_generate()
-   if wizard.warnings:
-       _logger.info(wizard.warnings)
-   action = wizard.action_download()  # {"type": "ir.actions.act_url", "url": "/web/content/<id>?download=true"}
+   and click **Recompute** if needed, then click **Download ZIP** to
+   download the archive.
 
 The archive name follows ficha técnica §1.2: ``AT`` then the month then
 the year, both zero-padded, with no separator or special character (for
@@ -252,20 +242,11 @@ Warnings do not block
 ---------------------
 
 ``ESQUEMA`` classifies some findings as *advertencias* / *alertas*
-(non-blocking) and others as *graves* (blocking). Both come back from
-``l10n.ec.ats.generate._l10n_ec_run()`` as ``(attachment, violations)``:
-blocking violations abort generation with a ``UserError``, while
-non-blocking alerts are written into ``wizard.warnings`` and rendered in
-the wizard dialog beside **Download ZIP** so the user can review them
+(non-blocking) and others as *graves* (blocking). Blocking violations
+abort generation with a ``UserError`` and produce no file, while
+non-blocking alerts are written into the ``warnings`` field and rendered
+in the wizard dialog beside **Download ZIP** so the user can review them
 before filing.
-
-A programmatic caller can inspect the raw violation objects directly:
-
-.. code:: python
-
-   attachment, violations = wizard._l10n_ec_run()
-   for violation in violations:
-       _logger.info("%s -- %s", violation.rule, violation)
 
 Reading a historical period
 ---------------------------
@@ -288,20 +269,11 @@ non-blocking alert rather than a blocking error.
 Validating an ATS document
 --------------------------
 
-``l10n_ec_ats.schema`` exposes the schema validator directly:
-
-.. code:: python
-
-   from odoo.addons.l10n_ec_ats.schema import ATS_XSD_PATH, validate_ats_xml
-
-   result = validate_ats_xml(xml_string)
-   if not result.is_valid:
-       raise UserError("\n".join(result.errors))
-
-``validate_ats_xml`` accepts ``str`` or ``bytes`` and returns
-``AtsValidationResult(is_valid, errors)``. It never raises on malformed
-XML: unparseable input returns ``is_valid=False`` with parser
-diagnostics in ``errors``.
+Every generated document is checked against ``ats.xsd`` before it is
+packaged: a file that fails the schema is refused with the parser
+diagnostics and no archive is produced. Malformed XML never raises from
+the schema layer; it is reported as an invalid document with the parser
+diagnostics in its errors.
 
 The schema is grammar, not the norm
 -----------------------------------

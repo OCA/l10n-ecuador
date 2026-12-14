@@ -6,8 +6,10 @@ ATS**.
 
 Users who generate ATS files need **Accounting / Billing Administrator**
 (`account.group_account_manager`) rights, which grant access to
-`l10n.ec.ats.generate`. Referential catalog models and `l10n.ec.ats.collector`
-are readable by `account.group_account_invoice`.
+`l10n.ec.ats.generate`. Referential catalog models are readable by every
+internal user (`base.group_user`) and maintained by **Settings**
+(`base.group_system`). `l10n.ec.ats.collector` is an `AbstractModel` and carries
+no ACL of its own.
 
 ## Company and journals
 

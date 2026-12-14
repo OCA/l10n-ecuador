@@ -28,6 +28,6 @@
         "data/l10n_ec_ats_catalog_21_data.xml",
         "data/l10n_ec_ats_income_withholding_concept_data.xml",
         "data/l10n_ec_ats_income_withholding_rate_data.xml",
-        "wizards/l10n_ec_ats_generate_views.xml",
+        "wizard/l10n_ec_ats_generate_views.xml",
     ],
 }

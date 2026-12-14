@@ -413,41 +413,26 @@ TABLA_IDENTIFICATION_TYPE = "02"
 class CatalogReader:
     """The only way this module reads a rate.
 
-    Both methods go through ``_applicable_on``, so a code that changed over time
-    resolves to the row in force on the day asked for and never to the newest
-    one. ``Tabla 12`` covers multiple rate windows, and a flat search would find
-    all of them and abort a period that is perfectly covered.
+    Both methods resolve through ``_applicable_on``, so a code that changed over
+    time resolves to the row in force on the day asked for and never to the
+    newest one. ``Tabla 12`` covers multiple rate windows, and a flat search
+    would find all of them and abort a period that is perfectly covered.
 
     The reader performs no write and opens no cursor: it is a pure read seam.
+    Both methods read through the collector's ``_l10n_ec_applicable_entries``
+    and share its ``_ATS_CATALOG_CACHE``.
     """
 
     env: object
-    cache: dict | None = dataclass_field(default=None, repr=False, compare=False)
-
-    def _in_force(self, domain, day):
-        return self.env[CATALOG_ENTRY_MODEL]._applicable_on(day, domain=domain)
 
     def by_code(self, table_code, code, day):
         """The entries of ``(table_code, code)`` in force on ``day``."""
-        key = ("code", table_code, code, day)
-        if self.cache is not None and key in self.cache:
-            return self.cache[key]
-        entries = self._in_force(
-            [("table_id.code", "=", table_code), ("code", "=", code)], day
-        )
-        if self.cache is not None:
-            self.cache[key] = entries
-        return entries
+        return self.by_table(table_code, day).filtered(lambda entry: entry.code == code)
 
     def by_table(self, table_code, day):
         """Every entry of ``table_code`` in force on ``day``."""
-        key = ("table", table_code, day)
-        if self.cache is not None and key in self.cache:
-            return self.cache[key]
-        entries = self._in_force([("table_id.code", "=", table_code)], day)
-        if self.cache is not None:
-            self.cache[key] = entries
-        return entries
+        collector = self.env["l10n.ec.ats.collector"]
+        return collector._l10n_ec_applicable_entries(table_code, day)
 
 
 class _PlainEnv:
@@ -1807,16 +1792,14 @@ def validate_ats(payload, period, *, env, air_codes=None):
 
     The header comes from :func:`~l10n_ec_ats.builder.ats_header` -- **the same
     accessor :func:`~l10n_ec_ats.builder.build_ats_xml` uses** -- so the two
-    layers cannot read the header under different keys. They once did, and every
-    rule in :func:`validate_header` below, ``IdInformante``'s RUC check digit
-    included, was then evaluated against an empty mapping and reported nothing.
+    layers cannot read the header under different keys.
 
     The ``000`` sweep runs first and over the whole tree, because it is the rule
     that decides whether a document may be filed at all and its answer changes how
     every other field should be read.
     """
     period = AtsPeriod.of(period)
-    reader = CatalogReader(env, cache={})
+    reader = CatalogReader(env)
     payload = payload or {}
     found = list(validate_estab_codes(payload, env=env))
     found.extend(

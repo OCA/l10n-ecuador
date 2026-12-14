@@ -10,10 +10,9 @@ families across 22 historical date eras while reusing the same codes. Filing or
 re-filing a historical period therefore requires resolving every catalog entry as
 of the reported period rather than reading only the currently active rows.
 
-This module provides the `l10n.ec.temporal` effective-dated mixin and the
+This module provides the `l10n.ec.temporal` effective-dated mixin, the
 versioned SRI ATS referential catalogs (`l10n.ec.ats.catalog.table`,
 `l10n.ec.ats.catalog.entry`, `l10n.ec.ats.income.withholding.concept`, and
-`l10n.ec.ats.income.withholding.rate`) with structural integrity guarantees. The
-ATS XML generation engine (collectors, XML builder, business/XSD validators,
-and generation wizard) is planned in a follow-up phase built on top of this
-foundation.
+`l10n.ec.ats.income.withholding.rate`) with structural integrity guarantees, and
+the ATS XML generation engine built on them: the block collectors, the XML
+builder, the business and `ats.xsd` validators, and the generation wizard.

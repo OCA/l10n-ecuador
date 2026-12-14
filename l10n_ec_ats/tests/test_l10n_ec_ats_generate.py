@@ -1266,6 +1266,22 @@ class TestL10nEcAtsGenerate(TestL10nEcAtsFormBase):
         # Under the SRI root, which is where a person filing to the SRI looks.
         self.assertEqual(menu.parent_id, self.env.ref("l10n_ec.sri_menu"))
 
+    def test_13b_the_period_fields_lock_once_the_archive_exists(self):
+        """An archive belongs to the period that produced it.
+
+        ``company_id``, ``anio`` and ``mes`` turn readonly once
+        ``attachment_id`` is set, so ``Download ZIP`` cannot hand out the
+        previous period's archive beside the new period's alerts.
+        """
+        view = self.env["l10n.ec.ats.generate"].get_view(
+            self.env.ref("l10n_ec_ats.l10n_ec_ats_generate_view_form").id,
+            "form",
+        )
+        tree = etree.fromstring(view["arch"].encode("utf-8"))
+        for name in ("company_id", "anio", "mes"):
+            node = tree.xpath(f"//field[@name='{name}']")[0]
+            self.assertEqual(node.get("readonly"), "attachment_id", name)
+
     def test_13_only_account_managers_may_run_the_wizard(self):
         """ACL: only accounting managers (``account.group_account_manager``)
         may create and run the wizard; ordinary invoicing users are refused."""

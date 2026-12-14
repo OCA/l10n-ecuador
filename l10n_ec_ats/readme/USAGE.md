@@ -11,23 +11,12 @@ rules.
 In the interface, open **Invoicing ‣ SRI ‣ ATS**, select the company, year, and
 month, and follow the two-step workflow:
 
-1. Click **Generate** (`action_generate()`). This validates the period, runs
-   the full pipeline (`collect -> business rules -> build -> ats.xsd -> zip`),
-   attaches the ZIP archive to the wizard, writes any non-blocking alerts to the
-   `warnings` field, and keeps the dialog open.
+1. Click **Generate**. This validates the period, runs the full pipeline
+   (`collect -> business rules -> build -> ats.xsd -> zip`), attaches the ZIP
+   archive to the wizard, writes any non-blocking alerts to the `warnings`
+   field, and keeps the dialog open.
 2. Inspect any alerts displayed in `warnings`, adjust source records and click
-   **Recompute** if needed, then click **Download ZIP** (`action_download()`) to
-   download the archive.
-
-```python
-wizard = env["l10n.ec.ats.generate"].create(
-    {"company_id": company.id, "anio": 2026, "mes": 8}
-)
-wizard.action_generate()
-if wizard.warnings:
-    _logger.info(wizard.warnings)
-action = wizard.action_download()  # {"type": "ir.actions.act_url", "url": "/web/content/<id>?download=true"}
-```
+   **Recompute** if needed, then click **Download ZIP** to download the archive.
 
 The archive name follows ficha técnica §1.2: `AT` then the month then the year,
 both zero-padded, with no separator or special character (for example, March
@@ -59,19 +48,10 @@ An out-of-range period (`anio < 2000` or `mes` outside `1..12`) raises a
 ## Warnings do not block
 
 `ESQUEMA` classifies some findings as *advertencias* / *alertas* (non-blocking)
-and others as *graves* (blocking). Both come back from
-`l10n.ec.ats.generate._l10n_ec_run()` as `(attachment, violations)`: blocking
-violations abort generation with a `UserError`, while non-blocking alerts are
-written into `wizard.warnings` and rendered in the wizard dialog beside
-**Download ZIP** so the user can review them before filing.
-
-A programmatic caller can inspect the raw violation objects directly:
-
-```python
-attachment, violations = wizard._l10n_ec_run()
-for violation in violations:
-    _logger.info("%s -- %s", violation.rule, violation)
-```
+and others as *graves* (blocking). Blocking violations abort generation with a
+`UserError` and produce no file, while non-blocking alerts are written into the
+`warnings` field and rendered in the wizard dialog beside **Download ZIP** so
+the user can review them before filing.
 
 ## Reading a historical period
 
@@ -90,19 +70,10 @@ a non-blocking alert rather than a blocking error.
 
 ## Validating an ATS document
 
-`l10n_ec_ats.schema` exposes the schema validator directly:
-
-```python
-from odoo.addons.l10n_ec_ats.schema import ATS_XSD_PATH, validate_ats_xml
-
-result = validate_ats_xml(xml_string)
-if not result.is_valid:
-    raise UserError("\n".join(result.errors))
-```
-
-`validate_ats_xml` accepts `str` or `bytes` and returns
-`AtsValidationResult(is_valid, errors)`. It never raises on malformed XML:
-unparseable input returns `is_valid=False` with parser diagnostics in `errors`.
+Every generated document is checked against `ats.xsd` before it is packaged: a
+file that fails the schema is refused with the parser diagnostics and no
+archive is produced. Malformed XML never raises from the schema layer; it is
+reported as an invalid document with the parser diagnostics in its errors.
 
 ## The schema is grammar, not the norm
 
