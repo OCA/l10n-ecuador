@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- ====================================================================
+         Source:
+         - Entries 1..5: Catalogo_ATS.xls, sheet "TABLAS REFERENCIALES",
+           TABLA 12 (rows 232 to 236, one record per row in source order,
+           so l10n_ec_ats_catalog_entry_12_<n> maps to row 232 + n - 1).
+           Columns: B = Porcentaje (stored as a fraction), C = Fecha Inicio
+           (dd/mm/yyyy), D = Fecha Fin (dd/mm/yyyy, empty = open).
+         - Entry 5 date_end (2024-03-31) and Entry 6 (15% IVA from
+           2024-04-01): NOT in Catalogo_ATS.xls. The workbook stops at row 236
+           with D236 empty; the 15% general VAT rate effective 2024-04-01 was
+           established by Decreto Ejecutivo Nro. 198 (under the Ley Orgánica
+           para Enfrentar el Conflicto Armado Interno, la Crisis Social y
+           Económica, R.O. Suplemento 520, 2024-03-18), ratified by Decreto
+           Ejecutivo Nro. 470 and SRI Circular NAC-DGECCGC25-00000006.
+         Entries 1..5 (except entry 5 date_end) were read verbatim from the
+         cells named above; entry 5 date_end and entry 6 come from the cited
+         normative rate change.
+    -->
+    <!--
+      * The sheet has no code column. The identity of a regime is its
+        percentage, so code is that percentage as two digits and
+        percentage is the source fraction multiplied by 100, which is
+        the unit the ATS field uses.
+    -->
+    <record id="l10n_ec_ats_catalog_table_12" model="l10n.ec.ats.catalog.table">
+        <field name="code">12</field>
+        <field name="name">PROCENTAJE DE IVA</field>
+        <field
+            name="source_reference"
+        >Catalogo_ATS.xls / TABLAS REFERENCIALES / TABLA 12:  PROCENTAJE DE IVA (rows 232-236, title B230) + Decreto Ejecutivo Nro. 198 (15% VAT from 2024-04-01)</field>
+        <field name="in_scope">1</field>
+        <field name="entry_count">6</field>
+        <field name="load_order">70</field>
+    </record>
+    <record id="l10n_ec_ats_catalog_entry_12_1" model="l10n.ec.ats.catalog.entry">
+        <field name="table_id" ref="l10n_ec_ats_catalog_table_12" />
+        <field name="code">12</field>
+        <field name="percentage">12</field>
+        <field name="date_start">2000-01-01</field>
+        <field name="date_end">2001-05-31</field>
+    </record>
+    <record id="l10n_ec_ats_catalog_entry_12_2" model="l10n.ec.ats.catalog.entry">
+        <field name="table_id" ref="l10n_ec_ats_catalog_table_12" />
+        <field name="code">14</field>
+        <field name="percentage">14</field>
+        <field name="date_start">2001-06-01</field>
+        <field name="date_end">2001-08-31</field>
+    </record>
+    <record id="l10n_ec_ats_catalog_entry_12_3" model="l10n.ec.ats.catalog.entry">
+        <field name="table_id" ref="l10n_ec_ats_catalog_table_12" />
+        <field name="code">12</field>
+        <field name="percentage">12</field>
+        <field name="date_start">2001-09-01</field>
+        <field name="date_end">2016-05-31</field>
+    </record>
+    <record id="l10n_ec_ats_catalog_entry_12_4" model="l10n.ec.ats.catalog.entry">
+        <field name="table_id" ref="l10n_ec_ats_catalog_table_12" />
+        <field name="code">14</field>
+        <field name="percentage">14</field>
+        <field name="date_start">2016-06-01</field>
+        <field name="date_end">2017-05-31</field>
+    </record>
+    <!-- Row 236 (D236 is empty in Catalogo_ATS.xls; closed 2024-03-31 when 15% took effect). -->
+    <record id="l10n_ec_ats_catalog_entry_12_5" model="l10n.ec.ats.catalog.entry">
+        <field name="table_id" ref="l10n_ec_ats_catalog_table_12" />
+        <field name="code">12</field>
+        <field name="percentage">12</field>
+        <field name="date_start">2017-06-01</field>
+        <field name="date_end">2024-03-31</field>
+    </record>
+    <!-- Not in Catalogo_ATS.xls: 15% general IVA rate from 2024-04-01 per Decreto Ejecutivo Nro. 198. -->
+    <record id="l10n_ec_ats_catalog_entry_12_6" model="l10n.ec.ats.catalog.entry">
+        <field name="table_id" ref="l10n_ec_ats_catalog_table_12" />
+        <field name="code">15</field>
+        <field name="percentage">15</field>
+        <field name="date_start">2024-04-01</field>
+    </record>
+</odoo>

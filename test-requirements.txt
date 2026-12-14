@@ -1,0 +1,11 @@
+# Temporary reference to a pull request that is not merged yet.
+#
+# l10n_ec_ats depends on l10n_ec_withhold (#104), still open. l10n_ec_base
+# (#101) and l10n_ec_account_edi (#102) are already merged in 19.0 and need no
+# reference here.
+#
+# Remove this file by dropping the "[DON'T MERGE] test-requirements.txt" commit
+# once #104 is merged.
+#
+# See https://github.com/OCA/maintainer-tools/wiki/Use-temporary-reference(s)-to-another-pull-request(s)
+odoo-addon-l10n_ec_withhold @ git+https://github.com/OCA/l10n-ecuador.git@refs/pull/104/head#subdirectory=l10n_ec_withhold
