@@ -1,0 +1,612 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ec_sri_bill_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 16:37+0000\n"
+"PO-Revision-Date: 2026-12-24 16:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"%(done)s documents were imported. The remaining %(queued)s were queued and "
+"are imported in the background."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"%(missing)s of %(total)s lines have no product: the vendor does not have "
+"those codes registered."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid "49 digits"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__access_key
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__access_key
+msgid "Access Key"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__move_id
+msgid "Accounting Document"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Additional information of the document:"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__existing
+msgid "Already in Odoo"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"An XML of type '%(expected)s' was expected and the SRI returned "
+"'%(received)s'."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__attempts
+msgid "Attempts"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__authorization_date
+msgid "Authorization Date"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Company %(company)s has no RUC configured."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Company %(company)s has no purchase journal using documents."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Credit Notes"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__04
+msgid "Credit note"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__05
+msgid "Debit note"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__document_number
+msgid "Document Number"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__document_type
+msgid "Document Type"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Document type %(code)s does not exist in Odoo."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid "Documents of the file"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_l10n_ec_sri_received_document
+msgid "Electronic document received from the SRI"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__error
+msgid "Error"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__filename
+msgid "Filename"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_form
+msgid "Import"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_list
+msgid "Import Selected"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_l10n_ec_sri_import_wizard
+msgid "Import documents received from the SRI"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.actions.act_window,name:l10n_ec_sri_bill_import.sri_import_wizard_action
+#: model:ir.ui.menu,name:l10n_ec_sri_bill_import.sri_import_wizard_menu
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid "Import from the SRI"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__imported
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Imported"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Imported from the SRI with access key %(access_key)s."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__01
+msgid "Invoice"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Invoices"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__issue_date
+msgid "Issue Date"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Issue Month"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__issuer_name
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Issuer"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__issuer_vat
+msgid "Issuer RUC"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"Line '%(line)s': tax %(tax)s for %(amount).2f was not set; add it manually."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid "Load File"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid ""
+"Load the \"Comprobantes recibidos\" TXT report as downloaded\n"
+"                    from the SRI portal. Its rows are listed so you can choose\n"
+"                    which ones to import."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__message
+msgid "Message"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.actions.act_window,help:l10n_ec_sri_bill_import.sri_received_document_action
+msgid "No pending documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__unsupported
+msgid "Not imported"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_import_wizard__mode__access_key
+msgid "One access key"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Only invoices and credit notes are imported."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_list
+msgid "Open"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_form
+msgid "Open Bill"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__pending
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Pending"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__03
+msgid "Purchase liquidation"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__queued
+msgid "Queued"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.ui.menu,name:l10n_ec_sri_bill_import.sri_received_document_menu
+msgid "Received Documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_import_wizard__mode__file
+msgid "Received documents TXT file"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_list
+msgid "Reset to Pending"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.ui.menu,name:l10n_ec_sri_bill_import.sri_received_menu
+msgid "SRI Documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.actions.act_window,name:l10n_ec_sri_bill_import.sri_received_document_action
+msgid "SRI Received Documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.actions.server,name:l10n_ec_sri_bill_import.cron_importar_en_cola_ir_actions_server
+msgid "SRI: import queued received documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid "Select the TXT file downloaded from the SRI portal."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Status"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__file
+msgid "TXT File"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.constraint,message:l10n_ec_sri_bill_import.constraint_l10n_ec_sri_received_document_access_key_uniq
+msgid "That document is already listed for this company."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The SRI could not be queried after %(attempts)s attempts (%(error)s). Try "
+"again in a few minutes."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The SRI does not hold that document as authorized (state: %(states)s)."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The SRI has no document with that access key."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The SRI returned the authorization without the document."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The XML of the document could not be read: %(error)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The XML of the document is incomplete."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The XML of the document is too large to be imported."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The access key must be exactly 49 digits long."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The check digit of the access key does not match: make sure it was copied "
+"correctly."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The computed total (%(computed).2f) does not match the total of the document"
+" (%(document).2f). Review taxes and discounts before posting."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The document has no detail lines."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid ""
+"The document is queried at the SRI and the vendor bill is\n"
+"                    created in draft."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The document was issued to identification %(identification)s and the active "
+"company is %(company)s (RUC %(vat)s). Switch to the matching company."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid ""
+"The file has no valid access keys. It must be the 'Comprobantes recibidos' "
+"TXT report of the SRI portal, unmodified."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The invoice %(number)s modified by this credit note is not in Odoo: it was "
+"recorded as an external document."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"There is no '%(group)s' tax for the vendor's tax support %(support)s: "
+"'%(tax)s' was used. Check that it is the right one."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid ""
+"This file holds documents issued to %(others)s, but the active company is "
+"%(company)s (RUC %(vat)s). Switch to the company of that RUC and load it "
+"again."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "To review before posting:"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__amount_total
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_list
+msgid "Total"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Unexpected error: %(error)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Unreadable issue date in the document: '%(date)s'."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.actions.act_window,help:l10n_ec_sri_bill_import.sri_received_document_action
+msgid ""
+"Use \"Import from the SRI\" to bring an invoice with its access\n"
+"                key or to load the received documents TXT report."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "VAT (code %(code)s)"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_company__l10n_ec_sri_import_company_partners
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_config_settings__l10n_ec_sri_import_company_partners
+msgid "Vendors Created by the SRI Import Belong to the Company"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.res_config_settings_view_form
+msgid ""
+"Vendors created when importing received documents\n"
+"                            from the SRI belong to this company only, instead of\n"
+"                            being shared by all companies."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__06
+msgid "Waybill"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_res_company__l10n_ec_sri_import_company_partners
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_res_config_settings__l10n_ec_sri_import_company_partners
+msgid ""
+"When a received document is imported and its issuer is not a contact yet, "
+"the vendor is created for this company only. Leave it unchecked to create a "
+"vendor shared by all companies."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "With Error"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__07
+msgid "Withholding"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid "id"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "the service did not answer"
+msgstr ""
