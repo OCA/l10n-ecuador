@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.l10n.ec.sri.bill.import</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="l10n_ec_account_edi.res_config_settings_l10n_ec_edi"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='l10n_ec_section']" position="inside">
+                <div class="col-12 col-lg-6 o_setting_box" id="l10n_ec_sri_bill_import">
+                    <div class="o_setting_left_pane">
+                        <field name="l10n_ec_sri_import_company_partners" />
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="l10n_ec_sri_import_company_partners" />
+                        <div class="text-muted">
+                            Vendors created when importing received documents
+                            from the SRI belong to this company only, instead of
+                            being shared by all companies.
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
