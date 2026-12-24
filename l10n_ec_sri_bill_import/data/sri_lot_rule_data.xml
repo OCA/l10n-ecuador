@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The formats vendors are known to use. Not updated: they are meant to be
+     edited, archived and completed by each database. -->
+<odoo noupdate="1">
+    <record id="lot_rule_lote_vence" model="l10n_ec.sri.lot.rule">
+        <field name="name">Lot and expiration joined by an underscore</field>
+        <field name="sequence">10</field>
+        <field name="name_pattern">^detAdicionalLote_Vence$</field>
+        <field
+            name="value_regex"
+        >^(?P&lt;lot&gt;.+?)_(?P&lt;expiration&gt;\d{2}/\d{2}/\d{4})$</field>
+        <field name="date_format">dmy</field>
+        <field name="test_name">detAdicionalLote_Vence</field>
+        <field name="test_value">A2504-1_31/08/2027</field>
+    </record>
+    <record id="lot_rule_l_v" model="l10n_ec.sri.lot.rule">
+        <field name="name">"Lote:" holding L:lot V:month-year</field>
+        <field name="sequence">10</field>
+        <field name="name_pattern">^Lote:$</field>
+        <field
+            name="value_regex"
+        >L:(?P&lt;lot&gt;.+?)\s+V:(?P&lt;expiration&gt;\d{2}-\d{4})</field>
+        <field name="date_format">my</field>
+        <field name="test_name">Lote:</field>
+        <field name="test_value">L:B5521 V:05-2028</field>
+    </record>
+    <record id="lot_rule_point" model="l10n_ec.sri.lot.rule">
+        <field name="name">"Lote: lot | Fecha Caducidad: date" in the value</field>
+        <field name="sequence">10</field>
+        <field name="name_pattern">^\.$</field>
+        <field
+            name="value_regex"
+        >^Lote:\s*(?P&lt;lot&gt;[^|]+?)\s*\|\s*Fecha Caducidad:\s*(?P&lt;expiration&gt;[\d/]+)</field>
+        <field name="date_format">ymd</field>
+        <field name="test_name">.</field>
+        <field name="test_value">Lote: 240915 | Fecha Caducidad: 2027/09/30</field>
+    </record>
+    <record id="lot_rule_notas" model="l10n_ec.sri.lot.rule">
+        <field name="name">"NOTAS" holding LOTE lot VENC month/year</field>
+        <field name="sequence">10</field>
+        <field name="name_pattern">^NOTAS$</field>
+        <field
+            name="value_regex"
+        >^LOTE\s+(?P&lt;lot&gt;\S+)\s+VENC\s+(?P&lt;expiration&gt;\d{2}/\d{4})</field>
+        <field name="date_format">my</field>
+        <field name="test_name">NOTAS</field>
+        <field name="test_value">LOTE 20251128 VENC 11/2030</field>
+    </record>
+    <record id="lot_rule_detalle_1" model="l10n_ec.sri.lot.rule">
+        <field name="name">"DETALLE_1" holding quantity:lot F:date, repeated</field>
+        <field name="sequence">10</field>
+        <field name="name_pattern">^DETALLE_1$</field>
+        <field
+            name="value_regex"
+        >\d+(?:[.,]\d+)?:\s*(?P&lt;lot&gt;[^:;]+?)\s+F:\s*(?P&lt;expiration&gt;\d{2}/\d{2}/\d{4})</field>
+        <field name="date_format">dmy</field>
+        <field name="test_name">DETALLE_1</field>
+        <field name="test_value">10: L2401 F: 31/01/2027; 5: L2402 F: 28/02/2027</field>
+    </record>
+    <record id="lot_rule_reg_san" model="l10n_ec.sri.lot.rule">
+        <field name="name">Lot before the sanitary registration</field>
+        <field name="sequence">12</field>
+        <field name="name_pattern">REG\.?\s*SAN</field>
+        <field name="value_regex">^(?P&lt;lot&gt;[^/]+)/</field>
+        <field name="test_name">LOTE/REG.SAN</field>
+        <field name="test_value">K0425/1234-MEE-0518</field>
+    </record>
+    <record id="lot_rule_caduca" model="l10n_ec.sri.lot.rule">
+        <field name="name">"CADUCA" holding month/two-digit year</field>
+        <field name="sequence">12</field>
+        <field name="name_pattern">^CADUCA$</field>
+        <field name="value_regex">^(?P&lt;expiration&gt;\d{2}/\d{2})$</field>
+        <field name="date_format">my2</field>
+        <field name="test_name">CADUCA</field>
+        <field name="test_value">03/30</field>
+    </record>
+    <!-- Before the plain "Lote": both match that name, this one needs "Cad:". -->
+    <record id="lot_rule_elab_cad" model="l10n_ec.sri.lot.rule">
+        <field name="name">"Lote" holding lot, Elab: and Cad: dates</field>
+        <field name="sequence">15</field>
+        <field name="name_pattern">^Lote$</field>
+        <field
+            name="value_regex"
+        >^(?P&lt;lot&gt;.+?)\s+(?:Elab:.*?)?Cad:\s*(?P&lt;expiration&gt;\d{2}/\d{2}/\d{4})</field>
+        <field name="date_format">dmy</field>
+        <field name="test_name">Lote</field>
+        <field name="test_value">M2231 Elab: 01/02/2025 Cad: 01/02/2028</field>
+    </record>
+    <record id="lot_rule_lote" model="l10n_ec.sri.lot.rule">
+        <field name="name">Lot alone in "Lote", "Numero_Lote" or "No. Lote"</field>
+        <field name="sequence">20</field>
+        <field name="name_pattern">^(lote|numero_lote|n[o°º]?\.?\s*lote)$</field>
+        <field name="value_regex">^(?P&lt;lot&gt;.+)$</field>
+        <field name="test_name">LOTE</field>
+        <field name="test_value">X99812</field>
+    </record>
+    <record id="lot_rule_fecha_vencimiento" model="l10n_ec.sri.lot.rule">
+        <field name="name">"FECHA_VENCIMIENTO" as year-month-day digits</field>
+        <field name="sequence">20</field>
+        <field name="name_pattern">^FECHA_VENCIMIENTO$</field>
+        <field name="value_regex">^(?P&lt;expiration&gt;\d{8})$</field>
+        <field name="date_format">ymd</field>
+        <field name="test_name">FECHA_VENCIMIENTO</field>
+        <field name="test_value">20271231</field>
+    </record>
+    <record id="lot_rule_fecha_lote" model="l10n_ec.sri.lot.rule">
+        <field name="name">"Fecha_Lote" as month/day/year</field>
+        <field name="sequence">20</field>
+        <field name="name_pattern">^Fecha_Lote$</field>
+        <field name="value_regex">^(?P&lt;expiration&gt;\d{1,2}/\d{1,2}/\d{4})$</field>
+        <field name="date_format">mdy</field>
+        <field name="test_name">Fecha_Lote</field>
+        <field name="test_value">5/21/2029</field>
+    </record>
+    <record id="lot_rule_lotefechavence" model="l10n_ec.sri.lot.rule">
+        <field name="name">Expiration in 'lotefechavence' of the detail name</field>
+        <field name="sequence">10</field>
+        <field name="name_pattern">lotefechavence</field>
+        <field name="source">name</field>
+        <field
+            name="value_regex"
+        >'lotefechavence'\s*:\s*'(?P&lt;expiration&gt;[a-z]{3,4}-\d{2})'</field>
+        <field name="date_format">month_y2</field>
+        <field
+            name="test_name"
+        >{'lineanegocio':'RPR','lotefechavence':'sep-29','lotefechaelabora':'sep-25'}</field>
+        <field name="test_value">sep-29</field>
+        <field
+            name="notes"
+        >The name of the detail is a serialized dictionary. It goes with the rule reading the lot from the detail with a numeric name.</field>
+    </record>
+    <!-- The loosest rule, so the last one: a detail named with a number holds
+         the lot or the unit of measure, which is left out. -->
+    <record id="lot_rule_numeric_name" model="l10n_ec.sri.lot.rule">
+        <field name="name">Lot in the detail with a numeric name</field>
+        <field name="sequence">90</field>
+        <field name="name_pattern">^\d+$</field>
+        <field
+            name="value_regex"
+        >^(?!UNIDAD$|PIEZA$|CAJA$)(?=\S*\d)(?P&lt;lot&gt;[A-Za-z0-9./-]{5,})$</field>
+        <field name="test_name">0</field>
+        <field name="test_value">I251322</field>
+        <field
+            name="notes"
+        >Archive it, or restrict it to a vendor, if it reads as a lot something that is not one.</field>
+    </record>
+</odoo>

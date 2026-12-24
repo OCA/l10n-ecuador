@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sri_import_wizard_view_form" model="ir.ui.view">
+        <field name="name">l10n_ec.sri.import.wizard.form</field>
+        <field name="model">l10n_ec.sri.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import from the SRI">
+                <group>
+                    <field name="mode" widget="radio" />
+                    <field
+                        name="access_key"
+                        invisible="mode != 'access_key'"
+                        required="mode == 'access_key'"
+                        placeholder="49 digits"
+                    />
+                    <field name="filename" invisible="1" />
+                    <field
+                        name="file"
+                        filename="filename"
+                        invisible="mode != 'file'"
+                        required="mode == 'file'"
+                    />
+                </group>
+                <div class="text-muted" invisible="mode != 'access_key'">
+                    The document is queried at the SRI and the vendor bill is
+                    created in draft.
+                </div>
+                <div class="text-muted" invisible="mode != 'file'">
+                    Load the "Comprobantes recibidos" TXT report as downloaded
+                    from the SRI portal. Its rows are listed so you can choose
+                    which ones to import.
+                </div>
+                <footer>
+                    <button
+                        name="action_import"
+                        type="object"
+                        string="Import"
+                        class="btn-primary"
+                        invisible="mode != 'access_key'"
+                    />
+                    <button
+                        name="action_import"
+                        type="object"
+                        string="Load File"
+                        class="btn-primary"
+                        invisible="mode != 'file'"
+                    />
+                    <button string="Discard" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="sri_import_wizard_action" model="ir.actions.act_window">
+        <field name="name">Import from the SRI</field>
+        <field name="res_model">l10n_ec.sri.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

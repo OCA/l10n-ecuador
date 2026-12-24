@@ -1,0 +1,5 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+access_l10n_ec_sri_received_document_invoice,l10n_ec.sri.received.document invoice,model_l10n_ec_sri_received_document,account.group_account_invoice,1,1,1,1
+access_l10n_ec_sri_import_wizard_invoice,l10n_ec.sri.import.wizard invoice,model_l10n_ec_sri_import_wizard,account.group_account_invoice,1,1,1,1
+access_l10n_ec_sri_lot_rule_invoice,l10n_ec.sri.lot.rule invoice,model_l10n_ec_sri_lot_rule,account.group_account_invoice,1,0,0,0
+access_l10n_ec_sri_lot_rule_manager,l10n_ec.sri.lot.rule manager,model_l10n_ec_sri_lot_rule,account.group_account_manager,1,1,1,1

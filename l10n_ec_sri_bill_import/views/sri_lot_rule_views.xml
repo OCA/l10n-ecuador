@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sri_lot_rule_view_list" model="ir.ui.view">
+        <field name="name">l10n_ec.sri.lot.rule.list</field>
+        <field name="model">l10n_ec.sri.lot.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="name_pattern" />
+                <field name="date_format" optional="show" />
+                <field name="active" widget="boolean_toggle" optional="show" />
+            </list>
+        </field>
+    </record>
+
+    <record id="sri_lot_rule_view_form" model="ir.ui.view">
+        <field name="name">l10n_ec.sri.lot.rule.form</field>
+        <field name="model">l10n_ec.sri.lot.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <field name="active" invisible="1" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Applies To">
+                            <field name="partner_id" />
+                            <field name="sequence" />
+                            <field name="name_pattern" />
+                        </group>
+                        <group string="Reads">
+                            <field name="source" />
+                            <field name="value_regex" />
+                            <field name="date_format" />
+                        </group>
+                    </group>
+                    <group string="Try It">
+                        <field name="test_name" />
+                        <field name="test_value" />
+                        <field name="test_result" />
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" colspan="2" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sri_lot_rule_view_search" model="ir.ui.view">
+        <field name="name">l10n_ec.sri.lot.rule.search</field>
+        <field name="model">l10n_ec.sri.lot.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="name_pattern" />
+                <filter
+                    name="archived"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="sri_lot_rule_action" model="ir.actions.act_window">
+        <field name="name">Lot Reading Rules</field>
+        <field name="res_model">l10n_ec.sri.lot.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tell where a vendor writes the lot
+            </p>
+            <p>
+                Each rule reads the lot and the expiration date from an
+                additional detail of the lines of the imported invoices.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="sri_lot_rule_menu"
+        name="Lot Reading Rules"
+        parent="sri_received_menu"
+        action="sri_lot_rule_action"
+        groups="account.group_account_manager"
+        sequence="30"
+    />
+</odoo>
