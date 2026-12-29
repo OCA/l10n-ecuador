@@ -1,0 +1,1130 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ec_sri_bill_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 16:37+0000\n"
+"PO-Revision-Date: 2026-12-24 16:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_caduca
+msgid "\"CADUCA\" holding month/two-digit year"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_detalle_1
+msgid "\"DETALLE_1\" holding quantity:lot F:date, repeated"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_fecha_vencimiento
+msgid "\"FECHA_VENCIMIENTO\" as year-month-day digits"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_fecha_lote
+msgid "\"Fecha_Lote\" as month/day/year"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_elab_cad
+msgid "\"Lote\" holding lot, Elab: and Cad: dates"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_point
+msgid "\"Lote: lot | Fecha Caducidad: date\" in the value"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_l_v
+msgid "\"Lote:\" holding L:lot V:month-year"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_notas
+msgid "\"NOTAS\" holding LOTE lot VENC month/year"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "%(access_key)s: %(problem)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"%(done)s documents were imported. The remaining %(queued)s were queued and "
+"are imported in the background."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_lot_rule.py:0
+msgid "%(field)s is not a valid regular expression: %(error)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"%(missing)s of %(total)s lines have no product: the vendor does not have "
+"those codes registered."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/stock.py:0
+msgid "%(value)s for %(quantity)s %(unit)s from %(bill)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid "49 digits"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_lot_rule.py:0
+msgid "A pattern is not valid."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__access_key
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__access_key
+msgid "Access Key"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__move_id
+msgid "Accounting Document"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__active
+msgid "Active"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Additional information of the document:"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__existing
+msgid "Already in Odoo"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"An XML of type '%(expected)s' was expected and the SRI returned "
+"'%(received)s'."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_lot_rule_view_form
+msgid "Applies To"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_lot_rule_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_lot_rule_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__attempts
+msgid "Attempts"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__authorization_date
+msgid "Authorization Date"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_lot_rule.py:0
+msgid "Choose the date format: the reading pattern reads an expiration date."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Company %(company)s has no RUC configured."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Company %(company)s has no purchase journal using documents."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/account_move.py:0
+msgid ""
+"Company %(company)s has no warehouse to receive the storable products of the"
+" bill."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__create_date
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Credit Notes"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__04
+msgid "Credit note"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__date_format
+msgid "Date Format"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_lot_rule__date_format__dmy
+msgid "Day/Month/Year (31/08/2027)"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__05
+msgid "Debit note"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.view_move_form
+msgid "Default warehouse"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_lot_rule.py:0
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__name_pattern
+msgid "Detail Name Pattern"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__test_name
+msgid "Detail Name to Try"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__test_value
+msgid "Detail Value to Try"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_stock_move__display_name
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__document_number
+msgid "Document Number"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__document_type
+msgid "Document Type"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Document type %(code)s does not exist in Odoo."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid "Documents of the file"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.actions.act_window,help:l10n_ec_sri_bill_import.sri_lot_rule_action
+msgid ""
+"Each rule reads the lot and the expiration date from an\n"
+"                additional detail of the lines of the imported invoices."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_l10n_ec_sri_received_document
+msgid "Electronic document received from the SRI"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_product_tracking
+msgid "Ensure the traceability of a storable product in your warehouse."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__error
+msgid "Error"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_lot_expiration_date
+msgid "Expiration"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_lotefechavence
+msgid "Expiration in 'lotefechavence' of the detail name"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__filename
+msgid "Filename"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__date_format
+msgid "How the vendor writes the expiration date."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_stock_move__id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_form
+msgid "Import"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_list
+msgid "Import Selected"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_l10n_ec_sri_import_wizard
+msgid "Import documents received from the SRI"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.actions.act_window,name:l10n_ec_sri_bill_import.sri_import_wizard_action
+#: model:ir.ui.menu,name:l10n_ec_sri_bill_import.sri_import_wizard_menu
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid "Import from the SRI"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__imported
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Imported"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Imported from the SRI with access key %(access_key)s."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__01
+msgid "Invoice"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Invoices"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__issue_date
+msgid "Issue Date"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Issue Month"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__issuer_name
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Issuer"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__issuer_vat
+msgid "Issuer RUC"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__write_date
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__partner_id
+msgid ""
+"Leave it empty for a format several vendors share. The rules of a vendor are"
+" tried before the shared ones."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"Line '%(line)s' arrived in several lots (%(lots)s): the lot was not set. "
+"Split the line or correct the receipt."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"Line '%(line)s': tax %(tax)s for %(amount).2f was not set; add it manually."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid "Load File"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid ""
+"Load the \"Comprobantes recibidos\" TXT report as downloaded\n"
+"                    from the SRI portal. Its rows are listed so you can choose\n"
+"                    which ones to import."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_lot_name
+msgid "Lot"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.actions.act_window,name:l10n_ec_sri_bill_import.sri_lot_rule_action
+#: model:ir.ui.menu,name:l10n_ec_sri_bill_import.sri_lot_rule_menu
+msgid "Lot Reading Rules"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_lote
+msgid "Lot alone in \"Lote\", \"Numero_Lote\" or \"No. Lote\""
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_lote_vence
+msgid "Lot and expiration joined by an underscore"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_reg_san
+msgid "Lot before the sanitary registration"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:l10n_ec.sri.lot.rule,name:l10n_ec_sri_bill_import.lot_rule_numeric_name
+msgid "Lot in the detail with a numeric name"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_lot_rule.py:0
+msgid "Lot: %(lot)s - Expiration: %(expiration)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__message
+msgid "Message"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_lot_rule__date_format__mdy
+msgid "Month/Day/Year (8/31/2027)"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_lot_rule__date_format__my2
+msgid "Month/Two-digit year (08/27): last day of the month"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_lot_rule__date_format__my
+msgid "Month/Year (08/2027): last day of the month"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_lot_rule__source__name
+msgid "Name of the detail"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.actions.act_window,help:l10n_ec_sri_bill_import.sri_received_document_action
+msgid "No pending documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__unsupported
+msgid "Not imported"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__notes
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_lot_rule_view_form
+msgid "Notes"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_import_wizard__mode__access_key
+msgid "One access key"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Only invoices and credit notes are imported."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_list
+msgid "Open"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_form
+msgid "Open Bill"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__test_name
+msgid "Paste the 'nombre' of an additional detail of a real document."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__test_value
+msgid "Paste the 'valor' of an additional detail of a real document."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__pending
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Pending"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_account_bank_statement_line__l10n_ec_stock_receipt_enabled
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_account_move__l10n_ec_stock_receipt_enabled
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_res_company__l10n_ec_sri_import_stock_receipt
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_res_config_settings__l10n_ec_sri_import_stock_receipt
+msgid ""
+"Posting a vendor bill creates and validates the receipt of its storable "
+"products, with the lot and expiration date typed on each line, valued at the"
+" price of the bill. For companies that buy without purchase orders. Lines "
+"that come from a purchase order are never received this way."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.res_config_settings_view_form
+msgid ""
+"Posting a vendor bill receives its storable products\n"
+"                            in the warehouse, with the lot and expiration date\n"
+"                            of each line, at the price of the bill."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_product_tracking
+msgid "Product Tracking"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_use_expiration_date
+msgid "Product Uses Expiration Date"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__03
+msgid "Purchase liquidation"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__state__queued
+msgid "Queued"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__source
+msgid "Read From"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_lot_rule.py:0
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__value_regex
+msgid "Reading Pattern"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_lot_rule_view_form
+msgid "Reads"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/account_move.py:0
+msgid ""
+"Receipt %(receipt)s was created in %(warehouse)s and is waiting to be "
+"completed and validated in Inventory."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_bank_statement_line__l10n_ec_receipt_count
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move__l10n_ec_receipt_count
+msgid "Receipt Count"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_receipt_move_ids
+msgid "Receipt Moves"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_bank_statement_line__l10n_ec_receipt_warehouse_id
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move__l10n_ec_receipt_warehouse_id
+msgid "Receipt Warehouse"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/account_move.py:0
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_bank_statement_line__l10n_ec_receipt_picking_ids
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move__l10n_ec_receipt_picking_ids
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.view_move_form
+msgid "Receipts"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.ui.menu,name:l10n_ec_sri_bill_import.sri_received_document_menu
+msgid "Received Documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_import_wizard__mode__file
+msgid "Received documents TXT file"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__name_pattern
+msgid ""
+"Regular expression the 'nombre' of the additional detail must match, "
+"ignoring case. Example: ^Lote:$"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__value_regex
+msgid ""
+"Regular expression with the named groups (?P<lot>...) for the lot and "
+"(?P<expiration>...) for the expiration date. One of them is enough: a vendor"
+" that writes them in two details needs two rules."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_list
+msgid "Reset to Pending"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_l10n_ec_sri_lot_rule
+msgid "Rule to read the lot of an imported SRI invoice line"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.ui.menu,name:l10n_ec_sri_bill_import.sri_received_menu
+msgid "SRI Documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.actions.act_window,name:l10n_ec_sri_bill_import.sri_received_document_action
+msgid "SRI Received Documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.actions.server,name:l10n_ec_sri_bill_import.cron_import_queued_ir_actions_server
+msgid "SRI: import queued received documents"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid "Select the TXT file downloaded from the SRI portal."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_lot_rule__date_format__month_y2
+msgid "Spanish month-Two-digit year (ago-27): last day"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "Status"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_import_wizard__file
+msgid "TXT File"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.actions.act_window,help:l10n_ec_sri_bill_import.sri_lot_rule_action
+msgid "Tell where a vendor writes the lot"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__test_result
+msgid "Test Result"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.constraint,message:l10n_ec_sri_bill_import.constraint_l10n_ec_sri_received_document_access_key_uniq
+msgid "That document is already listed for this company."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The SRI could not be queried after %(attempts)s attempts (%(error)s). Try "
+"again in a few minutes."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The SRI does not hold that document as authorized (state: %(states)s)."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The SRI has no document with that access key."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The SRI returned the authorization without the document."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The XML of the document could not be read: %(error)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The XML of the document is incomplete."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The XML of the document is too large to be imported."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The access key must be exactly 49 digits long."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The check digit of the access key does not match: make sure it was copied "
+"correctly."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_vendor_product_code
+msgid ""
+"The code the vendor identifies the product with in the imported electronic "
+"document."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The computed total (%(computed).2f) does not match the total of the document"
+" (%(document).2f). Review taxes and discounts before posting."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "The document has no detail lines."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_import_wizard_view_form
+msgid ""
+"The document is queried at the SRI and the vendor bill is\n"
+"                    created in draft."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The document was issued to identification %(identification)s and the active "
+"company is %(company)s (RUC %(vat)s). Switch to the matching company."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid ""
+"The file has no valid access keys. It must be the 'Comprobantes recibidos' "
+"TXT report of the SRI portal, unmodified."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__sequence
+msgid ""
+"The first rule matching an additional detail is the one applied to it: the "
+"most specific rules go first."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/account_move.py:0
+msgid ""
+"The goods of bill %(bill)s were received with %(receipt)s. Return them to "
+"the vendor before cancelling the bill."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"The invoice %(number)s modified by this credit note is not in Odoo: it was "
+"recorded as an external document."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_lot_rule.py:0
+msgid ""
+"The reading pattern needs the named group (?P<lot>...), (?P<expiration>...) "
+"or both."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_lot_rule.py:0
+msgid "The rule does not apply to this detail."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/account_move.py:0
+msgid ""
+"The storable products of this bill entered %(warehouse)s with receipt "
+"%(receipt)s."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_stock_picking__l10n_ec_bill_id
+msgid "The vendor bill whose posting created this receipt."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid ""
+"There is no '%(group)s' tax for the vendor's tax support %(support)s: "
+"'%(tax)s' was used. Check that it is the right one."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/account_move.py:0
+msgid ""
+"These products are tracked by lots: type the lot of each line before posting.\n"
+"%(lines)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid ""
+"This file holds documents issued to %(others)s, but the active company is "
+"%(company)s (RUC %(vat)s). Switch to the company of that RUC and load it "
+"again."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "To review before posting:"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_received_document__amount_total
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_list
+msgid "Total"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model,name:l10n_ec_sri_bill_import.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_lot_rule_view_form
+msgid "Try It"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Unexpected error: %(error)s"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "Unreadable issue date in the document: '%(date)s'."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.actions.act_window,help:l10n_ec_sri_bill_import.sri_received_document_action
+msgid ""
+"Use \"Import from the SRI\" to bring an invoice with its access\n"
+"                key or to load the received documents TXT report."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "VAT (code %(code)s)"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_lot_rule__source__value
+msgid "Value of the detail"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_l10n_ec_sri_lot_rule__partner_id
+msgid "Vendor"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_stock_picking__l10n_ec_bill_id
+msgid "Vendor Bill"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_stock_move__l10n_ec_bill_line_id
+msgid "Vendor Bill Line"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_bank_statement_line__l10n_ec_stock_receipt_enabled
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move__l10n_ec_stock_receipt_enabled
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_company__l10n_ec_sri_import_stock_receipt
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_config_settings__l10n_ec_sri_import_stock_receipt
+msgid "Vendor Bills Receive Their Storable Products"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_vendor_product_code
+msgid "Vendor Product Code"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_company__l10n_ec_sri_import_company_partners
+#: model:ir.model.fields,field_description:l10n_ec_sri_bill_import.field_res_config_settings__l10n_ec_sri_import_company_partners
+msgid "Vendors Created by the SRI Import Belong to the Company"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.res_config_settings_view_form
+msgid ""
+"Vendors created when importing received documents\n"
+"                            from the SRI belong to this company only, instead of\n"
+"                            being shared by all companies."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__06
+msgid "Waybill"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_res_company__l10n_ec_sri_import_company_partners
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_res_config_settings__l10n_ec_sri_import_company_partners
+msgid ""
+"When a received document is imported and its issuer is not a contact yet, "
+"the vendor is created for this company only. Leave it unchecked to create a "
+"vendor shared by all companies."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_account_move_line__l10n_ec_use_expiration_date
+msgid ""
+"When this box is ticked, you have the possibility to specify dates to manage"
+" product expiration, on the product and on the corresponding lot/serial "
+"numbers"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_account_bank_statement_line__l10n_ec_receipt_warehouse_id
+#: model:ir.model.fields,help:l10n_ec_sri_bill_import.field_account_move__l10n_ec_receipt_warehouse_id
+msgid ""
+"Where the storable products of this bill enter when it is posted. Left "
+"empty, the default warehouse of the company is used."
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_sri_bill_import.sri_received_document_view_search
+msgid "With Error"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_received_document__document_type__07
+msgid "Withholding"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#: model:ir.model.fields.selection,name:l10n_ec_sri_bill_import.selection__l10n_ec_sri_lot_rule__date_format__ymd
+msgid "Year/Month/Day (2027/08/31 or 20270831)"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/account_move.py:0
+#: code:addons/l10n_ec_sri_bill_import/wizard/sri_import_wizard.py:0
+msgid "id"
+msgstr ""
+
+#. module: l10n_ec_sri_bill_import
+#. odoo-python
+#: code:addons/l10n_ec_sri_bill_import/models/sri_received_document.py:0
+msgid "the service did not answer"
+msgstr ""

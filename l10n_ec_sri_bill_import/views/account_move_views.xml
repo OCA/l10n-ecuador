@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.l10n.ec.sri.bill.import</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_l10n_ec_open_receipts"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-truck"
+                    invisible="not l10n_ec_receipt_count"
+                    groups="stock.group_stock_user"
+                >
+                    <field
+                        name="l10n_ec_receipt_count"
+                        widget="statinfo"
+                        string="Receipts"
+                    />
+                </button>
+            </div>
+            <xpath
+                expr="//group[@id='header_right_group']/field[@name='partner_bank_id']"
+                position="after"
+            >
+                <field name="l10n_ec_stock_receipt_enabled" invisible="1" />
+                <field
+                    name="l10n_ec_receipt_warehouse_id"
+                    invisible="move_type != 'in_invoice' or not l10n_ec_stock_receipt_enabled"
+                    readonly="state != 'draft'"
+                    options="{'no_create': True}"
+                    placeholder="Default warehouse"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='invoice_line_ids']/list/field[@name='quantity']"
+                position="before"
+            >
+                <field name="l10n_ec_product_tracking" column_invisible="True" />
+                <field name="l10n_ec_use_expiration_date" column_invisible="True" />
+                <field
+                    name="l10n_ec_vendor_product_code"
+                    optional="hide"
+                    column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"
+                />
+                <field
+                    name="l10n_ec_lot_name"
+                    optional="show"
+                    column_invisible="parent.move_type != 'in_invoice' or not parent.l10n_ec_stock_receipt_enabled"
+                    readonly="l10n_ec_product_tracking != 'lot'"
+                />
+                <field
+                    name="l10n_ec_lot_expiration_date"
+                    optional="show"
+                    column_invisible="parent.move_type != 'in_invoice' or not parent.l10n_ec_stock_receipt_enabled"
+                    readonly="l10n_ec_product_tracking != 'lot' or not l10n_ec_use_expiration_date"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.l10n.ec.sri.bill.import</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field
+                    name="l10n_ec_bill_id"
+                    invisible="not l10n_ec_bill_id"
+                    groups="account.group_account_invoice"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

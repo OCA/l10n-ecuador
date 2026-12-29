@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sri_received_document_view_list" model="ir.ui.view">
+        <field name="name">l10n_ec.sri.received.document.list</field>
+        <field name="model">l10n_ec.sri.received.document</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="state in ('existing', 'unsupported')">
+                <header>
+                    <button
+                        name="action_import"
+                        type="object"
+                        string="Import Selected"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_reset_to_pending"
+                        type="object"
+                        string="Reset to Pending"
+                    />
+                </header>
+                <field name="issue_date" />
+                <field name="document_type" />
+                <field name="document_number" />
+                <field name="issuer_vat" />
+                <field name="issuer_name" />
+                <field name="amount_total" sum="Total" />
+                <field name="currency_id" column_invisible="1" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'imported'"
+                    decoration-info="state == 'queued'"
+                    decoration-danger="state == 'error'"
+                    decoration-muted="state in ('existing', 'unsupported')"
+                />
+                <field name="message" optional="show" />
+                <field name="move_id" optional="show" />
+                <field name="access_key" optional="hide" />
+                <field
+                    name="company_id"
+                    optional="hide"
+                    groups="base.group_multi_company"
+                />
+                <button
+                    name="action_open_move"
+                    type="object"
+                    string="Open"
+                    icon="fa-external-link"
+                    invisible="not move_id"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="sri_received_document_view_form" model="ir.ui.view">
+        <field name="name">l10n_ec.sri.received.document.form</field>
+        <field name="model">l10n_ec.sri.received.document</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button
+                        name="action_import"
+                        type="object"
+                        string="Import"
+                        class="btn-primary"
+                        invisible="state not in ('pending', 'error', 'queued')"
+                    />
+                    <button
+                        name="action_open_move"
+                        type="object"
+                        string="Open Bill"
+                        invisible="not move_id"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="pending,imported"
+                    />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-danger"
+                        role="alert"
+                        invisible="state != 'error'"
+                    >
+                        <field name="message" readonly="1" nolabel="1" />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="access_key" readonly="1" />
+                            <field name="document_type" />
+                            <field name="document_number" />
+                            <field name="issue_date" readonly="1" />
+                            <field name="authorization_date" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="issuer_vat" />
+                            <field name="issuer_name" readonly="1" />
+                            <field name="amount_total" readonly="1" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="move_id" />
+                            <field
+                                name="company_id"
+                                readonly="1"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sri_received_document_view_search" model="ir.ui.view">
+        <field name="name">l10n_ec.sri.received.document.search</field>
+        <field name="model">l10n_ec.sri.received.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="issuer_name" />
+                <field name="issuer_vat" />
+                <field name="document_number" />
+                <field name="access_key" />
+                <filter
+                    name="pending"
+                    string="Pending"
+                    domain="[('state', 'in', ('pending', 'queued'))]"
+                />
+                <filter
+                    name="with_error"
+                    string="With Error"
+                    domain="[('state', '=', 'error')]"
+                />
+                <filter
+                    name="imported"
+                    string="Imported"
+                    domain="[('state', 'in', ('imported', 'existing'))]"
+                />
+                <separator />
+                <filter
+                    name="invoices"
+                    string="Invoices"
+                    domain="[('document_type', '=', '01')]"
+                />
+                <filter
+                    name="credit_notes"
+                    string="Credit Notes"
+                    domain="[('document_type', '=', '04')]"
+                />
+                <group>
+                    <filter
+                        name="group_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"
+                    />
+                    <filter
+                        name="group_issuer"
+                        string="Issuer"
+                        context="{'group_by': 'issuer_name'}"
+                    />
+                    <filter
+                        name="group_month"
+                        string="Issue Month"
+                        context="{'group_by': 'issue_date:month'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sri_received_document_action" model="ir.actions.act_window">
+        <field name="name">SRI Received Documents</field>
+        <field name="res_model">l10n_ec.sri.received.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No pending documents
+            </p>
+            <p>
+                Use "Import from the SRI" to bring an invoice with its access
+                key or to load the received documents TXT report.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="sri_received_menu"
+        name="SRI Documents"
+        parent="account.menu_finance_payables"
+        groups="account.group_account_invoice"
+        sequence="50"
+    />
+    <menuitem
+        id="sri_import_wizard_menu"
+        name="Import from the SRI"
+        parent="sri_received_menu"
+        action="sri_import_wizard_action"
+        sequence="10"
+    />
+    <menuitem
+        id="sri_received_document_menu"
+        name="Received Documents"
+        parent="sri_received_menu"
+        action="sri_received_document_action"
+        sequence="20"
+    />
+</odoo>
