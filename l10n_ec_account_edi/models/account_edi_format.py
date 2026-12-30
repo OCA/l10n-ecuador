@@ -1,11 +1,10 @@
 import logging
 import traceback
-from datetime import datetime
 
 from zeep import Client
 from zeep.transports import Transport
 
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, formatLang
 
@@ -56,10 +55,10 @@ class AccountEdiFormat(models.Model):
     def _check_move_configuration(self, document):
         errors = super()._check_move_configuration(document)
         if document.country_code == "EC":
-            l10n_ec_final_consumer_limit = float(
+            l10n_ec_final_consumer_limit = (
                 self.env["ir.config_parameter"]
                 .sudo()
-                .get_param("l10n_ec_final_consumer_limit", 50)
+                .get_float("l10n_ec_final_consumer_limit", 50.0)
             )
             company = document.company_id or self.env.company
             journal = document.journal_id
@@ -137,32 +136,38 @@ class AccountEdiFormat(models.Model):
             if (
                 document_type == "purchase_liquidation"
                 and document.move_type == "in_invoice"
+                and not company.l10n_ec_liquidation_version
             ):
-                if not company.l10n_ec_liquidation_version:
-                    errors.append(
-                        self.env._(
-                            "You must set XML Version for Purchase Liquidation into "
-                            "company %s",
-                            company.display_name,
-                        )
+                errors.append(
+                    self.env._(
+                        "You must set XML Version for Purchase Liquidation into "
+                        "company %s",
+                        company.display_name,
                     )
-            if document_type == "debit_note" and document.move_type == "out_invoice":
-                if not company.l10n_ec_debit_note_version:
-                    errors.append(
-                        self.env._(
-                            "You must set XML Version for Debit Note into company %s",
-                            company.display_name,
-                        )
+                )
+            if (
+                document_type == "debit_note"
+                and document.move_type == "out_invoice"
+                and not company.l10n_ec_debit_note_version
+            ):
+                errors.append(
+                    self.env._(
+                        "You must set XML Version for Debit Note into company %s",
+                        company.display_name,
                     )
-            if document_type == "credit_note" and document.move_type == "out_refund":
-                # TODO YRO credit note add more validations
-                if not company.l10n_ec_credit_note_version:
-                    errors.append(
-                        self.env._(
-                            "You must set XML Version for Credit Note into company %s",
-                            company.display_name,
-                        )
+                )
+            # TODO YRO credit note add more validations
+            if (
+                document_type == "credit_note"
+                and document.move_type == "out_refund"
+                and not company.l10n_ec_credit_note_version
+            ):
+                errors.append(
+                    self.env._(
+                        "You must set XML Version for Credit Note into company %s",
+                        company.display_name,
                     )
+                )
             # TODO: agregar logica para demas tipos de documento
             errors.extend(self._l10n_ec_check_edi_configuration(document, company))
         return errors
@@ -171,7 +176,7 @@ class AccountEdiFormat(models.Model):
         journal = document.journal_id
         errors = []
         contact_address = journal.l10n_ec_emission_address_id
-        if not document.commercial_partner_id.vat:
+        if not document.l10n_ec_get_identification_value():
             errors.append(
                 self.env._(
                     "You must set vat identification for Partner: %s",
@@ -290,7 +295,7 @@ class AccountEdiFormat(models.Model):
                         # guardar la fecha de envio al SRI
                         # en caso de errores, poder saber si hubo un intento o no
                         # para antes de volver a enviarlo, consultar si se autorizo
-                        edi_doc.write({"l10n_ec_last_sent_date": datetime.now()})
+                        edi_doc.write({"l10n_ec_last_sent_date": fields.Datetime.now()})
                         sri_res = edi_doc._l10n_ec_edi_send_xml_auth(auth_client)
                         is_auth, msj = edi_doc._l10n_ec_edi_process_response_auth(
                             sri_res
@@ -301,7 +306,7 @@ class AccountEdiFormat(models.Model):
                 # message as-is instead of the generic wrapper below.
                 _logger.error("%s", traceback.format_exc())
                 errors.append(str(ex))
-            except Exception as ex:
+            except Exception as ex:  # noqa: BLE001
                 _logger.error("%s", traceback.format_exc())
                 errors.append(
                     self.env._(
@@ -315,7 +320,7 @@ class AccountEdiFormat(models.Model):
             res.update(
                 {
                     document: {
-                        "success": True if not errors and is_auth else False,
+                        "success": bool(not errors and is_auth),
                         "error": "".join(errors),
                         "attachment": attachment,
                         "blocking_level": blocking_level,
@@ -358,7 +363,7 @@ class AccountEdiFormat(models.Model):
         try:
             transport = Transport(timeout=30)
             wsClient = Client(ws_url, transport=transport)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             _logger.warning(
                 "Error in Connection with web services of SRI: %s. Error: %s",
                 ws_url,

@@ -31,8 +31,8 @@
                                 <strong t-field="company.name" />
                             </div>
                             <div
-                                class="text-center"
                                 t-if="company.partner_id.city and company.partner_id.country_id"
+                                class="text-center"
                             >
                                 <span t-out="company.partner_id.city.capitalize()" />
                                 -
@@ -129,8 +129,8 @@
                             <strong>CLAVE DE ACCESO:</strong>
                             <br />
                             <div
-                            class="oe_product_image text-center"
                             t-if="edi_doc.l10n_ec_xml_access_key"
+                            class="oe_product_image text-center"
                         >
                             <img
                                 class="barcode"
@@ -188,7 +188,7 @@
             <t t-set="ruc_provider" t-value="edi_doc._l10n_ec_get_ruc_provider()" />
             <t t-if="ruc_provider">
                 <strong>RUC Proveedor: </strong>
-                <span t-esc="ruc_provider" />
+                <span t-out="ruc_provider" />
                 <br />
             </t>
             <t t-if="'l10n_ec_additional_information_move_ids' in o">
@@ -254,7 +254,7 @@
         </table>
     </template>
     <template id="electronic_report_page_footer">
-        <div class="footer text-end" style="font-size:8px" t-if="not hide_footer">
+        <div t-if="not hide_footer" class="footer text-end" style="font-size:8px">
             Pag.
             <span class="page" />
             /

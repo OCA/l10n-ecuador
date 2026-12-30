@@ -6,7 +6,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare
 
 from odoo.addons.l10n_ec.models.res_partner import (
-    PartnerIdTypeEc,
+    EC_PARTNER_ID_CODES,
     verify_final_consumer,
 )
 
@@ -183,8 +183,10 @@ class AccountMove(models.Model):
             else False
         )
         pay_term_line_ids = self.line_ids.filtered(
-            lambda line: line.account_id.account_type
-            in ("asset_receivable", "liability_payable")
+            lambda line: (
+                line.account_id.account_type
+                in ("asset_receivable", "liability_payable")
+            )
         )
         partials = pay_term_line_ids.mapped(
             "matched_debit_ids"
@@ -363,15 +365,19 @@ class AccountMove(models.Model):
     def l10n_ec_get_identification_type(self):
         # codigos son tomados de la ficha tecnica del SRI, tabla 6
         partner = self.commercial_partner_id
-        partner_vat_type = partner._l10n_ec_get_identification_type()
-        if verify_final_consumer(partner.vat):
-            return PartnerIdTypeEc.FINAL_CONSUMER.value
+        partner_vat_type, partner_vat = partner._l10n_ec_get_identification_type()
+        if verify_final_consumer(partner_vat) or verify_final_consumer(partner.vat):
+            return EC_PARTNER_ID_CODES["final_consumer"]
         elif partner_vat_type == "foreign":
-            return PartnerIdTypeEc.FOREIGN.value
+            return EC_PARTNER_ID_CODES["foreign"]
         else:
             # pasar out_ ya que solo evalua con que inicias el codigo
             # esto sirve para liquidaciones y retenciones
-            return PartnerIdTypeEc.get_ats_code_for_partner(partner, "out_").value
+            return partner._l10n_ec_get_ats_code("out_invoice")
+
+    def l10n_ec_get_identification_value(self):
+        self.ensure_one()
+        return self.commercial_partner_id._l10n_ec_edi_identification()
 
     def _is_manual_document_number(self):
         is_purchase = super()._is_manual_document_number()

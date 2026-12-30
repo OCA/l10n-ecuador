@@ -1,5 +1,4 @@
 import logging
-from base64 import b64decode
 from random import randrange
 
 import xmlsig
@@ -10,7 +9,7 @@ from lxml import etree
 from xades import XAdESContext, template
 from xades.policy import ImpliedPolicy
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
@@ -27,7 +26,6 @@ class SriKeyType(models.Model):
     active = fields.Boolean(string="Active?", default=True)
     company_id = fields.Many2one(
         comodel_name="res.company",
-        string="Company",
         default=lambda self: self.env.company,
     )
     state = fields.Selection(
@@ -51,17 +49,17 @@ class SriKeyType(models.Model):
     cert_version = fields.Char(string="Version", readonly=True)
     days_for_notification = fields.Integer(string="Days for notification", default=30)
 
-    @tools.ormcache("self.file_content", "self.password", "self.state")
+    @api.ormcache("self.file_content", "self.password", "self.state")
     def _decode_certificate(self):
         self.ensure_one()
         if not self.password:
             return None, None, None
-        file_content = b64decode(self.file_content)
+        file_content = self.file_content.content
         try:
             private_key, certificate, additional_certs = (
                 pkcs12.load_key_and_certificates(file_content, self.password.encode())
             )
-        except Exception as ex:
+        except Exception as ex:  # noqa: BLE001
             # Debug, not warning: a wrong signing password is an expected user
             # input error surfaced as a UserError, and the OCA checklog fails a
             # run on logged warnings.

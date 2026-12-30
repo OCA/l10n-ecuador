@@ -206,9 +206,8 @@ class TestL10nEcDebitNote(TestL10nECEdiCommon):
         """Validaciones de cantidad y valor total en 0 en lineas de debit note"""
         self._setup_edi_company_ec()
         debit_note = self._l10n_ec_prepare_edi_debit_note()
-        with Form(debit_note, FORM_ID) as form:
-            with form.invoice_line_ids.edit(0) as line:
-                line.quantity = 0
+        with Form(debit_note, FORM_ID) as form, form.invoice_line_ids.edit(0) as line:
+            line.quantity = 0
         with self.assertRaises(UserError):
             debit_note.action_post()
 

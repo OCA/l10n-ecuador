@@ -158,14 +158,14 @@ class TestL10nOutInvoice(TestL10nECEdiCommon):
     def test_l10n_ec_out_invoice_with_foreign_client(self):
         # Factura con cliente sin identificación para que no se valide el XML
         self._setup_edi_company_ec()
-        self.partner_passport.vat = False
+        self.partner_passport.additional_identifiers = {}
         with self.assertRaisesRegex(
             UserError, "You must set vat identification for Partner"
         ):
             invoice = self._l10n_ec_prepare_edi_out_invoice(
                 partner=self.partner_passport, auto_post=True
             )
-        self.partner_passport.vat = "ABC"
+        self.partner_passport.additional_identifiers = {"PASSPORT": "ABC"}
         invoice = self._l10n_ec_prepare_edi_out_invoice(
             partner=self.partner_passport, auto_post=True
         )
@@ -243,7 +243,7 @@ class TestL10nOutInvoice(TestL10nECEdiCommon):
         """Test prueba monto maximo en Factura de cliente
         emitida a consumidor final"""
         self._setup_edi_company_ec()
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_float(
             "l10n_ec_final_consumer_limit", 50
         )
         self.product_a.list_price = 51
@@ -269,9 +269,8 @@ class TestL10nOutInvoice(TestL10nECEdiCommon):
         """Validaciones de cantidad y valor total en 0 en lineas de facturas"""
         self._setup_edi_company_ec()
         invoice = self._l10n_ec_prepare_edi_out_invoice()
-        with Form(invoice) as form:
-            with form.invoice_line_ids.edit(0) as line:
-                line.quantity = 0
+        with Form(invoice) as form, form.invoice_line_ids.edit(0) as line:
+            line.quantity = 0
         with self.assertRaises(UserError):
             invoice.action_post()
 
@@ -280,10 +279,12 @@ class TestL10nOutInvoice(TestL10nECEdiCommon):
         """Crear factura electronica con informacion adicional"""
         self._setup_edi_company_ec()
         invoice = self._l10n_ec_prepare_edi_out_invoice(auto_post=False)
-        with Form(invoice) as form:
-            with form.l10n_ec_additional_information_move_ids.new() as line:
-                line.name = "Test"
-                line.description = "ABC"
+        with (
+            Form(invoice) as form,
+            form.l10n_ec_additional_information_move_ids.new() as line,
+        ):
+            line.name = "Test"
+            line.description = "ABC"
         invoice.action_post()
         edi_doc = invoice._get_edi_document(self.edi_format)
         edi_doc._process_documents_web_services(with_commit=False)
@@ -355,10 +356,9 @@ class TestL10nOutInvoice(TestL10nECEdiCommon):
         """
         self._setup_edi_company_ec()
         invoice = self._l10n_ec_prepare_edi_out_invoice()
-        with Form(invoice) as form:
-            with form.invoice_line_ids.edit(0) as line:
-                line.price_unit = 10.00
-                line.discount = 33.33
+        with Form(invoice) as form, form.invoice_line_ids.edit(0) as line:
+            line.price_unit = 10.00
+            line.discount = 33.33
         invoice.action_post()
         edi_doc = invoice._get_edi_document(self.edi_format)
         info = edi_doc._l10n_ec_get_info_invoice()

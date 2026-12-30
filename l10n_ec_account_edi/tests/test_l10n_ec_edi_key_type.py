@@ -30,7 +30,9 @@ class TestL10nECKeyType(TestL10nECEdiCommon):
                     "name": "Test expired",
                     "file_name": "test-expired.p12",
                     "password": "123456",
-                    "file_content": base64.b64encode(_generate_test_p12(expired=True)),
+                    "file_content": base64.b64encode(
+                        _generate_test_p12(expired=True)
+                    ).decode(),
                     "company_id": self.company_data["company"].id,
                 },
             )

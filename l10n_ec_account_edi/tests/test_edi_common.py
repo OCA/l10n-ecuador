@@ -1,7 +1,7 @@
 import base64
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
-import pytz
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -77,9 +77,7 @@ class TestL10nECEdiCommon(AccountEdiTestCommon, TestL10nECCommon):
         cls.attachment = cls.env["ir.attachment"].create(
             {
                 "name": "invoice.xml",
-                "datas": base64.encodebytes(
-                    b"<?xml version='1.0' encoding='UTF-8'?><Invoice/>"
-                ),
+                "raw": b"<?xml version='1.0' encoding='UTF-8'?><Invoice/>",
                 "mimetype": "application/xml",
             }
         )
@@ -96,7 +94,7 @@ class TestL10nECEdiCommon(AccountEdiTestCommon, TestL10nECCommon):
                     "name": "Test",
                     "file_name": "test.p12",
                     "password": "123456",
-                    "file_content": base64.b64encode(file_content),
+                    "file_content": base64.b64encode(file_content).decode(),
                     "company_id": cls.company_data["company"].id,
                 },
             )
@@ -237,7 +235,7 @@ class TestL10nECEdiCommon(AccountEdiTestCommon, TestL10nECCommon):
             else "PRODUCCION",
             "estado": "AUTORIZADO",
             "numeroAutorizacion": access_key,
-            "fechaAutorizacion": datetime.now(pytz.timezone("America/Guayaquil")),
+            "fechaAutorizacion": datetime.now(ZoneInfo("America/Guayaquil")),
             "mensajes": None,
             "comprobante": xml_file,
         }

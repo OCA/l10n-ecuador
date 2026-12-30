@@ -1,11 +1,10 @@
 import logging
 import re
 import traceback
-from datetime import datetime
+from datetime import UTC, datetime
 from os import path
 from random import randint
 
-import pytz
 from lxml import etree
 from zeep.helpers import serialize_object
 
@@ -358,7 +357,7 @@ class AccountEdiDocument(models.Model):
         return (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("l10n_ec_fe_ruc_provider", "")
+            .get_str("l10n_ec_fe_ruc_provider", "")
         )
 
     def _l10n_ec_get_info_additional(self):
@@ -398,7 +397,7 @@ class AccountEdiDocument(models.Model):
             "razonSocialComprador": self._l10n_ec_clean_str(
                 invoice.commercial_partner_id.name
             )[:300],
-            "identificacionComprador": invoice.commercial_partner_id.vat,
+            "identificacionComprador": invoice.l10n_ec_get_identification_value(),
             "direccionComprador": self._l10n_ec_clean_str(
                 invoice.commercial_partner_id.street or "NA"
             )[:300],
@@ -444,7 +443,9 @@ class AccountEdiDocument(models.Model):
             "razonSocialProveedor": self._l10n_ec_clean_str(
                 invoice.commercial_partner_id.name
             )[:300],
-            "identificacionProveedor": (invoice.commercial_partner_id.vat or "NA"),
+            "identificacionProveedor": (
+                invoice.l10n_ec_get_identification_value() or "NA"
+            ),
             "direccionProveedor": self._l10n_ec_clean_str(
                 invoice.commercial_partner_id.street or "NA"
             )[:300],
@@ -496,7 +497,7 @@ class AccountEdiDocument(models.Model):
             "razonSocialComprador": self._l10n_ec_clean_str(
                 credit_note.commercial_partner_id.name
             )[:300],
-            "identificacionComprador": credit_note.commercial_partner_id.vat,
+            "identificacionComprador": credit_note.l10n_ec_get_identification_value(),
             # TODO YRO revisar en ficha tecnica no lo esta pidiendo
             "direccionComprador": self._l10n_ec_clean_str(
                 credit_note.commercial_partner_id.street or "NA"
@@ -541,7 +542,7 @@ class AccountEdiDocument(models.Model):
                 self.l10n_ec_xml_access_key,
                 getattr(response, "estado", "SIN RESPUESTA"),
             )
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             _logger.info(
                 "can't validate document in %s, claveAcceso %s. ERROR: %s TRACEBACK: "
                 "%s",
@@ -580,7 +581,7 @@ class AccountEdiDocument(models.Model):
                     additional_info = msj.get("informacionAdicional") or ""
                     msj_str = f"{tipo} [{identificador}] {messaje} {additional_info}"
                     msj_list.append(msj_str)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             msj_list.append(str(e))
             _logger.info(
                 "can't validate document, clave de acceso %s. ERROR: %s TRACEBACK: %s",
@@ -600,7 +601,7 @@ class AccountEdiDocument(models.Model):
             response = client_ws.service.autorizacionComprobante(
                 claveAccesoComprobante=self.l10n_ec_xml_access_key
             )
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             response = False
             _logger.warning("Error send xml to server %s. ERROR: %s", client_ws, e)
         return response
@@ -645,11 +646,9 @@ class AccountEdiDocument(models.Model):
             l10n_ec_authorization_date = doc.get("fechaAutorizacion")
             # si no es una fecha valida, tomar la fecha actual del sistema
             if not isinstance(l10n_ec_authorization_date, datetime):
-                l10n_ec_authorization_date = datetime.now()
+                l10n_ec_authorization_date = datetime.now(UTC)
             if l10n_ec_authorization_date.tzinfo:
-                l10n_ec_authorization_date = l10n_ec_authorization_date.astimezone(
-                    pytz.UTC
-                )
+                l10n_ec_authorization_date = l10n_ec_authorization_date.astimezone(UTC)
             _logger.info(
                 "Authorization succesful, claveAcceso %s. Fecha de autorizacion: %s",
                 self.l10n_ec_xml_access_key,
@@ -694,7 +693,7 @@ class AccountEdiDocument(models.Model):
             "razonSocialComprador": self._l10n_ec_clean_str(
                 debit_note.commercial_partner_id.name
             )[:300],
-            "identificacionComprador": debit_note.commercial_partner_id.vat,
+            "identificacionComprador": debit_note.l10n_ec_get_identification_value(),
             # Debit Note data
             "codDocModificado": "01",
             "numDocModificado": debit_note.l10n_ec_legacy_document_number,

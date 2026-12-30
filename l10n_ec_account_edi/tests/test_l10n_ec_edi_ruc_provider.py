@@ -24,7 +24,7 @@ class TestL10nRucProvider(TestL10nECEdiCommon):
         )
         self.assertEqual(len(node_ruc_provider), 0)
         # Establecer el RUC del proveedor en el parametro del sistema
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_str(
             "l10n_ec_fe_ruc_provider", "1790012345001"
         )
         xml_string = edi_doc._l10n_ec_render_xml_edi()

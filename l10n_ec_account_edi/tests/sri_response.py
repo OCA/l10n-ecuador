@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from unittest.mock import create_autospec, patch
 
 from zeep import Client
@@ -63,7 +63,7 @@ auth_sri_response = factory.respuestaComprobante(
             factory.autorizacion(
                 estado="AUTORIZADO",
                 numeroAutorizacion="DUMMY_ACCESS_KEY",
-                fechaAutorizacion=datetime.now(),
+                fechaAutorizacion=datetime.now(UTC),
                 ambiente="PRUEBAS",
                 comprobante="",
                 mensajes={"mensaje": []},

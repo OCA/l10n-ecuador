@@ -204,9 +204,8 @@ class TestL10nEcCreditNote(TestL10nECEdiCommon):
         """Validaciones de cantidad y valor total en 0 en lineas de credit note"""
         self._setup_edi_company_ec()
         credit_note = self._l10n_ec_prepare_edi_credit_note()
-        with Form(credit_note, FORM_ID) as form:
-            with form.invoice_line_ids.edit(0) as line:
-                line.quantity = 0
+        with Form(credit_note, FORM_ID) as form, form.invoice_line_ids.edit(0) as line:
+            line.quantity = 0
         with self.assertRaises(UserError):
             credit_note.action_post()
 

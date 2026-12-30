@@ -243,8 +243,7 @@ class TestL10nEcPurchaseLiquidation(TestL10nECEdiCommon):
         """
         self._setup_edi_company_ec()
         invoice = self._l10n_ec_prepare_edi_liquidation()
-        with Form(invoice, FORM_ID) as form:
-            with form.invoice_line_ids.edit(0) as line:
-                line.quantity = 0
+        with Form(invoice, FORM_ID) as form, form.invoice_line_ids.edit(0) as line:
+            line.quantity = 0
         with self.assertRaises(UserError):
             invoice.action_post()

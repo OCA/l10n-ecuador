@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from odoo import fields
 from odoo.tests import Form, tagged
@@ -47,8 +47,7 @@ class TestL10nECCommon(AccountTestInvoicingCommon):
         cls.partner_dni = cls.Partner.create(
             {
                 "name": "Test Partner DNI",
-                "vat": "1313109678",
-                "l10n_latam_identification_type_id": cls.env.ref("l10n_ec.ec_dni").id,
+                "additional_identifiers": {"EC_DNI": "1313109678"},
                 "country_id": cls.env.ref("base.ec").id,
             }
         )
@@ -56,17 +55,13 @@ class TestL10nECCommon(AccountTestInvoicingCommon):
             {
                 "name": "Test Partner RUC",
                 "vat": "1313109678001",
-                "l10n_latam_identification_type_id": cls.env.ref("l10n_ec.ec_ruc").id,
                 "country_id": cls.env.ref("base.ec").id,
             }
         )
         cls.partner_passport = cls.Partner.create(
             {
                 "name": "Test Partner Passport",
-                "vat": "12345678",
-                "l10n_latam_identification_type_id": cls.env.ref(
-                    "l10n_latam_base.it_pass"
-                ).id,
+                "additional_identifiers": {"PASSPORT": "12345678"},
                 "country_id": cls.env.ref("base.co").id,
             }
         )
@@ -74,7 +69,6 @@ class TestL10nECCommon(AccountTestInvoicingCommon):
             {
                 "name": "SERVICIO DE RENTAS INTERNAS",
                 "vat": "1760013210001",
-                "l10n_latam_identification_type_id": cls.env.ref("l10n_ec.ec_ruc").id,
                 "country_id": cls.env.ref("base.ec").id,
                 "email": "my_email@test.com.ec",
             }
@@ -105,7 +99,7 @@ class TestL10nECCommon(AccountTestInvoicingCommon):
 
     def get_sequence_number(self):
         """Generar secuencia para documentos y que no se repitan"""
-        return "001-001-0{}".format(datetime.now().strftime("%S%f"))
+        return "001-001-0{}".format(datetime.now(UTC).strftime("%S%f"))
 
     def _setup_company_ec(self):
         """Configurar datos para compañia ecuatoriana"""
@@ -117,12 +111,14 @@ class TestL10nECCommon(AccountTestInvoicingCommon):
         )
         # Agregar tipo de contribuyente, obligado a llevar contabilidad, y emitir
         # retenciones
-        required_accounting = self.AccountFiscalPosition.search(
-            [("name", "like", "Persona natural obligada a llevar contabilidad")]
+        required_accounting = self.AccountFiscalPosition.create(
+            {
+                "name": "Persona natural obligada a llevar contabilidad",
+                "l10n_ec_no_account": False,
+            }
         )
         self.partner_contact.write(
             {
-                "l10n_latam_identification_type_id": self.env.ref("l10n_ec.ec_ruc").id,
                 "street": "SN",
                 "property_account_position_id": required_accounting.id,
             }
@@ -131,10 +127,11 @@ class TestL10nECCommon(AccountTestInvoicingCommon):
     def _l10n_ec_edi_company_no_account(self):
         """Cambiar tipo de contribuyente, compañia no
         obligada a llevar contabilidad, no validar impuestos de retenciones"""
-        not_required_accounting = (
-            self.env["account.fiscal.position"]
-            .with_company(self.company_data["company"])
-            .search([("name", "like", "Persona natural no obligadas")])
+        not_required_accounting = self.AccountFiscalPosition.create(
+            {
+                "name": "Persona natural no obligadas",
+                "l10n_ec_no_account": True,
+            }
         )
         self.partner_contact.write(
             {"property_account_position_id": not_required_accounting.id}
