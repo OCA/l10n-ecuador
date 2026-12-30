@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_model_sri_key_type_user,sri.key.type.user,sri.key.type,base.group_user,r,
+access_model_sri_key_type_admin,sri.key.type.admin,sri.key.type,base.group_system,cru,
+access_l10n_ec_additional_information,access_l10n_ec_additional_information,l10n.ec.additional.information,base.group_user,crud,
