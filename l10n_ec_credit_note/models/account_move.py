@@ -51,14 +51,30 @@ class AccountMove(models.Model):
 
         return account
 
-    def _stock_account_prepare_realtime_out_lines_vals(self):
+    def _create_cogs_lines(self):
+        # Odoo 20 creates COGS in _create_cogs_lines. Discount credit notes
+        # only adjust the revenue account, so they must not reverse stock.
         discount_credit_notes = self.filtered(
-            lambda x: x.move_type in ["in_refund", "out_refund"]
-            and x.l10n_ec_type_credit_note == "discount"
+            lambda move: (
+                move.move_type in ("in_refund", "out_refund")
+                and move.l10n_ec_type_credit_note == "discount"
+            )
         )
-        return super(
-            AccountMove, self - discount_credit_notes
-        )._stock_account_prepare_realtime_out_lines_vals()
+        return super(AccountMove, self - discount_credit_notes)._create_cogs_lines()
+
+    def _post(self, soft=True):
+        posted = super()._post(soft=soft)
+        # Odoo 20 drops COGS when copying an invoice, and a cancel reversal
+        # posts the refund without recreating them. Return credit notes still
+        # need the stock reversal that a draft refund gets on action_post.
+        if self.env.context.get("move_reverse_cancel"):
+            self.filtered(
+                lambda move: (
+                    move.move_type == "out_refund"
+                    and move.l10n_ec_type_credit_note == "return"
+                )
+            )._create_cogs_lines()
+        return posted
 
     def copy_data(self, default=None):
         res = super().copy_data(default=default)

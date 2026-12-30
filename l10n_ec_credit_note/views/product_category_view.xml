@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <record model="ir.ui.view" id="account_product_category_form_view">
+    <record id="account_product_category_form_view" model="ir.ui.view">
         <field name="name">product.category.form</field>
         <field name="model">product.category</field>
         <field name="inherit_id" ref="account.view_category_property_form" />
         <field name="arch" type="xml">
-            <group name="account_property" position="inside">
+            <xpath expr="//group[@name='stock_properties']" position="after">
                 <group string="Credit Note(Only for Ecuadorian Companies)">
                     <field
                         name="l10n_ec_property_account_discount_id"
@@ -16,7 +16,7 @@
                         options="{'no_quick_create': True}"
                     />
                 </group>
-            </group>
+            </xpath>
         </field>
     </record>
 </odoo>

@@ -58,6 +58,12 @@ class TestL10nClDte(TestL10nECEdiCommon):
             }
         )
 
+    def setUp(self):
+        super().setUp()
+        # Reversal only accepts posted invoices, and posting an Ecuadorian
+        # invoice requires the electronic invoicing setup.
+        self._setup_edi_company_ec()
+
     def _create_credit_note(self, credit_note_type, invoice, auto_post=True):
         reversal_wizard = self.env["account.move.reversal"].create(
             {
@@ -74,7 +80,7 @@ class TestL10nClDte(TestL10nECEdiCommon):
 
     def generate_credit_note(self, credit_note_type, product=None, auto_post=False):
         invoice = self._l10n_ec_prepare_edi_out_invoice(
-            products=product, auto_post=auto_post
+            products=product, auto_post=True
         )
         credit_note_wizard = self._create_credit_note(
             credit_note_type=credit_note_type, invoice=invoice, auto_post=auto_post
