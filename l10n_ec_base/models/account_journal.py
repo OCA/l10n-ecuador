@@ -14,26 +14,25 @@ class AccountJournal(models.Model):
     @api.constrains("l10n_ec_entity", "l10n_ec_emission")
     def _constrains_l10n_ec_entity_emission(self):
         for rec in self:
-            if rec.l10n_ec_entity:
-                if len(rec.l10n_ec_entity) < 3 or not rec.l10n_ec_entity.isnumeric():
-                    raise ValidationError(
-                        self.env._(
-                            "Length less than 3 numbers or The point of entity "
-                            "must contain only numbers"
-                        )
+            if rec.l10n_ec_entity and (
+                len(rec.l10n_ec_entity) < 3 or not rec.l10n_ec_entity.isnumeric()
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "Length less than 3 numbers or The point of entity "
+                        "must contain only numbers"
                     )
+                )
 
-            if rec.l10n_ec_emission:
-                if (
-                    len(rec.l10n_ec_emission) < 3
-                    or not rec.l10n_ec_emission.isnumeric()
-                ):
-                    raise ValidationError(
-                        self.env._(
-                            "Length less than 3 numbers or The point of "
-                            "emission must contain only numbers"
-                        )
+            if rec.l10n_ec_emission and (
+                len(rec.l10n_ec_emission) < 3 or not rec.l10n_ec_emission.isnumeric()
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "Length less than 3 numbers or The point of "
+                        "emission must contain only numbers"
                     )
+                )
 
     @api.depends("type", "l10n_latam_use_documents", "l10n_ec_is_purchase_liquidation")
     def _compute_l10n_ec_require_emission(self):
