@@ -139,7 +139,7 @@ class AccountMove(models.Model):
         # the currency is not a hard dependence, it triggers via manual add_to_compute
         # avoid computing the currency before all it's dependences are set (like the
         # journal...)
-        if self.env.cache.contains(self, self._fields["currency_id"]):
+        if self.id in self._fields["currency_id"]._get_cache(self.env):
             currency_id = self.currency_id.id or self.env.context.get(
                 "default_currency_id"
             )
